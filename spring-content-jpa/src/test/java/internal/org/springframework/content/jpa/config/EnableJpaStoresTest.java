@@ -40,6 +40,12 @@ public class EnableJpaStoresTest {
     }
 
     @Configuration
+    @EnableJpaStores(basePackageClasses = DualContentJpaStringIdStore.class)
+    @Import(InfrastructureConfig.class)
+    public static class BasePackageClassesConfig {
+    }
+
+    @Configuration
     @EnableTransactionManagement
     public static class InfrastructureConfig {
         @Bean
@@ -127,6 +133,42 @@ public class EnableJpaStoresTest {
             void shouldNotContainAnyJpaRepositoryBeans() {
                 assertThat(context.getBeanNamesForType(DualContentJpaStringIdStore.class)).isEmpty();
             }
+        }
+
+        @Nested
+        @DisplayName("Given basePackageClasses on the annotation")
+        class BasePackageClassesScan {
+            @BeforeEach
+            void setUp() {
+                context = new AnnotationConfigApplicationContext();
+                context.register(BasePackageClassesConfig.class);
+                context.refresh();
+            }
+
+            @AfterEach
+            void tearDown() {
+                context.close();
+            }
+
+            @Test
+            void shouldHaveContentStoreBean() {
+                assertThat(context.getBean(DualContentJpaStringIdStore.class)).isNotNull();
+            }
+        }
+    }
+
+    @Nested
+    @DisplayName("EnableJpaStores annotation attributes")
+    class EnableJpaStoresAnnotation {
+        @Test
+        void shouldExposeBasePackageClassesAndStoreFactoryBeanClass() {
+            EnableJpaStores byClass = BasePackageClassesConfig.class.getAnnotation(EnableJpaStores.class);
+            assertThat(byClass.basePackageClasses()).containsExactly(DualContentJpaStringIdStore.class);
+            assertThat(byClass.storeFactoryBeanClass()).isEqualTo(JpaStoreFactoryBean.class);
+
+            EnableJpaStores byPackage = TestConfig.class.getAnnotation(EnableJpaStores.class);
+            assertThat(byPackage.basePackageClasses()).isEmpty();
+            assertThat(byPackage.storeFactoryBeanClass()).isEqualTo(JpaStoreFactoryBean.class);
         }
     }
 }

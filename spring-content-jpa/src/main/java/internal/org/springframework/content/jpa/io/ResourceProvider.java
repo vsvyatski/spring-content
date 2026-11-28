@@ -7,5 +7,4 @@ import org.springframework.transaction.PlatformTransactionManager;
 public interface ResourceProvider {
 
     Resource getResource(Object id, JdbcTemplate template, PlatformTransactionManager txnMgr);
-
 }

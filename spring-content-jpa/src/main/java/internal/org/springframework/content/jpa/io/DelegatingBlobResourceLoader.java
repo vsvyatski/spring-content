@@ -2,6 +2,7 @@ package internal.org.springframework.content.jpa.io;
 
 import org.apache.commons.logging.Log;
 import org.apache.commons.logging.LogFactory;
+import org.jspecify.annotations.NonNull;
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.content.jpa.io.BlobResourceLoader;
 import org.springframework.core.io.Resource;
@@ -18,10 +19,10 @@ import java.util.Map;
 
 public class DelegatingBlobResourceLoader implements ResourceLoader {
 
-    private static Log logger = LogFactory.getLog(DelegatingBlobResourceLoader.class);
+    private static final Log logger = LogFactory.getLog(DelegatingBlobResourceLoader.class);
 
-    private DataSource ds;
-    private Map<String, BlobResourceLoader> loaders;
+    private final DataSource ds;
+    private final Map<String, BlobResourceLoader> loaders;
 
     private String database = null;
 
@@ -38,7 +39,7 @@ public class DelegatingBlobResourceLoader implements ResourceLoader {
     }
 
     @Override
-    public Resource getResource(String location) {
+    public @NonNull Resource getResource(@NonNull String location) {
         if (database == null) {
             Connection conn = DataSourceUtils.getConnection(ds);
             try {

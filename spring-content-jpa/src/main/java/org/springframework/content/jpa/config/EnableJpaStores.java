@@ -50,5 +50,4 @@ public @interface EnableJpaStores {
      * @return JPA content store factory bean class
      */
     Class<?> storeFactoryBeanClass() default JpaStoreFactoryBean.class;
-
 }
