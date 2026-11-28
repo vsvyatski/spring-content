@@ -27,12 +27,7 @@ public class MongoStoreConfiguration {
             }
         }
 
-        conversion.addConverter(new Converter<URI, String>() {
-            @Override
-            public String convert(URI source) {
-                return source.toString();
-            }
-        });
+        conversion.addConverter((Converter<URI, String>) URI::toString);
 
         return conversion;
     }

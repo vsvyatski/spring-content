@@ -3,6 +3,7 @@ package internal.org.springframework.content.mongo.io;
 import com.mongodb.client.gridfs.model.GridFSFile;
 import org.apache.commons.logging.Log;
 import org.apache.commons.logging.LogFactory;
+import org.jspecify.annotations.NonNull;
 import org.springframework.content.commons.io.DeletableResource;
 import org.springframework.core.io.Resource;
 import org.springframework.core.io.WritableResource;
@@ -18,21 +19,12 @@ import java.util.concurrent.CountDownLatch;
 import static org.springframework.data.mongodb.core.query.Query.query;
 import static org.springframework.data.mongodb.gridfs.GridFsCriteria.whereFilename;
 
-public class GridFsStoreResource
-    implements Resource, WritableResource, DeletableResource {
+public class GridFsStoreResource implements Resource, WritableResource, DeletableResource {
 
-    private static Log logger = LogFactory.getLog(GridFsStoreResource.class);
+    private static final Log logger = LogFactory.getLog(GridFsStoreResource.class);
 
-    private GridFsResource delegate;
-    private String location;
-    private GridFsTemplate gridfs;
-
-    public GridFsStoreResource(Resource delegate, GridFsTemplate gridfs) {
-        Assert.isInstanceOf(GridFsResource.class,
-            "delegate must be an instance of GridFsResource");
-        this.delegate = (GridFsResource) delegate;
-        this.gridfs = gridfs;
-    }
+    private final String location;
+    private final GridFsTemplate gridfs;
 
     public GridFsStoreResource(String location, GridFsTemplate gridfs) {
         Assert.notNull(location, "location must be specified");
@@ -53,7 +45,7 @@ public class GridFsStoreResource
         return location;
     }
 
-    public long lastModified() throws IOException {
+    public long lastModified() {
         GridFSFile file = gridfs.findOne(query(whereFilename().is(location)));
         if (file == null) {
             return -1L;
@@ -93,15 +85,15 @@ public class GridFsStoreResource
         return true;
     }
 
-    public URL getURL() throws IOException {
+    public URL getURL() {
         throw new UnsupportedOperationException();
     }
 
-    public URI getURI() throws IOException {
+    public URI getURI() {
         throw new UnsupportedOperationException();
     }
 
-    public File getFile() throws IOException {
+    public File getFile() {
         throw new UnsupportedOperationException();
     }
 
@@ -134,7 +126,7 @@ public class GridFsStoreResource
             }
 
             @Override
-            public void write(byte[] b) throws IOException {
+            public void write(byte @NonNull [] b) throws IOException {
                 deleteOnFirstWrite();
                 super.write(b);
             }
@@ -145,7 +137,7 @@ public class GridFsStoreResource
                 super.write(b);
             }
 
-            protected void deleteOnFirstWrite() {
+            private void deleteOnFirstWrite() {
                 if (firstWrite) {
                     try {
                         gridfs.delete(query(whereFilename().is(resource.getFilename())));
@@ -158,10 +150,6 @@ public class GridFsStoreResource
             @Override
             public void close() throws IOException {
                 super.close();
-
-                synchronized (resource) {
-                    return;
-                }
             }
         };
 
