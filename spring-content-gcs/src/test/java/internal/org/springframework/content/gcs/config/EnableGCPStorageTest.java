@@ -35,6 +35,12 @@ public class EnableGCPStorageTest {
     }
 
     @Configuration
+    @EnableGCPStorage(basePackageClasses = SingleContentGcsStore.class)
+    @Import(InfrastructureConfig.class)
+    public static class BasePackageClassesConfig {
+    }
+
+    @Configuration
     @EnableGCPStorage(basePackages = TestSupportPackages.GCS)
     @Import(InfrastructureConfig.class)
     public static class ConverterConfig {
@@ -122,6 +128,42 @@ public class EnableGCPStorageTest {
             void shouldNotContainsAnyGcsStoreBeans() {
                 assertThat(context.getBeanNamesForType(SingleContentGcsStore.class)).isEmpty();
             }
+        }
+
+        @Nested
+        @DisplayName("Given basePackageClasses on the annotation")
+        class BasePackageClassesScan {
+            @BeforeEach
+            void setUp() {
+                context = new AnnotationConfigApplicationContext();
+                context.register(BasePackageClassesConfig.class);
+                context.refresh();
+            }
+
+            @AfterEach
+            void tearDown() {
+                context.close();
+            }
+
+            @Test
+            void shouldHaveContentStoreBean() {
+                assertThat(context.getBean(SingleContentGcsStore.class)).isNotNull();
+            }
+        }
+    }
+
+    @Nested
+    @DisplayName("EnableGCPStorage annotation attributes")
+    class EnableGCPStorageAnnotation {
+        @Test
+        void shouldExposeBasePackageClassesAndStoreFactoryBeanClass() {
+            EnableGCPStorage byClass = BasePackageClassesConfig.class.getAnnotation(EnableGCPStorage.class);
+            assertThat(byClass.basePackageClasses()).containsExactly(SingleContentGcsStore.class);
+            assertThat(byClass.storeFactoryBeanClass()).isEqualTo(GCPStorageFactoryBean.class);
+
+            EnableGCPStorage byPackage = TestConfig.class.getAnnotation(EnableGCPStorage.class);
+            assertThat(byPackage.basePackageClasses()).isEmpty();
+            assertThat(byPackage.storeFactoryBeanClass()).isEqualTo(GCPStorageFactoryBean.class);
         }
     }
 }

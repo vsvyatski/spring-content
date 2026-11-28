@@ -2,6 +2,7 @@ package internal.org.springframework.content.gcs.io;
 
 import com.google.cloud.storage.BlobId;
 import com.google.cloud.storage.Storage;
+import org.jspecify.annotations.NonNull;
 import org.springframework.content.commons.io.DeletableResource;
 import org.springframework.core.io.Resource;
 import org.springframework.core.io.WritableResource;
@@ -16,9 +17,9 @@ import java.net.URL;
 
 public class GCSResource implements WritableResource, DeletableResource {
 
-    private Storage client;
-    private Resource delegate;
-    private String bucket;
+    private final Storage client;
+    private final Resource delegate;
+    private final String bucket;
 
     public GCSResource(Storage client, String bucket, Resource delegate) {
         Assert.notNull(client, "client must be specified");
@@ -27,10 +28,6 @@ public class GCSResource implements WritableResource, DeletableResource {
         this.client = client;
         this.bucket = bucket;
         this.delegate = delegate;
-    }
-
-    public Storage getClient() {
-        return client;
     }
 
     @Override
@@ -49,17 +46,17 @@ public class GCSResource implements WritableResource, DeletableResource {
     }
 
     @Override
-    public URL getURL() throws IOException {
+    public @NonNull URL getURL() throws IOException {
         return delegate.getURL();
     }
 
     @Override
-    public URI getURI() throws IOException {
+    public @NonNull URI getURI() throws IOException {
         return delegate.getURI();
     }
 
     @Override
-    public File getFile() throws IOException {
+    public @NonNull File getFile() throws IOException {
         return delegate.getFile();
     }
 
@@ -74,7 +71,7 @@ public class GCSResource implements WritableResource, DeletableResource {
     }
 
     @Override
-    public Resource createRelative(String relativePath) throws IOException {
+    public @NonNull Resource createRelative(@NonNull String relativePath) throws IOException {
         return delegate.createRelative(relativePath);
     }
 
@@ -84,19 +81,22 @@ public class GCSResource implements WritableResource, DeletableResource {
     }
 
     @Override
-    public String getDescription() {
+    public @NonNull String getDescription() {
         return delegate.getDescription();
     }
 
     @Override
-    public InputStream getInputStream() throws IOException {
+    public @NonNull InputStream getInputStream() throws IOException {
         return delegate.getInputStream();
     }
 
     @Override
     public void delete() {
         if (delegate.exists()) {
-            client.delete(BlobId.of(bucket, delegate.getFilename()));
+            String filename = getFilename();
+            if (filename != null) {
+                client.delete(BlobId.of(bucket, filename));
+            }
         }
     }
 
@@ -106,7 +106,7 @@ public class GCSResource implements WritableResource, DeletableResource {
     }
 
     @Override
-    public OutputStream getOutputStream() throws IOException {
+    public @NonNull OutputStream getOutputStream() throws IOException {
         return ((WritableResource) delegate).getOutputStream();
     }
 }
