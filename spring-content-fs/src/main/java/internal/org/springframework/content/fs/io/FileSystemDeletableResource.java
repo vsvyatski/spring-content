@@ -34,7 +34,6 @@ public class FileSystemDeletableResource implements WritableResource, DeletableR
 
     @Override
     public void delete() {
-
         File parent = null;
         try {
             parent = resource.getFile().getParentFile();

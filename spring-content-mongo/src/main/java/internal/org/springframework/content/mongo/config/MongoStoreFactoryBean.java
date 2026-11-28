@@ -11,6 +11,8 @@ import org.springframework.content.commons.utils.PlacementService;
 import org.springframework.data.mongodb.gridfs.GridFsTemplate;
 import org.springframework.versions.LockingAndVersioningProxyFactory;
 
+import java.io.Serializable;
+
 public class MongoStoreFactoryBean extends AbstractStoreFactoryBean {
 
     @Autowired
@@ -25,7 +27,7 @@ public class MongoStoreFactoryBean extends AbstractStoreFactoryBean {
     @Autowired(required = false)
     private LockingAndVersioningProxyFactory versioning;
 
-    protected MongoStoreFactoryBean(Class<? extends Store> storeInterface) {
+    protected MongoStoreFactoryBean(Class<? extends Store<? extends Serializable>> storeInterface) {
         super(storeInterface);
     }
 
@@ -43,6 +45,6 @@ public class MongoStoreFactoryBean extends AbstractStoreFactoryBean {
 
     @Override
     protected Object getContentStoreImpl() {
-        return new DefaultMongoStoreImpl(gridFs, mappingContext, mongoStorePlacementService);
+        return new DefaultMongoStoreImpl<>(gridFs, mappingContext, mongoStorePlacementService);
     }
 }

@@ -14,7 +14,8 @@ import org.springframework.transaction.annotation.AnnotationTransactionAttribute
 import org.springframework.transaction.interceptor.TransactionInterceptor;
 import org.springframework.util.Assert;
 
-@SuppressWarnings("rawtypes")
+import java.io.Serializable;
+
 public class JpaStoreFactoryBean extends AbstractStoreFactoryBean {
 
     @Autowired
@@ -24,31 +25,31 @@ public class JpaStoreFactoryBean extends AbstractStoreFactoryBean {
     private MappingContext mappingContext;
 
     @Autowired(required = false)
-    private PlatformTransactionManager ptm;
+    private Integer copyBufferSize;
 
-    @Autowired(required = false)
-    private Integer copyBufferSize = 4096;
-
-    protected JpaStoreFactoryBean(Class<? extends Store> storeInterface) {
+    protected JpaStoreFactoryBean(Class<? extends Store<? extends Serializable>> storeInterface) {
         super(storeInterface);
     }
 
     @Override
     protected Object getContentStoreImpl() {
         Assert.notNull(blobResourceLoader, "blobResourceLoader cannot be null");
-        return new DefaultJpaStoreImpl(blobResourceLoader, mappingContext, copyBufferSize);
+        int bufferSize = copyBufferSize != null ? copyBufferSize : 4096;
+        return new DefaultJpaStoreImpl<>(blobResourceLoader, mappingContext, bufferSize);
     }
 
     @Override
     protected void addProxyAdvice(ProxyFactory result, BeanFactory beanFactory) {
         super.addProxyAdvice(result, beanFactory);
 
-        result.addAdvice(this.transactionInterceptor(this.ptm, beanFactory));
+        PlatformTransactionManager ptm =
+            beanFactory.getBeanProvider(PlatformTransactionManager.class).getIfAvailable();
+        result.addAdvice(transactionInterceptor(ptm, beanFactory));
     }
 
     protected Advice transactionInterceptor(PlatformTransactionManager ptm, BeanFactory beanFactory) {
         TransactionInterceptor transactionInterceptor = new TransactionInterceptor();
-        transactionInterceptor.setTransactionManager(this.ptm);
+        transactionInterceptor.setTransactionManager(ptm);
         transactionInterceptor.setTransactionAttributeSource(new AnnotationTransactionAttributeSource());
         transactionInterceptor.setBeanFactory(beanFactory);
         transactionInterceptor.afterPropertiesSet();

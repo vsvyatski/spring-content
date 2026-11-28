@@ -46,6 +46,20 @@ public class EnableFileSystemStoresTest {
     }
 
     @Configuration
+    @EnableFileSystemStores(basePackageClasses = SingleContentFsStore.class)
+    @PropertySource("classpath:/test.properties")
+    public static class BasePackageClassesConfig {
+
+        @Value("${spring.content.fs.filesystemRoot:#{null}}")
+        private String filesystemRoot;
+
+        @Bean
+        FileSystemResourceLoader fileSystemResourceLoader() {
+            return new FileSystemResourceLoader(filesystemRoot);
+        }
+    }
+
+    @Configuration
     @EnableFileSystemStores(basePackages = TestSupportPackages.FS)
     @PropertySource("classpath:/test.properties")
     public static class ConverterConfig {
@@ -144,6 +158,42 @@ public class EnableFileSystemStoresTest {
                 assertThat(context.getBeanNamesForType(SingleContentFsStore.class)).isEmpty();
             }
         }
+
+        @Nested
+        @DisplayName("Given basePackageClasses on the annotation")
+        class BasePackageClassesScan {
+            @BeforeEach
+            void setUp() {
+                context = new AnnotationConfigApplicationContext();
+                context.register(BasePackageClassesConfig.class);
+                context.refresh();
+            }
+
+            @AfterEach
+            void tearDown() {
+                context.close();
+            }
+
+            @Test
+            void shouldHaveContentStoreBean() {
+                assertThat(context.getBean(SingleContentFsStore.class)).isNotNull();
+            }
+        }
+    }
+
+    @Nested
+    @DisplayName("EnableFileSystemStores annotation attributes")
+    class EnableFileSystemStoresAnnotation {
+        @Test
+        void shouldExposeBasePackageClassesAndStoreFactoryBeanClass() {
+            EnableFileSystemStores byClass =
+                BasePackageClassesConfig.class.getAnnotation(EnableFileSystemStores.class);
+            assertThat(byClass.basePackageClasses()).containsExactly(SingleContentFsStore.class);
+            assertThat(byClass.storeFactoryBeanClass()).isEqualTo(FileSystemStoreFactoryBean.class);
+
+            EnableFileSystemStores byPackage = TestConfig.class.getAnnotation(EnableFileSystemStores.class);
+            assertThat(byPackage.basePackageClasses()).isEmpty();
+            assertThat(byPackage.storeFactoryBeanClass()).isEqualTo(FileSystemStoreFactoryBean.class);
+        }
     }
 }
-

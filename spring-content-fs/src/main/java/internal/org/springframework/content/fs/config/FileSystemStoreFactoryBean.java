@@ -13,14 +13,13 @@ import org.springframework.content.fs.io.FileSystemResourceLoader;
 import org.springframework.util.Assert;
 import org.springframework.versions.LockingAndVersioningProxyFactory;
 
-@SuppressWarnings("rawtypes")
+import java.io.Serializable;
+
 public class FileSystemStoreFactoryBean extends AbstractStoreFactoryBean {
 
-    @Autowired
-    FileSystemResourceLoader loader;
+    private FileSystemResourceLoader loader;
 
-    @Autowired
-    PlacementService filesystemStorePlacementService;
+    private PlacementService filesystemStorePlacementService;
 
     @Autowired(required = false)
     private LockingAndVersioningProxyFactory versioning;
@@ -28,8 +27,20 @@ public class FileSystemStoreFactoryBean extends AbstractStoreFactoryBean {
     @Autowired(required = false)
     private MappingContext mappingContext;
 
-    public FileSystemStoreFactoryBean(Class<? extends Store> storeInterface) {
+    public FileSystemStoreFactoryBean(Class<? extends Store<? extends Serializable>> storeInterface) {
         super(storeInterface);
+    }
+
+    @Autowired
+    public void setLoader(FileSystemResourceLoader loader) {
+        Assert.notNull(loader, "resource loader cannot be null");
+        this.loader = loader;
+    }
+
+    @Autowired
+    public void setFilesystemStorePlacementService(PlacementService filesystemStorePlacementService) {
+        Assert.notNull(filesystemStorePlacementService, "filesystemStorePlacementService cannot be null");
+        this.filesystemStorePlacementService = filesystemStorePlacementService;
     }
 
     @Override
@@ -40,15 +51,8 @@ public class FileSystemStoreFactoryBean extends AbstractStoreFactoryBean {
     }
 
     @Override
-    public void afterPropertiesSet() throws Exception {
-        super.afterPropertiesSet();
-
-        Assert.notNull(loader, "resource loader cannot be null");
-        Assert.notNull(filesystemStorePlacementService, "filesystemStorePlacementService cannot be null");
-    }
-
-    @Override
     protected Object getContentStoreImpl() {
-        return new DefaultFileSystemStoreImpl(loader, mappingContext, filesystemStorePlacementService, new FileServiceImpl());
+        return new DefaultFileSystemStoreImpl<>(loader, mappingContext, filesystemStorePlacementService,
+            new FileServiceImpl());
     }
 }

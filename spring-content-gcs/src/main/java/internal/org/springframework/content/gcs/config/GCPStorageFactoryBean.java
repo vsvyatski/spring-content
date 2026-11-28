@@ -14,7 +14,8 @@ import org.springframework.context.ApplicationContext;
 import org.springframework.core.io.DefaultResourceLoader;
 import org.springframework.versions.LockingAndVersioningProxyFactory;
 
-@SuppressWarnings("rawtypes")
+import java.io.Serializable;
+
 public class GCPStorageFactoryBean extends AbstractStoreFactoryBean {
 
     private ApplicationContext context;
@@ -31,7 +32,7 @@ public class GCPStorageFactoryBean extends AbstractStoreFactoryBean {
     @Autowired(required = false)
     private LockingAndVersioningProxyFactory versioning;
 
-    public GCPStorageFactoryBean(Class<? extends Store> storeInterface) {
+    public GCPStorageFactoryBean(Class<? extends Store<? extends Serializable>> storeInterface) {
         super(storeInterface);
     }
 
@@ -64,10 +65,9 @@ public class GCPStorageFactoryBean extends AbstractStoreFactoryBean {
 
     @Override
     protected Object getContentStoreImpl() {
-
         DefaultResourceLoader loader = new DefaultResourceLoader();
         loader.addProtocolResolver(resolver);
 
-        return new DefaultGCPStorageImpl(context, loader, mappingContext, s3StorePlacementService, client);
+        return new DefaultGCPStorageImpl<>(context, loader, mappingContext, s3StorePlacementService, client);
     }
 }

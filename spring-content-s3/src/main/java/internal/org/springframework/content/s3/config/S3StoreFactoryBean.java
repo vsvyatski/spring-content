@@ -20,7 +20,8 @@ import org.springframework.versions.LockingAndVersioningProxyFactory;
 import software.amazon.awssdk.services.s3.S3AsyncClient;
 import software.amazon.awssdk.services.s3.S3Client;
 
-@SuppressWarnings("rawtypes")
+import java.io.Serializable;
+
 public class S3StoreFactoryBean extends AbstractStoreFactoryBean {
 
     private ApplicationContext context;
@@ -41,7 +42,7 @@ public class S3StoreFactoryBean extends AbstractStoreFactoryBean {
     @Autowired(required = false)
     private MappingContext mappingContext;
 
-    public S3StoreFactoryBean(Class<? extends Store> storeInterface) {
+    public S3StoreFactoryBean(Class<? extends Store<? extends Serializable>> storeInterface) {
         super(storeInterface);
     }
 
@@ -69,7 +70,6 @@ public class S3StoreFactoryBean extends AbstractStoreFactoryBean {
 
     @Override
     protected Object getContentStoreImpl() {
-
         SimpleStorageProtocolResolver s3Protocol = new SimpleStorageProtocolResolver(client);
         s3Protocol.afterPropertiesSet();
 
@@ -80,12 +80,14 @@ public class S3StoreFactoryBean extends AbstractStoreFactoryBean {
             if (client == null) {
                 throw new NoSuchBeanDefinitionException(S3Client.class.getCanonicalName());
             }
-            return new DefaultS3StoreImpl(context, loader, mappingContext, s3StorePlacementService, client, s3Provider);
+            return new DefaultS3StoreImpl<>(context,
+                loader, mappingContext, s3StorePlacementService, client, s3Provider);
         } else {
             if (asyncClient == null) {
                 throw new NoSuchBeanDefinitionException(S3AsyncClient.class.getCanonicalName());
             }
-            return new DefaultReactiveS3StoreImpl(context, loader, mappingContext, s3StorePlacementService, asyncClient);
+            return new DefaultReactiveS3StoreImpl<>(context,
+                loader, mappingContext, s3StorePlacementService, asyncClient);
         }
     }
 }

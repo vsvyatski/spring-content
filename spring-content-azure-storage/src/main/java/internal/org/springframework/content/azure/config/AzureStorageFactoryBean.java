@@ -14,7 +14,8 @@ import org.springframework.context.ApplicationContext;
 import org.springframework.core.io.DefaultResourceLoader;
 import org.springframework.versions.LockingAndVersioningProxyFactory;
 
-@SuppressWarnings("rawtypes")
+import java.io.Serializable;
+
 public class AzureStorageFactoryBean extends AbstractStoreFactoryBean {
 
     private ApplicationContext context;
@@ -31,7 +32,7 @@ public class AzureStorageFactoryBean extends AbstractStoreFactoryBean {
     @Autowired(required = false)
     private LockingAndVersioningProxyFactory versioning;
 
-    public AzureStorageFactoryBean(Class<? extends Store> storeInterface) {
+    public AzureStorageFactoryBean(Class<? extends Store<? extends Serializable>> storeInterface) {
         super(storeInterface);
     }
 
@@ -64,10 +65,9 @@ public class AzureStorageFactoryBean extends AbstractStoreFactoryBean {
 
     @Override
     protected Object getContentStoreImpl() {
-
         DefaultResourceLoader loader = new DefaultResourceLoader();
         loader.addProtocolResolver(resolver);
 
-        return new DefaultAzureStorageImpl(context, loader, mappingContext, storePlacementService, client);
+        return new DefaultAzureStorageImpl<>(context, loader, mappingContext, storePlacementService, client);
     }
 }

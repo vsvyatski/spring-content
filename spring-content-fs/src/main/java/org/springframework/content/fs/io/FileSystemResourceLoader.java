@@ -25,8 +25,7 @@ import static org.springframework.util.StringUtils.cleanPath;
  * {@link org.springframework.core.io.FileSystemResourceLoader FileSystemResourceLoader}, even if they start
  * with a slash).
  */
-public class FileSystemResourceLoader
-    extends org.springframework.core.io.FileSystemResourceLoader {
+public class FileSystemResourceLoader extends org.springframework.core.io.FileSystemResourceLoader {
 
     private static final Log logger = LogFactory.getLog(FileSystemResourceLoader.class);
 
