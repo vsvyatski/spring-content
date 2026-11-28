@@ -1,6 +1,7 @@
 package internal.org.springframework.content.rest.mappings;
 
 import jakarta.servlet.http.HttpServletRequest;
+import org.jspecify.annotations.NonNull;
 import org.springframework.core.io.Resource;
 import org.springframework.http.MediaType;
 import org.springframework.http.converter.ResourceHttpMessageConverter;
@@ -20,7 +21,7 @@ public class StoreByteRangeHttpRequestHandler extends ResourceHttpRequestHandler
     }
 
     @Override
-    protected MediaType getMediaType(HttpServletRequest request, Resource resource) {
+    protected MediaType getMediaType(HttpServletRequest request, @NonNull Resource resource) {
         if (request.getAttribute("SPRING_CONTENT_CONTENTTYPE") != null) {
             return (MediaType) request.getAttribute("SPRING_CONTENT_CONTENTTYPE");
         }
@@ -28,7 +29,7 @@ public class StoreByteRangeHttpRequestHandler extends ResourceHttpRequestHandler
     }
 
     @Override
-    public void afterPropertiesSet() throws Exception {
+    public void afterPropertiesSet() {
         this.setResourceHttpMessageConverter(new ResourceHttpMessageConverter());
         this.setResourceRegionHttpMessageConverter(new ResourceRegionHttpMessageConverter());
     }

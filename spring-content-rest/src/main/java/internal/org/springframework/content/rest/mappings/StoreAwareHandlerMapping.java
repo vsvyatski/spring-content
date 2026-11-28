@@ -1,6 +1,7 @@
 package internal.org.springframework.content.rest.mappings;
 
 import internal.org.springframework.content.rest.annotations.StoreAwareController;
+import org.jspecify.annotations.NonNull;
 import org.springframework.content.rest.config.RestConfiguration;
 import org.springframework.util.Assert;
 import org.springframework.util.ClassUtils;
@@ -15,7 +16,7 @@ import static java.lang.String.format;
 
 public class StoreAwareHandlerMapping extends RequestMappingHandlerMapping {
 
-    private RestConfiguration configuration;
+    private final RestConfiguration configuration;
 
     private String prefix;
 
@@ -29,7 +30,7 @@ public class StoreAwareHandlerMapping extends RequestMappingHandlerMapping {
     }
 
     @Override
-    protected RequestMappingInfo getMappingForMethod(Method method, Class<?> handlerType) {
+    protected RequestMappingInfo getMappingForMethod(@NonNull Method method, @NonNull Class<?> handlerType) {
 
         RequestMappingInfo info = super.getMappingForMethod(method, handlerType);
 
@@ -50,7 +51,7 @@ public class StoreAwareHandlerMapping extends RequestMappingHandlerMapping {
     }
 
     @Override
-    protected boolean isHandler(Class<?> beanType) {
+    protected boolean isHandler(@NonNull Class<?> beanType) {
 
         Class<?> type = ClassUtils.getUserClass(beanType);
 

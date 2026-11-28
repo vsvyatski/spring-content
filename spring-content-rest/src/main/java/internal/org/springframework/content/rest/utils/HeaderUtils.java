@@ -12,24 +12,20 @@ import org.springframework.web.server.ResponseStatusException;
 import java.text.ParseException;
 import java.text.SimpleDateFormat;
 import java.time.Instant;
-import java.util.Date;
-import java.util.Iterator;
-import java.util.Locale;
-import java.util.TimeZone;
+import java.util.*;
 import java.util.regex.Matcher;
 import java.util.regex.Pattern;
-import java.util.stream.Stream;
 
 import static java.lang.String.format;
 
-public class HeaderUtils {
+public final class HeaderUtils {
 
     /**
      * Pattern matching ETag multiple field values in headers such as "If-Match", "If-None-Match".
      *
      * @see <a href="https://tools.ietf.org/html/rfc7232#section-2.3">Section 2.3 of RFC 7232</a>
      */
-    private static final Pattern ETAG_HEADER_VALUE_PATTERN = Pattern.compile("\\*|\\s*((W\\/)?(\"[^\"]*\"))\\s*,?");
+    private static final Pattern ETAG_HEADER_VALUE_PATTERN = Pattern.compile("\\*|\\s*((W/)?(\"[^\"]*\"))\\s*,?");
 
     /**
      * Date formats as specified in the HTTP RFC.
@@ -42,30 +38,30 @@ public class HeaderUtils {
         "EEE MMM dd HH:mm:ss yyyy"
     };
 
-    private static final ConfigurableConversionService conversionService = new DefaultConversionService();
+    private static final ConfigurableConversionService CONVERSION_SERVICE = new DefaultConversionService();
 
-    {
-        Jsr310Converters.getConvertersToRegister().forEach(conversionService::addConverter);
+    static {
+        Jsr310Converters.getConvertersToRegister().forEach(CONVERSION_SERVICE::addConverter);
+    }
+
+    private HeaderUtils() {
     }
 
     public static void evaluateHeaderConditions(HttpHeaders headers, String resourceETag, Object resourceLastModified) {
         if (ifMatchPresent(headers)) {
             boolean matches = checkIfMatchCondition(headers, resourceETag);
             if (!matches) {
-                throw new ResponseStatusException(HttpStatus.PRECONDITION_FAILED, format("Entity If-Match %s failed", headers.getIfMatch().get(0)));
+                throw new ResponseStatusException(HttpStatus.PRECONDITION_FAILED,
+                        format("Entity If-Match %s failed", headers.getFirst(HttpHeaders.IF_MATCH)));
             }
         } else {
             if (isIfUnmodifiedSincePresent(headers)) {
                 if (resourceLastModified != null) {
-                    Long lastModified = Stream.of(resourceLastModified)
-                        .filter(it -> it != null)
-                        .map(it -> conversionService.convert(it, Date.class))//
-                        .map(it -> conversionService.convert(it, Instant.class))//
-                        .map(it -> it.toEpochMilli())
-                        .findFirst().orElse(-1L);
+                    long lastModified = toLastModifiedEpochMillis(resourceLastModified);
                     boolean unmodified = checkIfUnmodifiedSinceCondition(headers, lastModified);
                     if (!unmodified) {
-                        throw new ResponseStatusException(HttpStatus.PRECONDITION_FAILED, format("Entity modified since %s", headers.get("If-Unmodified-Since").get(0)));
+                        throw new ResponseStatusException(HttpStatus.PRECONDITION_FAILED,
+                                format("Entity modified since %s", headers.getFirst(HttpHeaders.IF_UNMODIFIED_SINCE)));
                     }
                 }
             }
@@ -78,7 +74,7 @@ public class HeaderUtils {
     }
 
     public static boolean ifMatchPresent(HttpHeaders headers) {
-        return headers.getIfMatch().size() > 0;
+        return !headers.getIfMatch().isEmpty();
     }
 
     public static boolean checkIfMatchCondition(HttpHeaders headers, String resourceETag) {
@@ -190,5 +186,17 @@ public class HeaderUtils {
             }
         }
         return -1;
+    }
+
+    private static long toLastModifiedEpochMillis(Object resourceLastModified) {
+        Date date = CONVERSION_SERVICE.convert(resourceLastModified, Date.class);
+        if (date == null) {
+            return -1L;
+        }
+        Instant instant = CONVERSION_SERVICE.convert(date, Instant.class);
+        if (instant == null) {
+            return -1L;
+        }
+        return instant.toEpochMilli();
     }
 }

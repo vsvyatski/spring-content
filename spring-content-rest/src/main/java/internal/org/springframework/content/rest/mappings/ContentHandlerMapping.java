@@ -71,7 +71,7 @@ public class ContentHandlerMapping extends StoreAwareHandlerMapping {
      * isHandler(java.lang.Class)
      */
     @Override
-    protected boolean isHandler(Class<?> beanType) {
+    protected boolean isHandler(@NonNull Class<?> beanType) {
         return AnnotationUtils.findAnnotation(beanType, ContentRestController.class) != null;
     }
 
