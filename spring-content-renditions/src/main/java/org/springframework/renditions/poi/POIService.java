@@ -8,5 +8,4 @@ import java.io.InputStream;
 public interface POIService {
 
     XWPFDocument xwpfDocument(InputStream stream) throws IOException;
-
 }

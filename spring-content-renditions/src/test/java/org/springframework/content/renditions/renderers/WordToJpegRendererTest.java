@@ -10,6 +10,7 @@ import org.junit.jupiter.api.Nested;
 import org.junit.jupiter.api.Test;
 import org.springframework.content.commons.renditions.RenditionProvider;
 import org.springframework.content.renditions.RenditionException;
+import org.springframework.content.renditions.RenditionMimeTypes;
 import org.springframework.renditions.poi.POIService;
 
 import java.io.ByteArrayInputStream;
@@ -22,7 +23,7 @@ import static org.mockito.Mockito.*;
 
 public class WordToJpegRendererTest {
 
-    private final String toMimeType = "image/jpeg";
+    private final String toMimeType = RenditionMimeTypes.IMAGE_JPEG;
     POIXMLProperties props;
     private POIService poi;
     private XWPFDocument doc;
@@ -42,7 +43,7 @@ public class WordToJpegRendererTest {
 
             @Test
             void shouldReturnWordMlMimeType() {
-                assertThat(renderer.consumes()).isEqualTo("application/vnd.openxmlformats-officedocument.wordprocessingml.document");
+                assertThat(renderer.consumes()).isEqualTo(RenditionMimeTypes.APPLICATION_OPEN_XML_WORD);
             }
         }
 
@@ -56,7 +57,7 @@ public class WordToJpegRendererTest {
 
             @Test
             void shouldReturnJpegMimeType() {
-                assertThat(renderer.produces()).contains("image/jpg");
+                assertThat(renderer.produces()).contains(RenditionMimeTypes.IMAGE_JPG);
             }
         }
 

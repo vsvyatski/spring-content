@@ -1,70 +1,50 @@
 package org.springframework.content.renditions.renderers;
 
 import internal.org.springframework.renditions.poi.POIServiceImpl;
-import org.apache.commons.logging.Log;
-import org.apache.commons.logging.LogFactory;
 import org.apache.poi.ooxml.POIXMLProperties;
 import org.apache.poi.xwpf.usermodel.XWPFDocument;
+import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.content.commons.renditions.RenditionProvider;
 import org.springframework.content.renditions.RenditionException;
+import org.springframework.content.renditions.RenditionMimeTypes;
 import org.springframework.renditions.poi.POIService;
 import org.springframework.stereotype.Service;
 import org.springframework.util.Assert;
 
 import java.io.InputStream;
 
+import static java.lang.String.format;
+
 @Service
 public class WordToJpegRenderer implements RenditionProvider {
 
-    private static Log logger = LogFactory.getLog(WordToJpegRenderer.class);
+    private final POIService poi;
 
-    private POIService poi = null;
-
-    public WordToJpegRenderer() {
-        poi = new POIServiceImpl();
-    }
-
-    ;
-
+    @Autowired
     public WordToJpegRenderer(POIService poi) {
-        this.poi = poi;
+        this.poi = poi != null ? poi : new POIServiceImpl();
     }
 
     @Override
     public String consumes() {
-        return "application/vnd.openxmlformats-officedocument.wordprocessingml.document";
+        return RenditionMimeTypes.APPLICATION_OPEN_XML_WORD;
     }
 
     @Override
     public String[] produces() {
-        return new String[]{"image/jpg"};
+        return new String[]{RenditionMimeTypes.IMAGE_JPG};
     }
 
-    @SuppressWarnings("resource")
     @Override
     public InputStream convert(InputStream fromInputSource, String toMimeType) {
-
         Assert.notNull(fromInputSource, "input source must not be null");
 
-        XWPFDocument wordDoc = null;
-        try {
-            wordDoc = poi.xwpfDocument(fromInputSource);
+        try (XWPFDocument wordDoc = poi.xwpfDocument(fromInputSource)) {
+            POIXMLProperties props = wordDoc.getProperties();
+            return props.getThumbnailImage();
         } catch (Exception e) {
-            throw new RenditionException(String.format(
-                "Unexpected error reading input attempting to get mime-type rendition %s",
-                toMimeType), e);
+            throw new RenditionException(format("Error rendering %s to %s", RenditionMimeTypes.APPLICATION_OPEN_XML_WORD,
+                RenditionMimeTypes.IMAGE_JPG), e);
         }
-
-        if (wordDoc != null) {
-            try {
-                POIXMLProperties props = wordDoc.getProperties();
-                return props.getThumbnailImage();
-            } catch (Exception e) {
-                throw new RenditionException(String.format(
-                    "Unexpected error getting thumbnail for mime-type rendition %s",
-                    toMimeType), e);
-            }
-        }
-        return null;
     }
 }

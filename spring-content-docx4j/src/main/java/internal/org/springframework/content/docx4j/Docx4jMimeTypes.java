@@ -1,11 +1,11 @@
 package internal.org.springframework.content.docx4j;
 
 /**
- * MIME types used by docx4j rendition providers.
+ * MIME types used by DocX4j rendition providers.
  */
 public final class Docx4jMimeTypes {
 
-    public static final String WORDPROCESSINGML =
+    public static final String APPLICATION_OPEN_XML_WORD =
         "application/vnd.openxmlformats-officedocument.wordprocessingml.document";
 
     public static final String TEXT_PLAIN = "text/plain";

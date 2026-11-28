@@ -23,7 +23,7 @@ public class WordToTextRenditionProviderTest {
 
     @Test
     void consumesDocxAndProducesPlainText() {
-        assertThat(service.consumes()).isEqualTo(Docx4jMimeTypes.WORDPROCESSINGML);
+        assertThat(service.consumes()).isEqualTo(Docx4jMimeTypes.APPLICATION_OPEN_XML_WORD);
         assertThat(service.produces()).contains(Docx4jMimeTypes.TEXT_PLAIN);
     }
 

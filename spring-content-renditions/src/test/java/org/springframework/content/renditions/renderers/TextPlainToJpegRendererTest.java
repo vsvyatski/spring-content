@@ -5,6 +5,7 @@ import org.junit.jupiter.api.DisplayName;
 import org.junit.jupiter.api.Nested;
 import org.junit.jupiter.api.Test;
 import org.springframework.content.commons.renditions.RenditionProvider;
+import org.springframework.content.renditions.RenditionMimeTypes;
 
 import javax.imageio.ImageIO;
 import java.awt.*;
@@ -18,7 +19,7 @@ import static org.assertj.core.api.Assertions.assertThat;
 
 public class TextPlainToJpegRendererTest {
 
-    private final String toMimeType = "image/jpeg";
+    private final String toMimeType = RenditionMimeTypes.IMAGE_JPEG;
     private boolean wrapText = false;
     private RenditionProvider renderer;
     private InputStream input, result;
@@ -60,12 +61,12 @@ public class TextPlainToJpegRendererTest {
         class Consumes {
             @BeforeEach
             void setUp() {
-                renderer = new TextplainToJpegRenderer(wrapText);
+                renderer = new PlainTextToJpegRenderer().wrapText(wrapText);
             }
 
             @Test
             void shouldReturnTextPlain() {
-                assertThat(renderer.consumes()).isEqualTo("text/plain");
+                assertThat(renderer.consumes()).isEqualTo(RenditionMimeTypes.TEXT_PLAIN);
             }
         }
 
@@ -73,13 +74,13 @@ public class TextPlainToJpegRendererTest {
         class Produces {
             @BeforeEach
             void setUp() {
-                renderer = new TextplainToJpegRenderer(wrapText);
+                renderer = new PlainTextToJpegRenderer().wrapText(wrapText);
             }
 
             @Test
             void shouldReturnJpegMimeType() {
-                assertThat(renderer.produces()).contains("image/jpg");
-                assertThat(renderer.produces()).contains("image/jpeg");
+                assertThat(renderer.produces()).contains(RenditionMimeTypes.IMAGE_JPG);
+                assertThat(renderer.produces()).contains(RenditionMimeTypes.IMAGE_JPEG);
             }
         }
 
@@ -96,7 +97,7 @@ public class TextPlainToJpegRendererTest {
                         input = new ByteArrayInputStream(
                             "Hello Spring Content World!".getBytes());
 
-                        renderer = new TextplainToJpegRenderer(wrapText);
+                        renderer = new PlainTextToJpegRenderer().wrapText(wrapText);
 
                         try {
                             result = renderer.convert(input, toMimeType);
@@ -119,7 +120,7 @@ public class TextPlainToJpegRendererTest {
                         input = new ByteArrayInputStream(
                             "Hello\nSpring\n\nContent\n\n\nWorld!".getBytes());
 
-                        renderer = new TextplainToJpegRenderer(wrapText);
+                        renderer = new PlainTextToJpegRenderer().wrapText(wrapText);
 
                         try {
                             result = renderer.convert(input, toMimeType);
@@ -144,7 +145,7 @@ public class TextPlainToJpegRendererTest {
                             "Hello Spring Content World!  This is a really long line that we expect to wrap"
                                 .getBytes());
 
-                        renderer = new TextplainToJpegRenderer(true);
+                        renderer = new PlainTextToJpegRenderer().wrapText(true);
 
                         try {
                             result = renderer.convert(input, toMimeType);
@@ -168,7 +169,7 @@ public class TextPlainToJpegRendererTest {
                             "Hello Spring Content World!  This is a really long line that we expect to wrap"
                                 .getBytes());
 
-                        renderer = new TextplainToJpegRenderer(false);
+                        renderer = new PlainTextToJpegRenderer().wrapText(false);
 
                         try {
                             result = renderer.convert(input, toMimeType);
@@ -192,7 +193,7 @@ public class TextPlainToJpegRendererTest {
                             "Hello\n\nSpring\n\nContent\n\nWorld!\n\n\nThis\n\nis\n\na\n\nreally\n\nreally\n\nreally\n\nreally\n\nreally\n\nlong\n\nfile\n\nthat\n\nwill\n\noverflow\n\nthe\n\nimage"
                                 .getBytes());
 
-                        renderer = new TextplainToJpegRenderer(wrapText);
+                        renderer = new PlainTextToJpegRenderer().wrapText(wrapText);
 
                         try {
                             result = renderer.convert(input, toMimeType);
@@ -215,7 +216,7 @@ public class TextPlainToJpegRendererTest {
                 void setUp() {
                     input = this.getClass().getResourceAsStream("/sample-docx.docx");
 
-                    renderer = new TextplainToJpegRenderer(wrapText);
+                    renderer = new PlainTextToJpegRenderer().wrapText(wrapText);
 
                     try {
                         result = renderer.convert(input, toMimeType);
@@ -235,7 +236,7 @@ public class TextPlainToJpegRendererTest {
             class NullInputStream {
                 @BeforeEach
                 void setUp() {
-                    renderer = new TextplainToJpegRenderer(wrapText);
+                    renderer = new PlainTextToJpegRenderer().wrapText(wrapText);
 
                     try {
                         result = renderer.convert(input, toMimeType);

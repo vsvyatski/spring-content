@@ -3,6 +3,7 @@ package org.springframework.content.renditions.renderers;
 import org.apache.commons.io.FileUtils;
 import org.springframework.content.commons.renditions.RenditionProvider;
 import org.springframework.content.renditions.RenditionException;
+import org.springframework.content.renditions.RenditionMimeTypes;
 import org.springframework.stereotype.Service;
 import org.springframework.util.Assert;
 
@@ -20,7 +21,7 @@ import java.text.AttributedString;
 import java.util.ArrayList;
 
 @Service
-public class TextplainToJpegRenderer implements RenditionProvider {
+public class PlainTextToJpegRenderer implements RenditionProvider {
 
     private static final int width = 272;
     private static final int margin = 5;
@@ -31,17 +32,18 @@ public class TextplainToJpegRenderer implements RenditionProvider {
 
     private static final Font renderingFont = loadRenderingFont();
 
-    private boolean wrapText = false;
+    private boolean wrapText;
 
-    public TextplainToJpegRenderer() {
+    public PlainTextToJpegRenderer() {
     }
 
-    public TextplainToJpegRenderer(boolean wrapText) {
-        this.wrapText = wrapText;
+    public PlainTextToJpegRenderer wrapText(boolean value) {
+        this.wrapText = value;
+        return this;
     }
 
     private static Font loadRenderingFont() {
-        try (InputStream in = TextplainToJpegRenderer.class.getResourceAsStream(FONT_RESOURCE)) {
+        try (InputStream in = PlainTextToJpegRenderer.class.getResourceAsStream(FONT_RESOURCE)) {
             Assert.notNull(in, () -> "Bundled font not found on classpath: " + FONT_RESOURCE);
             Font base = Font.createFont(Font.TRUETYPE_FONT, in);
             return base.deriveFont(Font.PLAIN, (float) fontSize);
@@ -52,12 +54,12 @@ public class TextplainToJpegRenderer implements RenditionProvider {
 
     @Override
     public String consumes() {
-        return "text/plain";
+        return RenditionMimeTypes.TEXT_PLAIN;
     }
 
     @Override
     public String[] produces() {
-        return new String[]{"image/jpg", "image/jpeg"};
+        return new String[]{RenditionMimeTypes.IMAGE_JPG, RenditionMimeTypes.IMAGE_JPEG};
     }
 
     @Override

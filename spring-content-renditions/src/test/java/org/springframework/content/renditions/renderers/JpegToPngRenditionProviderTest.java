@@ -5,6 +5,7 @@ import org.junit.jupiter.api.Test;
 import org.springframework.content.commons.io.FileRemover;
 import org.springframework.content.commons.io.ObservableInputStream;
 import org.springframework.content.commons.renditions.RenditionProvider;
+import org.springframework.content.renditions.RenditionMimeTypes;
 
 import javax.imageio.ImageIO;
 import java.awt.image.BufferedImage;
@@ -27,13 +28,14 @@ public class JpegToPngRenditionProviderTest {
 
     @Test
     public void testCanConvert() {
-        assertThat(service.consumes()).isEqualTo("image/jpeg");
-        assertThat(Arrays.asList(service.produces())).contains("image/png");
+        assertThat(service.consumes()).isEqualTo(RenditionMimeTypes.IMAGE_JPEG);
+        assertThat(Arrays.asList(service.produces())).contains(RenditionMimeTypes.IMAGE_PNG);
     }
 
     @Test
     public void testConvert() throws IOException {
-        InputStream converted = service.convert(this.getClass().getResourceAsStream("/sample.jpeg"), "image/png");
+        InputStream converted = service.convert(this.getClass().getResourceAsStream("/sample.jpeg"),
+            RenditionMimeTypes.IMAGE_PNG);
 
         assertThat(converted.available()).isGreaterThan(0);
         assertThat(((ObservableInputStream) converted).getObservers())

@@ -25,7 +25,7 @@ public class WordToPdfRenditionProvider implements RenditionProvider {
 
     @Override
     public String consumes() {
-        return Docx4jMimeTypes.WORDPROCESSINGML;
+        return Docx4jMimeTypes.APPLICATION_OPEN_XML_WORD;
     }
 
     @Override

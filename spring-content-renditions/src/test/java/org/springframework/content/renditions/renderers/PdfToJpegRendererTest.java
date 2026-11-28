@@ -9,6 +9,7 @@ import org.junit.jupiter.api.Nested;
 import org.junit.jupiter.api.Test;
 import org.springframework.content.commons.renditions.RenditionProvider;
 import org.springframework.content.renditions.RenditionException;
+import org.springframework.content.renditions.RenditionMimeTypes;
 import org.springframework.renditions.poi.PDFService;
 
 import java.io.ByteArrayInputStream;
@@ -22,7 +23,7 @@ import static org.mockito.Mockito.*;
 
 public class PdfToJpegRendererTest {
 
-    private final String toMimeType = "image/jpeg";
+    private final String toMimeType = RenditionMimeTypes.IMAGE_JPEG;
     private PDFService pdf;
     private PDDocument doc;
     private PDFRenderer pdfRenderer;
@@ -42,7 +43,7 @@ public class PdfToJpegRendererTest {
 
             @Test
             void shouldReturnPdfMimeType() {
-                assertThat(renderer.consumes()).isEqualTo("application/pdf");
+                assertThat(renderer.consumes()).isEqualTo(RenditionMimeTypes.APPLICATION_PDF);
             }
         }
 
@@ -56,7 +57,7 @@ public class PdfToJpegRendererTest {
 
             @Test
             void shouldReturnJpegMimeType() {
-                assertThat(renderer.produces()).contains("image/jpg");
+                assertThat(renderer.produces()).contains(RenditionMimeTypes.IMAGE_JPG);
             }
         }
 

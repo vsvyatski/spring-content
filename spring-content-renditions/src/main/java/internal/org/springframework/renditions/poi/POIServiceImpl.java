@@ -1,16 +1,13 @@
 package internal.org.springframework.renditions.poi;
 
-import org.apache.commons.logging.Log;
-import org.apache.commons.logging.LogFactory;
 import org.apache.poi.xwpf.usermodel.XWPFDocument;
+import org.springframework.renditions.poi.POIService;
 import org.springframework.util.Assert;
 
 import java.io.IOException;
 import java.io.InputStream;
 
-public class POIServiceImpl implements org.springframework.renditions.poi.POIService {
-
-    private static Log logger = LogFactory.getLog(POIServiceImpl.class);
+public class POIServiceImpl implements POIService {
 
     @Override
     public XWPFDocument xwpfDocument(InputStream stream) throws IOException {

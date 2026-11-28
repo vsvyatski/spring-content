@@ -13,7 +13,7 @@ import org.springframework.boot.autoconfigure.AutoConfigurationPackage;
 import org.springframework.boot.autoconfigure.EnableAutoConfiguration;
 import org.springframework.content.renditions.renderers.JpegToPngRenditionProvider;
 import org.springframework.content.renditions.renderers.PdfToJpegRenderer;
-import org.springframework.content.renditions.renderers.TextplainToJpegRenderer;
+import org.springframework.content.renditions.renderers.PlainTextToJpegRenderer;
 import org.springframework.content.renditions.renderers.WordToJpegRenderer;
 import org.springframework.context.annotation.AnnotationConfigApplicationContext;
 import org.springframework.context.annotation.Configuration;
@@ -43,7 +43,7 @@ public class ContentRenditionsAutoConfigurationTest {
                 context.refresh();
 
                 assertThat(context.getBean(PdfToJpegRenderer.class)).isNotNull();
-                assertThat(context.getBean(TextplainToJpegRenderer.class)).isNotNull();
+                assertThat(context.getBean(PlainTextToJpegRenderer.class)).isNotNull();
                 assertThat(context.getBean(WordToJpegRenderer.class)).isNotNull();
 
                 assertThat(context.getBean(JpegToPngRenditionProvider.class)).isNotNull();
