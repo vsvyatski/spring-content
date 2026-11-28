@@ -5,8 +5,8 @@ import org.springframework.boot.autoconfigure.condition.ConditionalOnClass;
 import org.springframework.boot.autoconfigure.condition.ConditionalOnWebApplication;
 import org.springframework.boot.context.properties.ConfigurationProperties;
 import org.springframework.content.rest.config.RestConfiguration;
-import org.springframework.content.rest.config.SetContentDisposition;
-import org.springframework.content.rest.config.UnsetContentDisposition;
+import org.springframework.content.commons.store.SetContentParams.ContentDisposition;
+import org.springframework.content.commons.store.UnsetContentParams.Disposition;
 import org.springframework.context.annotation.Bean;
 import org.springframework.context.annotation.Import;
 import org.springframework.stereotype.Component;
@@ -33,9 +33,9 @@ public class ContentRestAutoConfiguration {
         private ShortcutRequestMappings requestMappings = new ShortcutRequestMappings();
         private boolean overwriteExistingContent = RestConfiguration.OVERWRITE_EXISTING_CONTENT_DEFAULT;
 
-        private SetContentDisposition setContentDisposition =
+        private ContentDisposition setContentDisposition =
             RestConfiguration.SET_CONTENT_CONTENT_DISPOSITION_DEFAULT;
-        private UnsetContentDisposition unsetContentDisposition =
+        private Disposition unsetContentDisposition =
             RestConfiguration.UNSET_CONTENT_CONTENT_DISPOSITION_DEFAULT;
 
         public URI getBaseUri() {
@@ -70,19 +70,19 @@ public class ContentRestAutoConfiguration {
             this.overwriteExistingContent = overwriteExistingContent;
         }
 
-        public SetContentDisposition getSetContentDisposition() {
+        public ContentDisposition getSetContentDisposition() {
             return this.setContentDisposition;
         }
 
-        public void setSetContentDisposition(SetContentDisposition setContentDisposition) {
+        public void setSetContentDisposition(ContentDisposition setContentDisposition) {
             this.setContentDisposition = setContentDisposition;
         }
 
-        public UnsetContentDisposition getUnsetContentDisposition() {
+        public Disposition getUnsetContentDisposition() {
             return this.unsetContentDisposition;
         }
 
-        public void setUnsetContentDisposition(UnsetContentDisposition unsetContentDisposition) {
+        public void setUnsetContentDisposition(Disposition unsetContentDisposition) {
             this.unsetContentDisposition = unsetContentDisposition;
         }
 

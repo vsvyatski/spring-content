@@ -131,6 +131,9 @@ public class ContentSearchRestController {
         if (repositories == null) {
             throw new ResourceNotFoundException("Entity has no content associations");
         }
+
+        Class<?> domainType = repoInfo.getDomainType();
+
         StoreInfo[] infos = stores.getStores(ContentStore.class, new StoreFilter() {
             @Override
             public String name() {
@@ -139,7 +142,7 @@ public class ContentSearchRestController {
 
             @Override
             public boolean matches(StoreInfo info) {
-                return repoInfo.getDomainType().equals(info.getDomainObjectClass());
+                return domainType.equals(info.getDomainObjectClass());
             }
         });
 
@@ -148,7 +151,7 @@ public class ContentSearchRestController {
         }
 
         if (infos.length > 1) {
-            throw new IllegalStateException(String.format("Too many content association for Entity %s", repoInfo.getDomainType().getCanonicalName()));
+            throw new IllegalStateException(String.format("Too many content association for Entity %s", domainType.getCanonicalName()));
         }
 
         StoreInfo info = infos[0];
@@ -190,11 +193,14 @@ public class ContentSearchRestController {
         final List<Object> results = new ArrayList<>();
 
         RepositoryInformation ri = RepositoryUtils.findRepositoryInformation(repositories, repository);
+        if (ri == null) {
+            throw new ResourceNotFoundException();
+        }
         Class<?> domainClass = ri.getDomainType();
 
         if (returnType.equals(InternalResult.class)) {
 
-            boolean idFieldEqualsContentIdField = isIdFieldOverloaded(repoInfo.getDomainType());
+            boolean idFieldEqualsContentIdField = isIdFieldOverloaded(domainType);
 
             List<Object> entityIds = new ArrayList<>();
             List<Object> contentIds = new ArrayList<>();

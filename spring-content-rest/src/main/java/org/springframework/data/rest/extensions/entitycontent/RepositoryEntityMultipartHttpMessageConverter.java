@@ -1,6 +1,7 @@
 package org.springframework.data.rest.extensions.entitycontent;
 
 import com.fasterxml.jackson.annotation.JsonProperty;
+import org.jspecify.annotations.NonNull;
 import org.springframework.beans.BeanWrapper;
 import org.springframework.beans.BeanWrapperImpl;
 import org.springframework.beans.InvalidPropertyException;
@@ -39,7 +40,7 @@ public class RepositoryEntityMultipartHttpMessageConverter implements HttpMessag
     }
 
     @Override
-    public boolean canRead(Class clazz, MediaType mediaType) {
+    public boolean canRead(@NonNull Class<?> clazz, MediaType mediaType) {
         if (mediaType == null || !mediaType.includes(MediaType.MULTIPART_FORM_DATA)) {
             return false;
         }
@@ -48,19 +49,20 @@ public class RepositoryEntityMultipartHttpMessageConverter implements HttpMessag
     }
 
     @Override
-    public boolean canWrite(Class clazz, MediaType mediaType) {
+    public boolean canWrite(@NonNull Class<?> clazz, MediaType mediaType) {
         return false;
     }
 
     @Override
-    public List<MediaType> getSupportedMediaTypes() {
+    public @NonNull List<MediaType> getSupportedMediaTypes() {
         return Collections.singletonList(MediaType.MULTIPART_FORM_DATA);
     }
 
     @Override
-    public Object read(Class clazz, HttpInputMessage inputMessage) throws IOException, HttpMessageNotReadableException {
-        if (inputMessage instanceof ServletServerHttpRequest == false) {
-            return null;
+    public @NonNull Object read(@NonNull Class<?> clazz, @NonNull HttpInputMessage inputMessage) throws IOException, HttpMessageNotReadableException {
+        if (!(inputMessage instanceof ServletServerHttpRequest)) {
+            throw new HttpMessageNotReadableException(
+                "Multipart entity conversion requires ServletServerHttpRequest", inputMessage);
         }
 
         BeanWrapper wrapper = new BeanWrapperImpl(clazz);
@@ -69,7 +71,7 @@ public class RepositoryEntityMultipartHttpMessageConverter implements HttpMessag
         while (paramNames.hasMoreElements()) {
             String paramName = paramNames.nextElement();
 
-            PropertyDescriptor descriptor = null;
+            PropertyDescriptor descriptor;
             try {
                 descriptor = wrapper.getPropertyDescriptor(paramName);
             } catch (InvalidPropertyException ipe) {
@@ -88,23 +90,33 @@ public class RepositoryEntityMultipartHttpMessageConverter implements HttpMessag
         HttpHeaders headers = new HttpHeaders(inputMessage.getHeaders());
         headers.setContentType(MediaType.APPLICATION_JSON);
 
-        return delegate.read(clazz, new HttpInputMessage() {
+        HttpInputMessage jsonInput = new HttpInputMessage() {
             @Override
-            public InputStream getBody() throws IOException {
+            public @NonNull InputStream getBody() {
                 ObjectMapper mapper = new ObjectMapper();
                 String convertedFormData = mapper.writeValueAsString(paramsMap);
                 return new ByteArrayInputStream(convertedFormData.getBytes());
             }
 
             @Override
-            public HttpHeaders getHeaders() {
+            public @NonNull HttpHeaders getHeaders() {
                 return headers;
             }
-        });
+        };
+
+        return readDelegate(clazz, jsonInput);
+    }
+
+    @SuppressWarnings("unchecked")
+    private Object readDelegate(Class<?> clazz, HttpInputMessage inputMessage) throws IOException, HttpMessageNotReadableException {
+        HttpMessageConverter<Object> objectConverter = (HttpMessageConverter<Object>) delegate;
+        return objectConverter.read(clazz, inputMessage);
     }
 
     @Override
-    public void write(Object o, MediaType contentType, HttpOutputMessage outputMessage) throws IOException, HttpMessageNotWritableException {
+    public void write(@NonNull Object o, MediaType contentType, @NonNull HttpOutputMessage outputMessage)
+        throws IOException, HttpMessageNotWritableException {
+
         throw new UnsupportedEncodingException();
     }
 

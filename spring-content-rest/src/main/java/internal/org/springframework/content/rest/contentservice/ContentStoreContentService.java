@@ -216,11 +216,10 @@ public class ContentStoreContentService implements ContentService {
             if (headers.containsHeader(HttpHeaders.CONTENT_LENGTH)) {
                 contentLength = headers.getContentLength();
             }
-            int ordinal = config.getSetContentDisposition().ordinal();
             argsList.add(new SetContentParams(
                 contentLength,
                 config.overwriteExistingContent(),
-                SetContentParams.ContentDisposition.values()[ordinal]));
+                config.getSetContentDisposition()));
         }
 
         try {
@@ -258,8 +257,7 @@ public class ContentStoreContentService implements ContentService {
 
         Object unsetParams = null;
         if (methodsToUse[0].getParameters().length == 3 && methodsToUse[0].getParameters()[2].getType().equals(UnsetContentParams.class)) {
-            int ordinal = config.getUnsetContentDisposition().ordinal();
-            unsetParams = new UnsetContentParams(UnsetContentParams.Disposition.values()[ordinal]);
+            unsetParams = new UnsetContentParams(config.getUnsetContentDisposition());
         }
 
         ReflectionUtils.makeAccessible(methodsToUse[0]);

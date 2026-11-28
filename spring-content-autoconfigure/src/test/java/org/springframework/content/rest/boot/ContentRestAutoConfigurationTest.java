@@ -17,8 +17,8 @@ import org.springframework.boot.jackson.autoconfigure.JacksonAutoConfiguration;
 import org.springframework.boot.web.context.servlet.AnnotationConfigServletWebApplicationContext;
 import org.springframework.context.annotation.Configuration;
 import org.springframework.mock.web.MockServletContext;
-import org.springframework.content.rest.config.SetContentDisposition;
-import org.springframework.content.rest.config.UnsetContentDisposition;
+import org.springframework.content.commons.store.SetContentParams.ContentDisposition;
+import org.springframework.content.commons.store.UnsetContentParams.Disposition;
 import org.springframework.web.context.support.AnnotationConfigWebApplicationContext;
 
 import java.net.URI;
@@ -94,9 +94,9 @@ public class ContentRestAutoConfigurationTest {
             assertThat(context.getBean(ContentRestAutoConfiguration.ContentRestProperties.class).shortcutRequestMappings().excludes()).isEqualTo("GET=a/b,c/d:PUT=*/*");
             assertThat(context.getBean(ContentRestAutoConfiguration.ContentRestProperties.class).getOverwriteExistingContent()).isFalse();
             assertThat(context.getBean(ContentRestAutoConfiguration.ContentRestProperties.class).getSetContentDisposition())
-                .isEqualTo(SetContentDisposition.CreateNew);
+                .isEqualTo(ContentDisposition.CreateNew);
             assertThat(context.getBean(ContentRestAutoConfiguration.ContentRestProperties.class).getUnsetContentDisposition())
-                .isEqualTo(UnsetContentDisposition.Keep);
+                .isEqualTo(Disposition.Keep);
 
             assertThat(context.getBean(SpringBootContentRestConfigurer.class)).isNotNull();
 

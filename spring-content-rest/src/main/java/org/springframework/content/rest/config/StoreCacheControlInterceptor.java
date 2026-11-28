@@ -73,9 +73,8 @@ public class StoreCacheControlInterceptor implements HandlerInterceptor {
             this.interceptor = interceptor;
         }
 
-        public StoreCacheControlConfigurer antMatcher(String pattern, CacheControl cacheControl) {
+        public void antMatcher(String pattern, CacheControl cacheControl) {
             interceptor.addCacheControlRule(new CacheControlRule(pattern, cacheControl));
-            return this;
         }
     }
 }

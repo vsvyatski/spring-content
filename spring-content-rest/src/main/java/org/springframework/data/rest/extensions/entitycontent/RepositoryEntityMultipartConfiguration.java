@@ -1,5 +1,6 @@
 package org.springframework.data.rest.extensions.entitycontent;
 
+import org.jspecify.annotations.NonNull;
 import org.springframework.context.annotation.Bean;
 import org.springframework.context.annotation.Conditional;
 import org.springframework.context.annotation.Configuration;
@@ -15,7 +16,7 @@ public class RepositoryEntityMultipartConfiguration {
     @Bean
     public RepositoryRestConfigurer entityMultipartHttpMessageConverterConfigurer() {
         return new RepositoryRestConfigurer() {
-            public void configureHttpMessageConverters(List<HttpMessageConverter<?>> messageConverters) {
+            public void configureHttpMessageConverters(@NonNull List<HttpMessageConverter<?>> messageConverters) {
                 var multipartConverters = messageConverters.stream()
                     .map(RepositoryEntityMultipartHttpMessageConverter::new)
                     .toList();

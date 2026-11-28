@@ -29,9 +29,9 @@ public @interface RestResource {
     String path() default "";
 
     /**
-     * The name of the linkrel element to be exported
+     * The name of the linkRel element to be exported
      *
-     * @return the linkrel element
+     * @return the linkRel element
      */
     String linkRel() default "";
 }

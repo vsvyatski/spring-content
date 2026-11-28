@@ -15,6 +15,8 @@ import org.springframework.beans.factory.InitializingBean;
 import org.springframework.beans.factory.NoSuchBeanDefinitionException;
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.content.commons.mappingcontext.MappingContext;
+import org.springframework.content.commons.store.SetContentParams.ContentDisposition;
+import org.springframework.content.commons.store.UnsetContentParams.Disposition;
 import org.springframework.content.commons.storeservice.StoreResolver;
 import org.springframework.content.commons.storeservice.Stores;
 import org.springframework.content.rest.config.StoreCacheControlInterceptor.StoreCacheControlConfigurer;
@@ -52,8 +54,8 @@ public class RestConfiguration implements InitializingBean {
 
     private static final URI NO_URI = URI.create("");
     public static boolean OVERWRITE_EXISTING_CONTENT_DEFAULT = true;
-    public static SetContentDisposition SET_CONTENT_CONTENT_DISPOSITION_DEFAULT = SetContentDisposition.Overwrite;
-    public static UnsetContentDisposition UNSET_CONTENT_CONTENT_DISPOSITION_DEFAULT = UnsetContentDisposition.Remove;
+    public static ContentDisposition SET_CONTENT_CONTENT_DISPOSITION_DEFAULT = ContentDisposition.Overwrite;
+    public static Disposition UNSET_CONTENT_CONTENT_DISPOSITION_DEFAULT = Disposition.Remove;
     public static boolean FULLY_QUALIFIED_DEFAULTS_DEFAULT = true;
     public static boolean SHORTCUT_LINKS_DEFAULT = true;
     @Autowired
@@ -67,8 +69,8 @@ public class RestConfiguration implements InitializingBean {
     private boolean fullyQualifiedLinks = FULLY_QUALIFIED_DEFAULTS_DEFAULT;
     private boolean shortcutLinks = SHORTCUT_LINKS_DEFAULT;
     private boolean overwriteExistingContent = OVERWRITE_EXISTING_CONTENT_DEFAULT;
-    private SetContentDisposition setContentDisposition = SET_CONTENT_CONTENT_DISPOSITION_DEFAULT;
-    private UnsetContentDisposition unsetContentDisposition = UNSET_CONTENT_CONTENT_DISPOSITION_DEFAULT;
+    private ContentDisposition setContentDisposition = SET_CONTENT_CONTENT_DISPOSITION_DEFAULT;
+    private Disposition unsetContentDisposition = UNSET_CONTENT_CONTENT_DISPOSITION_DEFAULT;
     private final ConverterRegistry converters = new DefaultConversionService();
 
     private final Map<Class<?>, DomainTypeConfig> domainTypeConfigMap = new HashMap<>();
@@ -113,19 +115,19 @@ public class RestConfiguration implements InitializingBean {
         this.overwriteExistingContent = overwriteExistingContent;
     }
 
-    public SetContentDisposition getSetContentDisposition() {
+    public ContentDisposition getSetContentDisposition() {
         return setContentDisposition;
     }
 
-    public void setSetContentDisposition(SetContentDisposition setContentDisposition) {
+    public void setSetContentDisposition(ContentDisposition setContentDisposition) {
         this.setContentDisposition = setContentDisposition;
     }
 
-    public UnsetContentDisposition getUnsetContentDisposition() {
+    public Disposition getUnsetContentDisposition() {
         return unsetContentDisposition;
     }
 
-    public void setUnsetContentDisposition(UnsetContentDisposition unsetContentDisposition) {
+    public void setUnsetContentDisposition(Disposition unsetContentDisposition) {
         this.unsetContentDisposition = unsetContentDisposition;
     }
 

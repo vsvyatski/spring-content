@@ -8,8 +8,8 @@ import org.junit.jupiter.api.DisplayName;
 import org.junit.jupiter.api.Nested;
 import org.junit.jupiter.api.Test;
 import org.springframework.content.rest.config.RestConfiguration;
-import org.springframework.content.rest.config.SetContentDisposition;
-import org.springframework.content.rest.config.UnsetContentDisposition;
+import org.springframework.content.commons.store.SetContentParams.ContentDisposition;
+import org.springframework.content.commons.store.UnsetContentParams.Disposition;
 import org.springframework.http.MediaType;
 
 import java.net.URI;
@@ -227,7 +227,7 @@ public class SpringBootContentRestConfigurerTest {
                 exclusions = mock(RestConfiguration.Exclusions.class);
                 when(restConfig.shortcutExclusions()).thenReturn(exclusions);
 
-                properties.setSetContentDisposition(SetContentDisposition.CreateNew);
+                properties.setSetContentDisposition(ContentDisposition.CreateNew);
 
                 configurer = new SpringBootContentRestConfigurer(properties);
                 configurer.configure(restConfig);
@@ -235,7 +235,7 @@ public class SpringBootContentRestConfigurerTest {
 
             @Test
             void shouldSetPropertyOnRestConfiguration() {
-                verify(restConfig).setSetContentDisposition(SetContentDisposition.CreateNew);
+                verify(restConfig).setSetContentDisposition(ContentDisposition.CreateNew);
             }
         }
 
@@ -249,7 +249,7 @@ public class SpringBootContentRestConfigurerTest {
                 exclusions = mock(RestConfiguration.Exclusions.class);
                 when(restConfig.shortcutExclusions()).thenReturn(exclusions);
 
-                properties.setUnsetContentDisposition(UnsetContentDisposition.Keep);
+                properties.setUnsetContentDisposition(Disposition.Keep);
 
                 configurer = new SpringBootContentRestConfigurer(properties);
                 configurer.configure(restConfig);
@@ -257,7 +257,7 @@ public class SpringBootContentRestConfigurerTest {
 
             @Test
             void shouldSetPropertyOnRestConfiguration() {
-                verify(restConfig).setUnsetContentDisposition(UnsetContentDisposition.Keep);
+                verify(restConfig).setUnsetContentDisposition(Disposition.Keep);
             }
         }
 
