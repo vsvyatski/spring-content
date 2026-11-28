@@ -18,29 +18,29 @@ import java.util.stream.Collectors;
 public class RestResourceMappingBuilder implements ClassVisitor {
 
     private final Function<RestResource, String> segmentProvider;
-    private Stack<String> segments = new Stack<>();
-    private Stack<String> uriSegments = new Stack<>();
-    private Map<String, String> mappings = new HashMap<>();
+    private final Stack<String> segments = new Stack<>();
+    private final Stack<String> uriSegments = new Stack<>();
+    private final Map<String, String> mappings = new HashMap<>();
 
-    private Map<String, Boolean> visited = new HashMap<>();
-    private Map<String, Boolean> looseModes = new HashMap<>();
+    private final Map<String, Boolean> visited = new HashMap<>();
+    private final Map<String, Boolean> looseModes = new HashMap<>();
 
     public RestResourceMappingBuilder(Function<RestResource, String> segmentProvider) {
         this.segmentProvider = segmentProvider;
     }
 
     @Override
-    public boolean visitClass(String path, Class<?> klazz) {
-        visited.put(klazz + ":" + path(segments), false);
-        looseModes.put(klazz + ":" + path(segments), ContentPropertyUtils.contentIdFieldCount(klazz) == 1);
+    public boolean visitClass(String path, Class<?> clazz) {
+        visited.put(clazz + ":" + String.join("/", segments), false);
+        looseModes.put(clazz + ":" + String.join("/", segments), ContentPropertyUtils.contentIdFieldCount(clazz) == 1);
         return true;
     }
 
     @Override
-    public boolean visitFieldBefore(String path, Class<?> klazz, Field f) {
+    public boolean visitFieldBefore(String path, Class<?> clazz, Field f) {
         if (isObject(f) ||
-            (f.isAnnotationPresent(ContentId.class) && looseModes.get(klazz + ":" + path(segments)) == Boolean.FALSE ||
-                f.isAnnotationPresent(ContentId.class) && looseModes.get(klazz + ":" + path(segments)) == Boolean.TRUE && segments.size() == 0)) {
+            (f.isAnnotationPresent(ContentId.class) && looseModes.get(clazz + ":" + String.join("/", segments)) == Boolean.FALSE ||
+                f.isAnnotationPresent(ContentId.class) && looseModes.get(clazz + ":" + String.join("/", segments)) == Boolean.TRUE && segments.isEmpty())) {
             RestResource restResource = f.getAnnotation(RestResource.class);
             if (restResource != null) {
                 String segment = segmentProvider.apply(restResource);
@@ -65,23 +65,23 @@ public class RestResourceMappingBuilder implements ClassVisitor {
             } else {
                 uriSegments.push(f.getName());
             }
-            visited.put(klazz + ":" + path(segments), true);
+            visited.put(clazz + ":" + String.join("/", segments), true);
         }
         return true;
     }
 
     @Override
-    public boolean visitField(String path, Class<?> klazz, Field f) {
+    public boolean visitField(String path, Class<?> clazz, Field f) {
         if (f.isAnnotationPresent(ContentId.class)) {
-            mappings.put(path(uriSegments), path(segments));
+            mappings.put(String.join("/", uriSegments), String.join("/", segments));
         }
 
         return true;
     }
 
     @Override
-    public boolean visitFieldAfter(String path, Class<?> klazz, Field f) {
-        if (visited.get(klazz + ":" + path(segments)) == true) {
+    public boolean visitFieldAfter(String path, Class<?> clazz, Field f) {
+        if (visited.get(clazz + ":" + String.join("/", segments)) == true) {
             segments.pop();
             uriSegments.pop();
         }
@@ -89,7 +89,7 @@ public class RestResourceMappingBuilder implements ClassVisitor {
     }
 
     @Override
-    public void visitClassEnd(String path, Class<?> klazz) {
+    public void visitClassEnd(String path, Class<?> clazz) {
     }
 
     public Map<String, String> getMappings() {
@@ -97,28 +97,16 @@ public class RestResourceMappingBuilder implements ClassVisitor {
     }
 
     public Map<String, String> getInverseMappings() {
-        return mappings.entrySet()
-            .stream()
+        return mappings.entrySet().stream()
             .collect(Collectors.toMap(Map.Entry::getValue, Map.Entry::getKey));
     }
 
     private boolean isObject(Field field) {
-        return field.getType().isPrimitive() == false &&
-            field.getType().equals(String.class) == false &&
-            field.getType().equals(UUID.class) == false &&
-            field.getType().isEnum() == false &&
-            ContentPropertyUtils.isWrapperType(field.getType()) == false &&
-            ContentPropertyUtils.isRelationshipField(field) == false;
-    }
-
-    private String path(Stack<String> segments) {
-        String fqPath = "";
-        for (int i = 0; i < segments.size(); i++) {
-            if (i > 0) {
-                fqPath += "/";
-            }
-            fqPath += segments.get(i);
-        }
-        return fqPath;
+        return !field.getType().isPrimitive() &&
+            !field.getType().equals(String.class) &&
+            !field.getType().equals(UUID.class) &&
+            !field.getType().isEnum() &&
+            !ContentPropertyUtils.isWrapperType(field.getType()) &&
+            !ContentPropertyUtils.isRelationshipField(field);
     }
 }

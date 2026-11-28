@@ -1,19 +1,16 @@
 package internal.org.springframework.content.rest.mappingcontext;
 
 import org.springframework.content.commons.mappingcontext.ClassWalker;
+import org.springframework.content.rest.RestResource;
 
 import java.util.HashMap;
 import java.util.Map;
 
 public class ContentPropertyToLinkRelMappingContext {
 
-    private Map<Class<?>, Map<String, String>> mappings = new HashMap<Class<?>, Map<String, String>>();
-
-    public ContentPropertyToLinkRelMappingContext() {
-    }
+    private final Map<Class<?>, Map<String, String>> mappings = new HashMap<>();
 
     public Map<String, String> getMappings(Class<?> domainClass) {
-
         Map<String, String> mappings = this.mappings.get(domainClass);
         if (mappings == null) {
             mappings = resolveMappings(domainClass);
@@ -22,7 +19,7 @@ public class ContentPropertyToLinkRelMappingContext {
     }
 
     private Map<String, String> resolveMappings(Class<?> domainClass) {
-        RestResourceMappingBuilder visitor = new RestResourceMappingBuilder((rr) -> rr.linkRel());
+        RestResourceMappingBuilder visitor = new RestResourceMappingBuilder(RestResource::linkRel);
         ClassWalker walker = new ClassWalker(visitor);
         walker.accept(domainClass);
         Map<String, String> mappings = visitor.getMappings();

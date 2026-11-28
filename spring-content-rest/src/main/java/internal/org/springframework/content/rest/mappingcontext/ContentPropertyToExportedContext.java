@@ -8,10 +8,9 @@ import java.util.Map;
 
 public class ContentPropertyToExportedContext {
 
-    private Map<Class<?>, Map<String, Boolean>> mappings = new HashMap<Class<?>, Map<String, Boolean>>();
+    private final Map<Class<?>, Map<String, Boolean>> mappings = new HashMap<>();
 
     public Map<String, Boolean> getMappings(Class<?> domainClass) {
-
         Map<String, Boolean> mappings = this.mappings.get(domainClass);
         if (mappings == null) {
             mappings = resolveMappings(domainClass);
@@ -31,10 +30,10 @@ public class ContentPropertyToExportedContext {
     private Map<String, Boolean> collapse(Map<String, String> mappings) {
         Map<String, Boolean> collapsedMappings = new HashMap<>();
         for (Map.Entry<String, String> entry : mappings.entrySet()) {
-            Boolean exported = true;
+            boolean exported = true;
             String[] segments = entry.getValue().split("/");
-            for (int i = 0; i < segments.length; i++) {
-                exported = exported & valueOf(segments[i]);
+            for (String segment : segments) {
+                exported = exported & valueOf(segment);
             }
             collapsedMappings.put(entry.getKey(), exported);
         }
@@ -42,9 +41,6 @@ public class ContentPropertyToExportedContext {
     }
 
     private Boolean valueOf(String segment) {
-        if (segment.toLowerCase(Locale.ROOT).equals("false")) {
-            return false;
-        }
-        return true;
+        return !segment.toLowerCase(Locale.ROOT).equals("false");
     }
 }

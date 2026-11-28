@@ -1,14 +1,10 @@
 package internal.org.springframework.content.rest.links;
 
-import internal.org.springframework.content.rest.controllers.StoreRestController;
-import internal.org.springframework.content.rest.io.StoreResource;
 import internal.org.springframework.content.rest.mappingcontext.ContentPropertyToLinkRelMappingContext;
 import internal.org.springframework.content.rest.mappingcontext.ContentPropertyToRequestMappingContext;
 import internal.org.springframework.content.rest.utils.StoreUtils;
-import jakarta.servlet.http.HttpServletRequest;
-import jakarta.servlet.http.HttpServletResponse;
-import org.apache.commons.logging.Log;
-import org.apache.commons.logging.LogFactory;
+import org.jspecify.annotations.NullMarked;
+import org.jspecify.annotations.Nullable;
 import org.springframework.aop.support.AopUtils;
 import org.springframework.content.commons.mappingcontext.ContentProperty;
 import org.springframework.content.commons.mappingcontext.MappingContext;
@@ -26,17 +22,13 @@ import org.springframework.hateoas.Link;
 import org.springframework.hateoas.server.LinkBuilder;
 import org.springframework.hateoas.server.RepresentationModelProcessor;
 import org.springframework.hateoas.server.core.LinkBuilderSupport;
-import org.springframework.http.HttpHeaders;
 import org.springframework.util.Assert;
-import org.springframework.util.ReflectionUtils;
 import org.springframework.util.StringUtils;
 import org.springframework.web.util.UriComponents;
 
-import java.lang.reflect.Method;
 import java.net.URI;
 import java.util.List;
 import java.util.Map;
-import java.util.Optional;
 
 import static java.lang.String.format;
 
@@ -44,24 +36,17 @@ import static java.lang.String.format;
  * Adds content and content collection links to Spring Data REST Entity Resources.
  *
  * @author warrep
- *
+ * @author Vladimir Svyatski
  */
+@NullMarked
 public class ContentLinksResourceProcessor implements RepresentationModelProcessor<PersistentEntityResource> {
-
-    private static final Log log = LogFactory.getLog(ContentLinksResourceProcessor.class);
-
-    private static Method GET_CONTENT_METHOD = ReflectionUtils.findMethod(StoreRestController.class, "getContent", HttpServletRequest.class, HttpServletResponse.class, HttpHeaders.class, StoreResource.class);
-
-    static {
-        Assert.notNull(GET_CONTENT_METHOD, "Unable to find StoreRestController.getContent method");
-    }
 
     private final ContentPropertyToRequestMappingContext requestMappingContext;
     private final ContentPropertyToLinkRelMappingContext linkRelMappingContext;
 
-    private Stores stores;
-    private RestConfiguration config;
-    private MappingContext mappingContext;
+    private final Stores stores;
+    private final RestConfiguration config;
+    private final MappingContext mappingContext;
 
     public ContentLinksResourceProcessor(Stores stores, RestConfiguration config, MappingContext mappingContext, ContentPropertyToRequestMappingContext requestMappingContext, ContentPropertyToLinkRelMappingContext linkRelMappingContext) {
         this.stores = stores;
@@ -77,11 +62,7 @@ public class ContentLinksResourceProcessor implements RepresentationModelProcess
 
     @Override
     public PersistentEntityResource process(final PersistentEntityResource resource) {
-
         Object object = resource.getContent();
-        if (object == null)
-            return resource;
-
         if (isProjection(object)) {
             object = getProjectionTarget(object);
         }
@@ -103,7 +84,7 @@ public class ContentLinksResourceProcessor implements RepresentationModelProcess
 
         if (contentProperties.size() == 1 && config.shortcutLinks() && !config.fullyQualifiedLinks()) {
             // for compatibility with v0.x.0 versions
-            originalLink(config.getBaseUri(), store, entityId).ifPresent((l) -> addLink(resource, l));
+            addLink(resource, originalLink(config.getBaseUri(), store, entityId));
 
             addLink(resource, shortcutLink(config.getBaseUri(), store, entityId, StringUtils
                 .uncapitalize(StoreUtils.getSimpleName(store))));
@@ -117,7 +98,6 @@ public class ContentLinksResourceProcessor implements RepresentationModelProcess
     }
 
     private void addLink(PersistentEntityResource resource, Link l) {
-
         if (resource.hasLink(l.getRel())) {
             for (Link existingLink : resource.getLinks(l.getRel())) {
                 if (existingLink.getHref().equals(l.getHref())) {
@@ -130,21 +110,20 @@ public class ContentLinksResourceProcessor implements RepresentationModelProcess
     }
 
     private String propertyLinkRel(StoreInfo storeInfo, Map.Entry<String, ContentProperty> contentProperty) {
-//        String uriPath = StringUtils.uncapitalize(contentProperty.getKey());
         String uriPath = contentProperty.getKey();
-        Map<String, String> linkrelMappings = this.linkRelMappingContext.getMappings(storeInfo.getDomainObjectClass());
-        String linkrel = linkrelMappings.get(uriPath);
-        if (linkrel == null || !StringUtils.hasLength(linkrel)) {
-            linkrel = uriPath;
+        Map<String, String> linkRelMappings = this.linkRelMappingContext.getMappings(storeInfo.getDomainObjectClass());
+        String linkRel = linkRelMappings.get(uriPath);
+        if (!StringUtils.hasLength(linkRel)) {
+            linkRel = uriPath;
         }
 
         Class<?> storeIface = storeInfo.getInterface();
         StoreRestResource exportSpec = storeIface.getAnnotation(StoreRestResource.class);
         if (exportSpec != null && StringUtils.hasLength(exportSpec.linkRel())) {
-            linkrel = exportSpec.linkRel() + "/" + linkrel;
+            linkRel = exportSpec.linkRel() + "/" + linkRel;
         }
 
-        return linkrel;
+        return linkRel;
     }
 
     private String entityRel(StoreInfo storeInfo, String defaultLinkRel) {
@@ -157,31 +136,19 @@ public class ContentLinksResourceProcessor implements RepresentationModelProcess
         return entityLinkRel;
     }
 
-    private Optional<Link> originalLink(URI baseUri, StoreInfo store, Object id) {
-
-        if (id == null) {
-            return Optional.empty();
-        }
-
-        return Optional.of(shortcutLink(baseUri, store, id, StoreUtils.storePath(store)));
+    private Link originalLink(URI baseUri, StoreInfo store, Object id) {
+        return shortcutLink(baseUri, store, id, StoreUtils.storePath(store));
     }
 
     private Link shortcutLink(URI baseUri, StoreInfo store, Object id, String defaultLinkRel) {
-
-        LinkBuilder builder = StoreLinkBuilder.linkTo(new BaseUri(baseUri), store);
-
-        builder = builder.slash(id);
-
+        LinkBuilder builder = StoreLinkBuilder.linkTo(new BaseUri(baseUri), store).slash(id);
         return builder.withRel(entityRel(store, defaultLinkRel));
     }
 
     private Link fullyQualifiedLink(URI baseUri, StoreInfo store, Object id, Map.Entry<String, ContentProperty> contentPropertyEntry) {
-
         Assert.notNull(id, "id must not be null");
 
-        LinkBuilder builder = StoreLinkBuilder.linkTo(new BaseUri(baseUri), store);
-
-        builder = builder.slash(id);
+        LinkBuilder builder = StoreLinkBuilder.linkTo(new BaseUri(baseUri), store).slash(id);
 
         String requestMapping = requestMappingContext.getMappings(store.getDomainObjectClass()).get(contentPropertyEntry.getKey());
         if (StringUtils.hasText(requestMapping)) {
@@ -201,9 +168,10 @@ public class ContentLinksResourceProcessor implements RepresentationModelProcess
         return AopUtils.isAopProxy(object);
     }
 
+    @NullMarked
     public static class StoreLinkBuilder extends LinkBuilderSupport<StoreLinkBuilder> {
 
-        public StoreLinkBuilder(BaseUri baseUri, StoreInfo store) {
+        public StoreLinkBuilder(BaseUri baseUri, @Nullable StoreInfo store) {
             super(baseUri.getUriComponentsBuilder().path(storePath(store)).build());
         }
 
@@ -211,7 +179,7 @@ public class ContentLinksResourceProcessor implements RepresentationModelProcess
             return new StoreLinkBuilder(baseUri, store);
         }
 
-        private static String storePath(StoreInfo store) {
+        private static String storePath(@Nullable StoreInfo store) {
             if (store == null) {
                 return "";
             }

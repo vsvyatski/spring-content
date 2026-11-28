@@ -1,5 +1,7 @@
 package internal.org.springframework.content.rest.io;
 
+import org.jspecify.annotations.NullMarked;
+import org.jspecify.annotations.Nullable;
 import org.springframework.content.commons.io.DeletableResource;
 import org.springframework.content.commons.storeservice.StoreInfo;
 import org.springframework.core.io.Resource;
@@ -19,13 +21,18 @@ import java.nio.channels.WritableByteChannel;
 import java.nio.file.Files;
 import java.nio.file.Paths;
 
+/**
+ * {@link StoreResource} for unassociated content at a store path (no entity).
+ *
+ * @author Vladimir Svyatski
+ */
+@NullMarked
 public class StoreResourceImpl implements Resource, StoreResource {
 
-    private Resource delegate;
-    private StoreInfo storeInfo;
+    private final Resource delegate;
+    private final StoreInfo storeInfo;
 
     public StoreResourceImpl(StoreInfo storeInfo, Resource delegate) {
-
         Assert.notNull(storeInfo, "storeInfo cannot be null");
         Assert.notNull(delegate, "delegate cannot be null");
 
@@ -35,13 +42,11 @@ public class StoreResourceImpl implements Resource, StoreResource {
 
     @Override
     public StoreInfo getStoreInfo() {
-
         return storeInfo;
     }
 
     @Override
-    public Object getETag() {
-
+    public @Nullable Object getETag() {
         try {
             return this.lastModified();
         } catch (IOException e) {
@@ -51,9 +56,13 @@ public class StoreResourceImpl implements Resource, StoreResource {
 
     @Override
     public MediaType getMimeType() {
+        String filename = getFilename();
+        if (filename == null) {
+            return MediaType.valueOf("");
+        }
         final String mimeType;
         try {
-            mimeType = Files.probeContentType(Paths.get(this.getFilename()));
+            mimeType = Files.probeContentType(Paths.get(filename));
         } catch (IOException e) {
             throw new RuntimeException(e);
         }
@@ -73,8 +82,7 @@ public class StoreResourceImpl implements Resource, StoreResource {
     }
 
     @Override
-    public InputStream getInputStream()
-        throws IOException {
+    public InputStream getInputStream() throws IOException {
         return delegate.getInputStream();
     }
 
@@ -99,49 +107,42 @@ public class StoreResourceImpl implements Resource, StoreResource {
     }
 
     @Override
-    public URL getURL()
-        throws IOException {
+    public URL getURL() throws IOException {
         return delegate.getURL();
     }
 
     @Override
-    public URI getURI()
-        throws IOException {
+    public URI getURI() throws IOException {
         return delegate.getURI();
     }
 
     @Override
-    public File getFile()
-        throws IOException {
+    public File getFile() throws IOException {
         return delegate.getFile();
     }
 
     @Override
-    public ReadableByteChannel readableChannel()
-        throws IOException {
+    public ReadableByteChannel readableChannel() throws IOException {
         return delegate.readableChannel();
     }
 
     @Override
-    public long contentLength()
-        throws IOException {
+    public long contentLength() throws IOException {
         return delegate.contentLength();
     }
 
     @Override
-    public long lastModified()
-        throws IOException {
+    public long lastModified() throws IOException {
         return delegate.lastModified();
     }
 
     @Override
-    public Resource createRelative(String relativePath)
-        throws IOException {
+    public Resource createRelative(String relativePath) throws IOException {
         return delegate.createRelative(relativePath);
     }
 
     @Override
-    public String getFilename() {
+    public @Nullable String getFilename() {
         return delegate.getFilename();
     }
 
@@ -156,20 +157,17 @@ public class StoreResourceImpl implements Resource, StoreResource {
     }
 
     @Override
-    public OutputStream getOutputStream()
-        throws IOException {
+    public OutputStream getOutputStream() throws IOException {
         return ((WritableResource) delegate).getOutputStream();
     }
 
     @Override
-    public WritableByteChannel writableChannel()
-        throws IOException {
+    public WritableByteChannel writableChannel() throws IOException {
         return ((WritableResource) delegate).writableChannel();
     }
 
     @Override
-    public void delete()
-        throws IOException {
+    public void delete() throws IOException {
         ((DeletableResource) delegate).delete();
     }
 }
