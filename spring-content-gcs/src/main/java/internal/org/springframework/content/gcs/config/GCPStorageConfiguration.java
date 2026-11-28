@@ -76,7 +76,7 @@ public class GCPStorageConfiguration implements InitializingBean {
             return;
 
         for (GCPStorageConfigurer configurer : configurers) {
-            configurer.configureGCPStorageConverters(registry);
+            configurer.configureStorageConverters(registry);
         }
     }
 

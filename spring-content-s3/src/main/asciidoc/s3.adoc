@@ -142,7 +142,7 @@ public class S3StoreConfiguration  {
         return new S3StoreConfigurer() {
 
             @Override
-            public void configureS3StoreConverters(ConverterRegistry registry) {
+            public void configureStorageConverters(ConverterRegistry registry) {
                 registry.addConverter(new Converter<TestEntity, S3ObjectId>() {
                     @Override
                     public S3ObjectId convert(TestEntity entity) {
@@ -180,7 +180,7 @@ public class S3StoreConfiguration  {
         return new S3StoreConfigurer() {
 
             @Override
-            public void configureS3StoreConverters(ConverterRegistry registry) {
+            public void configureStorageConverters(ConverterRegistry registry) {
 
                 registry.addConverter(new Converter<UUID,String>() {
                     @Override

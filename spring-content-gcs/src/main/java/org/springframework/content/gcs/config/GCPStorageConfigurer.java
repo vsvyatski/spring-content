@@ -1,8 +1,6 @@
 package org.springframework.content.gcs.config;
 
-import org.springframework.core.convert.converter.ConverterRegistry;
+import org.springframework.content.commons.config.StorageConfigurer;
 
-public interface GCPStorageConfigurer {
-
-    void configureGCPStorageConverters(ConverterRegistry registry);
+public interface GCPStorageConfigurer extends StorageConfigurer {
 }

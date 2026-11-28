@@ -137,7 +137,7 @@ public class AzureStoreConfiguration  {
         return new AzureStorageConfigurer() {
 
             @Override
-            public void configureAzureStorageConverters(ConverterRegistry registry) {
+            public void configureStorageConverters(ConverterRegistry registry) {
                 registry.addConverter(new Converter<TestEntity, BlobId>() {
                     @Override
                     public BlobId convert(TestEntity entity) {

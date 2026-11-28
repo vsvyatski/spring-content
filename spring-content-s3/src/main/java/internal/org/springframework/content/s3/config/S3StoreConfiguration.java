@@ -110,7 +110,7 @@ public class S3StoreConfiguration implements InitializingBean {
             return;
 
         for (S3StoreConfigurer configurer : configurers) {
-            configurer.configureS3StoreConverters(registry);
+            configurer.configureStorageConverters(registry);
         }
     }
 

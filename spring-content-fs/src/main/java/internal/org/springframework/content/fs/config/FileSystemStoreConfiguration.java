@@ -32,7 +32,7 @@ public class FileSystemStoreConfiguration {
             return;
 
         for (FileSystemStoreConfigurer configurer : configurers) {
-            configurer.configureFileSystemStoreConverters(registry);
+            configurer.configureStorageConverters(registry);
         }
     }
 

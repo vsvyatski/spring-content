@@ -105,7 +105,7 @@ public class EnableGCPStorageTest {
 
             @Test
             void shouldCallThatConfigurerToHelpSetupStore() {
-                verify(configurer).configureGCPStorageConverters(any());
+                verify(configurer).configureStorageConverters(any());
             }
         }
 
@@ -167,4 +167,3 @@ public class EnableGCPStorageTest {
         }
     }
 }
-

@@ -116,7 +116,7 @@ public class EnableAzureStorageTest {
 
             @Test
             void shouldCallThatConfigurerToHelpSetupStore() {
-                verify(configurer).configureAzureStorageConverters(any());
+                verify(configurer).configureStorageConverters(any());
             }
         }
 
@@ -178,4 +178,3 @@ public class EnableAzureStorageTest {
         }
     }
 }
-

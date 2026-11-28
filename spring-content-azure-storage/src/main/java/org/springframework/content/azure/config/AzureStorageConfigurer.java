@@ -1,8 +1,6 @@
 package org.springframework.content.azure.config;
 
-import org.springframework.core.convert.converter.ConverterRegistry;
+import org.springframework.content.commons.config.StorageConfigurer;
 
-public interface AzureStorageConfigurer {
-
-    void configureAzureStorageConverters(ConverterRegistry registry);
+public interface AzureStorageConfigurer extends StorageConfigurer {
 }

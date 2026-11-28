@@ -1,7 +1,6 @@
 package org.springframework.content.fs.config;
 
-import org.springframework.core.convert.converter.ConverterRegistry;
+import org.springframework.content.commons.config.StorageConfigurer;
 
-public interface FileSystemStoreConfigurer {
-    void configureFileSystemStoreConverters(ConverterRegistry registry);
+public interface FileSystemStoreConfigurer extends StorageConfigurer {
 }

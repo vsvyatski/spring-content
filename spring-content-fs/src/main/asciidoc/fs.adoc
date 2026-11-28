@@ -44,23 +44,23 @@ public static class ApplicationConfig {
     FileSystemResourceLoader fileSystemResourceLoader() {
         return new FileSystemResourceLoader(filesystemRoot().getAbsolutePath());
     }
-    
+
 }
 ----
 ====
 
-By default content will be stored in a randomly chosen (at application startup) folder 
+By default content will be stored in a randomly chosen (at application startup) folder
 
 == Spring Boot Configuration
 
-When using `spring-content-fs-boot-starter` the root for all file system stores will be a randomly chosen folder (at application start-up) under `java.io.tmdir`.
+When using `spring-content-fs-boot-starter` the root for all file system stores will be a randomly chosen folder (at application start-up) under `java.io.tmpdir`.
 
 The following configuration properties (prefix `spring.content.fs`) are supported.
 
 [cols="2*", options="header"]
 |=========
 | Property | Description
-| filesystemRoot | The root location where file system stores place their content (defaults to `java.io.tmpdir/<random>/`).  
+| filesystemRoot | The root location where file system stores place their content (defaults to `java.io.tmpdir/<random>/`).
 |=========
 
 == Accessing Storage
@@ -89,7 +89,7 @@ When a Resource is loaded from the Store the following rules are used to determi
 For a `Store`, when a Resource is loaded using a call to `getResource(ID location)`.
 
 - if the store's ID is typed to a `String` this will be used as-is as the resource's location
-- otherwise, if a registered Spring Converter exists that converts the Store's ID type to a String this will be used to 
+- otherwise, if a registered Spring Converter exists that converts the Store's ID type to a String this will be used to
 convert the value to a String location
 
 For an `AssociativeStore` (or indirectly a `ContentStore`), when a Resource is loaded from a call to `getResource(S entity)`:
@@ -178,7 +178,7 @@ public class FileSystemStoreConfiguration  {
 		return new FileSystemStoreConfigurer() {
 
 			@Override
-			public void configureFileSystemStoreConverters(ConverterRegistry registry) {
+			public void configureStorageConverters(ConverterRegistry registry) {
 				registry.addConverter(converter());
 			}
 		};
@@ -204,7 +204,7 @@ public static class StoreConfig {
         return new FileSystemStoreConfigurer() {
 
             @Override
-            public void configureFileSystemStoreConverters(ConverterRegistry registry) {
+            public void configureStorageConverters(ConverterRegistry registry) {
                 registry.addConverter(new Converter<Document, String>() {
 
                     @Override
@@ -221,7 +221,7 @@ public static class StoreConfig {
 		return new FileSystemStoreConfigurer() {
 
 			@Override
-			public void configureFileSystemStoreConverters(ConverterRegistry registry) {
+			public void configureStorageConverters(ConverterRegistry registry) {
 				registry.addConverter(converter());
 			}
 		};

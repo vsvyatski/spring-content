@@ -1,8 +1,6 @@
 package org.springframework.content.s3.config;
 
-import org.springframework.core.convert.converter.ConverterRegistry;
+import org.springframework.content.commons.config.StorageConfigurer;
 
-public interface S3StoreConfigurer {
-
-    void configureS3StoreConverters(ConverterRegistry registry);
+public interface S3StoreConfigurer extends StorageConfigurer {
 }

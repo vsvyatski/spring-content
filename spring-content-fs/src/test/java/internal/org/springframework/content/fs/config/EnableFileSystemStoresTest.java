@@ -134,7 +134,7 @@ public class EnableFileSystemStoresTest {
 
             @Test
             void shouldCallThatConfigurerToHelpCustomizeStore() {
-                verify(configurer).configureFileSystemStoreConverters(any());
+                verify(configurer).configureStorageConverters(any());
             }
         }
 

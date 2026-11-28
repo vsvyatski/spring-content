@@ -35,7 +35,7 @@ public static class ApplicationConfig {
     @Bean
     public Storage storage(CredentialsProvider credentialsProvider, <1>
             GcpProjectIdProvider projectIdProvider) throws IOException {
-            
+
         return StorageOptions.newBuilder()
                 .setCredentials(credentialsProvider.getCredentials())
                 .setProjectId(projectIdProvider.getProjectId()).build().getService();
@@ -70,14 +70,14 @@ The module id for the `spring.content.storage.type.default` property is `gcs`.
 
 With GCP Storage (GCS), buckets and objects are the two main primitives, where objects are stored in buckets.  GCS has a
 flat structure with no hierarchy like you would see in a typical file system.  There are also no limits to the number
-of buckets or objects in buckets.  
+of buckets or objects in buckets.
 
 === Loading Spring Resources from a Store or AssociativeStore
 
 Resources returned by Google Cloud Storage are standard Spring Resources implementing the following interfaces:
 - `org.springframework.core.io.Resource`
 - `org.springframework.core.io.WriteableResource`
-- `org.springframework.content.commons.io.DeleteableResoure`
+- `org.springframework.content.commons.io.DeletableResource`
 
 When a Resource is loaded from the Store the following rules are used to determine the identify the `BlobId` of the
 object.
@@ -85,7 +85,7 @@ object.
 For a `Store`, when a Resource is loaded using a call to `getResource(ID location)`.
 
 - if the Store is typed to a `BlobId` this will be used as-is.
-- otherwise, if a registered Spring Converter exists that converts from Store's ID type to a `BlobId` this 
+- otherwise, if a registered Spring Converter exists that converts from Store's ID type to a `BlobId` this
 will be used to convert the location (specified in the call to `getResource`) into an instance of `BlobId`
 - otherwise, a `BlobId` is created from the default bucket and the location (specified in the call to `getResource`).
 
@@ -139,7 +139,7 @@ public class GCSStoreConfiguration  {
         return new GCPStorageConfigurer() {
 
             @Override
-            public void configureGCPStorageConverters(ConverterRegistry registry) {
+            public void configureStorageConverters(ConverterRegistry registry) {
                 registry.addConverter(new Converter<TestEntity, BlobId>() {
                     @Override
                     public BlobId convert(TestEntity entity) {

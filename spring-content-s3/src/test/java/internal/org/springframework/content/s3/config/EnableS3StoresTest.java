@@ -134,7 +134,7 @@ public class EnableS3StoresTest {
 
             @Test
             void shouldCallThatConfigurerToHelpSetupStore() {
-                verify(configurer).configureS3StoreConverters(any(ConverterRegistry.class));
+                verify(configurer).configureStorageConverters(any(ConverterRegistry.class));
             }
         }
 

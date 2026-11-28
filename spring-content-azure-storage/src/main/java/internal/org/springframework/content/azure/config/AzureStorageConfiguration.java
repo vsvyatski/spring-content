@@ -93,7 +93,7 @@ public class AzureStorageConfiguration implements InitializingBean {
             return;
 
         for (AzureStorageConfigurer configurer : configurers) {
-            configurer.configureAzureStorageConverters(registry);
+            configurer.configureStorageConverters(registry);
         }
     }
 
