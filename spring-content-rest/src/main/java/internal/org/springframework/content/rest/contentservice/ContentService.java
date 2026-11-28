@@ -17,6 +17,5 @@ public interface ContentService {
     void setContent(HttpServletRequest request, HttpServletResponse response, HttpHeaders headers, Resource source, MediaType sourceMimeType, Resource target)
         throws IOException, MethodNotAllowedException;
 
-    void unsetContent(Resource resource)
-        throws MethodNotAllowedException;
+    void unsetContent(Resource resource) throws MethodNotAllowedException;
 }

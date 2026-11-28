@@ -1,53 +1,43 @@
 package internal.org.springframework.content.rest.contentservice;
 
-import internal.org.springframework.content.rest.io.AssociatedStoreResource;
+import internal.org.springframework.content.rest.io.AssociatedStoreResources;
 import internal.org.springframework.content.rest.io.StoreResource;
 import internal.org.springframework.content.rest.mappingcontext.ContentPropertyToExportedContext;
 import internal.org.springframework.content.rest.mappings.StoreByteRangeHttpRequestHandler;
 import org.springframework.content.commons.mappingcontext.MappingContext;
 import org.springframework.content.commons.store.AssociativeStore;
 import org.springframework.content.commons.store.ContentStore;
-import org.springframework.content.commons.storeservice.Stores;
 import org.springframework.content.rest.config.RestConfiguration;
-import org.springframework.data.repository.support.Repositories;
 import org.springframework.data.repository.support.RepositoryInvokerFactory;
 
 public class ContentServiceFactory {
 
     private final RestConfiguration config;
-    private final Repositories repositories;
     private final RepositoryInvokerFactory repoInvokerFactory;
-    private final Stores stores;
     private final ContentPropertyToExportedContext exportContext;
     private final StoreByteRangeHttpRequestHandler byteRangeRestRequestHandler;
-    private MappingContext mappingContext;
+    private final MappingContext mappingContext;
 
-    public ContentServiceFactory(RestConfiguration config, Repositories repositories, RepositoryInvokerFactory repoInvokerFactory, Stores stores, MappingContext mappingContext, ContentPropertyToExportedContext exportContext, StoreByteRangeHttpRequestHandler byteRangeRestRequestHandler) {
+    public ContentServiceFactory(RestConfiguration config, RepositoryInvokerFactory repoInvokerFactory, MappingContext mappingContext, ContentPropertyToExportedContext exportContext, StoreByteRangeHttpRequestHandler byteRangeRestRequestHandler) {
         this.config = config;
-        this.repositories = repositories;
         this.repoInvokerFactory = repoInvokerFactory;
-        this.stores = stores;
         this.mappingContext = mappingContext;
         this.exportContext = exportContext;
         this.byteRangeRestRequestHandler = byteRangeRestRequestHandler;
     }
 
     public ContentService getContentService(StoreResource resource) {
+        Class<?> storeInterface = resource.getStoreInfo().getInterface();
 
-        if (ContentStore.class.isAssignableFrom(resource.getStoreInfo().getInterface()) || org.springframework.content.commons.store.ContentStore.class.isAssignableFrom(resource.getStoreInfo().getInterface())) {
-
-            Object entity = ((AssociatedStoreResource) resource).getAssociation();
-
+        if (ContentStore.class.isAssignableFrom(storeInterface)) {
+            Object entity = AssociatedStoreResources.association(resource);
             return new ContentStoreContentService(config, repoInvokerFactory.getInvokerFor(entity.getClass()), mappingContext, exportContext, byteRangeRestRequestHandler);
-
-        } else if (AssociativeStore.class.isAssignableFrom(resource.getStoreInfo().getInterface()) || org.springframework.content.commons.store.AssociativeStore.class.isAssignableFrom(resource.getStoreInfo().getInterface())) {
-
-            Object entity = ((AssociatedStoreResource) resource).getAssociation();
-            return new AssociativeStoreContentService(config, null, repoInvokerFactory.getInvokerFor(entity.getClass()), entity, byteRangeRestRequestHandler);
-
-        } else {
-
-            return new StoreContentService(byteRangeRestRequestHandler);
         }
+        if (AssociativeStore.class.isAssignableFrom(storeInterface)) {
+            Object entity = AssociatedStoreResources.association(resource);
+            return new AssociativeStoreContentService(repoInvokerFactory.getInvokerFor(entity.getClass()), byteRangeRestRequestHandler);
+        }
+        return new StoreContentService(byteRangeRestRequestHandler);
     }
 }
+

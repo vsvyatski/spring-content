@@ -10,5 +10,4 @@ import java.lang.annotation.*;
 @Target({ElementType.TYPE, ElementType.ANNOTATION_TYPE})
 @StoreAwareController
 public @interface ContentRestController {
-
 }

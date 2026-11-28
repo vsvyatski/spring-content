@@ -1,8 +1,8 @@
 package internal.org.springframework.content.rest.contentservice;
 
 import internal.org.springframework.content.rest.controllers.MethodNotAllowedException;
-import internal.org.springframework.content.rest.io.RenderableResource;
 import internal.org.springframework.content.rest.io.RenderedResource;
+import internal.org.springframework.content.rest.io.StoreResource;
 import internal.org.springframework.content.rest.mappings.StoreByteRangeHttpRequestHandler;
 import jakarta.servlet.http.HttpServletRequest;
 import jakarta.servlet.http.HttpServletResponse;
@@ -47,10 +47,8 @@ public class StoreContentService implements ContentService {
 
                 MimeTypeUtils.sortBySpecificity(acceptedMimeTypes);
                 for (MediaType acceptedMimeType : acceptedMimeTypes) {
-                    if (resource instanceof RenderableResource && ((RenderableResource) resource)
-                        .isRenderableAs(acceptedMimeType)) {
-                        resource = new RenderedResource(((RenderableResource) resource)
-                            .renderAs(acceptedMimeType), resource);
+                    if (resource instanceof StoreResource storeResource && storeResource.isRenderableAs(acceptedMimeType)) {
+                        resource = new RenderedResource(storeResource.renderAs(acceptedMimeType), resource);
                         producedResourceType = acceptedMimeType;
                         break;
                     } else if (acceptedMimeType.includes(resourceType)) {
@@ -81,14 +79,11 @@ public class StoreContentService implements ContentService {
         try {
             byteRangeRestRequestHandler.handleRequest(request, response);
         } catch (Exception e) {
-
             if (ContentStoreContentService.isClientAbortException(e)) {
-                // suppress
-            } else {
-                logger.error("Unable to handle request", e);
-
-                throw new ResponseStatusException(HttpStatus.INTERNAL_SERVER_ERROR, format("Failed to handle request for %s", resource.getDescription()), e);
+                return;
             }
+            logger.error("Unable to handle request", e);
+            throw new ResponseStatusException(HttpStatus.INTERNAL_SERVER_ERROR, format("Failed to handle request for %s", resource.getDescription()), e);
         }
     }
 
@@ -111,7 +106,8 @@ public class StoreContentService implements ContentService {
             try {
                 ((DeletableResource) resource).delete();
             } catch (IOException e) {
-                e.printStackTrace();
+                logger.error("Unable to unset content for {}", resource.getDescription(), e);
+                throw new ResponseStatusException(HttpStatus.INTERNAL_SERVER_ERROR, format("Failed to unset content for %s", resource.getDescription()), e);
             }
         }
     }

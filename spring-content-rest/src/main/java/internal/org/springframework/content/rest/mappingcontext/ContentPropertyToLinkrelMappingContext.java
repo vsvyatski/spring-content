@@ -5,11 +5,11 @@ import org.springframework.content.commons.mappingcontext.ClassWalker;
 import java.util.HashMap;
 import java.util.Map;
 
-public class ContentPropertyToLinkrelMappingContext {
+public class ContentPropertyToLinkRelMappingContext {
 
     private Map<Class<?>, Map<String, String>> mappings = new HashMap<Class<?>, Map<String, String>>();
 
-    public ContentPropertyToLinkrelMappingContext() {
+    public ContentPropertyToLinkRelMappingContext() {
     }
 
     public Map<String, String> getMappings(Class<?> domainClass) {

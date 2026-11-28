@@ -3,8 +3,6 @@ package internal.org.springframework.content.rest.controllers;
 import com.fasterxml.jackson.annotation.JsonProperty;
 import jakarta.persistence.OptimisticLockException;
 import jakarta.persistence.PessimisticLockException;
-import jakarta.servlet.http.HttpServletRequest;
-import jakarta.servlet.http.HttpServletResponse;
 import org.slf4j.Logger;
 import org.slf4j.LoggerFactory;
 import org.springframework.dao.OptimisticLockingFailureException;
@@ -23,44 +21,43 @@ public class StoreRestExceptionHandler {
 
     private static final Logger logger = LoggerFactory.getLogger(StoreRestExceptionHandler.class);
 
-    private static ResponseEntity<ExceptionMessage> errorResponse(HttpStatus status, HttpHeaders headers, Exception exception) {
+    private static ResponseEntity<ExceptionMessage> conflictResponse(Exception exception) {
+        HttpHeaders headers = new HttpHeaders();
         if (exception != null) {
             String message = exception.getMessage();
             logger.error(message, exception);
 
             if (StringUtils.hasText(message)) {
-                return response(status, headers, new ExceptionMessage(exception));
+                return response(headers, new ExceptionMessage(exception));
             }
         }
 
-        return response(status, headers, null);
+        return response(headers, null);
     }
 
-    private static <T> ResponseEntity<T> response(HttpStatus status, HttpHeaders headers, T body) {
+    private static ResponseEntity<ExceptionMessage> response(HttpHeaders headers, ExceptionMessage body) {
 
         Assert.notNull(headers, "Headers must not be null!");
-        Assert.notNull(status, "HttpStatus must not be null!");
 
-        return new ResponseEntity<T>(body, headers, status);
+        return new ResponseEntity<>(body, headers, HttpStatus.CONFLICT);
     }
 
     /**
      * Send a {@code 409 Conflict} in case of concurrent modification.
      *
-     * @param e the exception to handle.
-     * @return
+     * @param e the exception to handle
+     * @return conflict response with an exception message body when a message is available
      */
-    @ExceptionHandler({LockOwnerException.class,
-        OptimisticLockException.class,
-        OptimisticLockingFailureException.class,
-        PessimisticLockException.class,
-        PessimisticLockingFailureException.class})
+    @ExceptionHandler({
+        LockOwnerException.class, OptimisticLockException.class, OptimisticLockingFailureException.class,
+        PessimisticLockException.class, PessimisticLockingFailureException.class
+    })
     ResponseEntity<ExceptionMessage> handleConflict(Exception e) {
-        return errorResponse(HttpStatus.CONFLICT, new HttpHeaders(), e);
+        return conflictResponse(e);
     }
 
     @ExceptionHandler(MethodNotAllowedException.class)
-    public ResponseEntity<Object> handle(Exception ex, HttpServletRequest request, HttpServletResponse response) {
+    public ResponseEntity<Void> handleMethodNotAllowed() {
         return ResponseEntity.status(HttpStatus.METHOD_NOT_ALLOWED).build();
     }
 

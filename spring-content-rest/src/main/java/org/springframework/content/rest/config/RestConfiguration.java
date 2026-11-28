@@ -6,10 +6,11 @@ import internal.org.springframework.content.rest.controllers.resolvers.DefaultEn
 import internal.org.springframework.content.rest.controllers.resolvers.EntityResolvers;
 import internal.org.springframework.content.rest.controllers.resolvers.RevisionEntityResolver;
 import internal.org.springframework.content.rest.mappingcontext.ContentPropertyToExportedContext;
-import internal.org.springframework.content.rest.mappingcontext.ContentPropertyToLinkrelMappingContext;
+import internal.org.springframework.content.rest.mappingcontext.ContentPropertyToLinkRelMappingContext;
 import internal.org.springframework.content.rest.mappingcontext.ContentPropertyToRequestMappingContext;
 import internal.org.springframework.content.rest.mappings.ContentHandlerMapping;
 import internal.org.springframework.content.rest.mappings.StoreByteRangeHttpRequestHandler;
+import org.jspecify.annotations.NonNull;
 import org.springframework.beans.factory.InitializingBean;
 import org.springframework.beans.factory.NoSuchBeanDefinitionException;
 import org.springframework.beans.factory.annotation.Autowired;
@@ -37,6 +38,7 @@ import org.springframework.web.servlet.config.annotation.WebMvcConfigurer;
 import org.springframework.web.servlet.mvc.method.annotation.RequestMappingHandlerMapping;
 
 import java.io.InputStream;
+import java.io.Serial;
 import java.lang.reflect.Method;
 import java.net.URI;
 import java.util.ArrayList;
@@ -50,8 +52,8 @@ public class RestConfiguration implements InitializingBean {
 
     private static final URI NO_URI = URI.create("");
     public static boolean OVERWRITE_EXISTING_CONTENT_DEFAULT = true;
-    public static SetContentDisposition SETCONTENT_CONTENT_DISPOSITION_DEFAULT = SetContentDisposition.Overwrite;
-    public static UnsetContentDisposition UNSETCONTENT_CONTENT_DISPOSITION_DEFAULT = UnsetContentDisposition.Remove;
+    public static SetContentDisposition SET_CONTENT_CONTENT_DISPOSITION_DEFAULT = SetContentDisposition.Overwrite;
+    public static UnsetContentDisposition UNSET_CONTENT_CONTENT_DISPOSITION_DEFAULT = UnsetContentDisposition.Remove;
     public static boolean FULLY_QUALIFIED_DEFAULTS_DEFAULT = true;
     public static boolean SHORTCUT_LINKS_DEFAULT = true;
     @Autowired
@@ -61,16 +63,16 @@ public class RestConfiguration implements InitializingBean {
     private List<ContentRestConfigurer> configurers = new ArrayList<>();
 
     private URI baseUri = NO_URI;
-    private StoreCorsRegistry corsRegistry;
+    private final StoreCorsRegistry corsRegistry;
     private boolean fullyQualifiedLinks = FULLY_QUALIFIED_DEFAULTS_DEFAULT;
     private boolean shortcutLinks = SHORTCUT_LINKS_DEFAULT;
     private boolean overwriteExistingContent = OVERWRITE_EXISTING_CONTENT_DEFAULT;
-    private SetContentDisposition setContentDisposition = SETCONTENT_CONTENT_DISPOSITION_DEFAULT;
-    private UnsetContentDisposition unsetContentDisposition = UNSETCONTENT_CONTENT_DISPOSITION_DEFAULT;
-    private ConverterRegistry converters = new DefaultConversionService();
+    private SetContentDisposition setContentDisposition = SET_CONTENT_CONTENT_DISPOSITION_DEFAULT;
+    private UnsetContentDisposition unsetContentDisposition = UNSET_CONTENT_CONTENT_DISPOSITION_DEFAULT;
+    private final ConverterRegistry converters = new DefaultConversionService();
 
-    private Map<Class<?>, DomainTypeConfig> domainTypeConfigMap = new HashMap<>();
-    private Exclusions shortcutExclusions = new Exclusions();
+    private final Map<Class<?>, DomainTypeConfig> domainTypeConfigMap = new HashMap<>();
+    private final Exclusions shortcutExclusions = new Exclusions();
 
     private StoreCacheControlInterceptor storeHandlerInterceptor;
     private StoresImpl stores;
@@ -139,11 +141,7 @@ public class RestConfiguration implements InitializingBean {
     }
 
     public Stores getStores() {
-        if (this.stores == null) {
-            Assert.notNull(context, "context should not be null");
-            this.stores = new StoresImpl(this.context);
-        }
-        return this.stores;
+        return stores;
     }
 
     public void addStoreResolver(String name, StoreResolver resolver) {
@@ -155,12 +153,7 @@ public class RestConfiguration implements InitializingBean {
     }
 
     public DomainTypeConfig forDomainType(Class<?> type) {
-        DomainTypeConfig config = domainTypeConfigMap.get(type);
-        if (config == null) {
-            config = new DomainTypeConfig();
-            domainTypeConfigMap.put(type, config);
-        }
-        return config;
+        return domainTypeConfigMap.computeIfAbsent(type, key -> new DomainTypeConfig());
     }
 
     public Exclusions shortcutExclusions() {
@@ -197,8 +190,8 @@ public class RestConfiguration implements InitializingBean {
     }
 
     @Bean
-    ContentPropertyToLinkrelMappingContext linkrelMappingContext() {
-        return new ContentPropertyToLinkrelMappingContext();
+    ContentPropertyToLinkRelMappingContext linkRelMappingContext() {
+        return new ContentPropertyToLinkRelMappingContext();
     }
 
     @Bean
@@ -222,13 +215,11 @@ public class RestConfiguration implements InitializingBean {
     @Bean
     EntityResolvers entityResolvers(ApplicationContext context, Stores stores, MappingContext mappingContext) {
 
-        Repositories repositories = null;
+        Repositories repositories;
         try {
             repositories = context.getBean(Repositories.class);
-        } catch (NoSuchBeanDefinitionException nsbde) {
-            if (repositories == null) {
-                repositories = new Repositories(context);
-            }
+        } catch (NoSuchBeanDefinitionException e) {
+            repositories = new Repositories(context);
         }
 
         EntityResolvers entityResolvers = new EntityResolvers();
@@ -240,7 +231,8 @@ public class RestConfiguration implements InitializingBean {
     }
 
     @Override
-    public void afterPropertiesSet() throws Exception {
+    public void afterPropertiesSet() {
+        this.stores = new StoresImpl(context);
 
         for (ContentRestConfigurer configurer : configurers) {
             configurer.configure(this);
@@ -283,30 +275,28 @@ public class RestConfiguration implements InitializingBean {
         @Autowired
         private MappingContext mappingContext;
 
-        private static <T> void insertBeforeOrAppend(T elementToInsert, List<T> listToInsertInto, Class<? extends T> elementTypeToInsertBefore) {
-            int index = -1;
+        @Override
+        public void addArgumentResolvers(@NonNull List<HandlerMethodArgumentResolver> argumentResolvers) {
+            ResourceHandlerMethodArgumentResolver resourceResolver =
+                new ResourceHandlerMethodArgumentResolver(config, stores, requestMappingContext, mappingContext, entityResolvers);
 
-            for (int i = 0; i < listToInsertInto.size(); i++) {
-                if (elementTypeToInsertBefore.isInstance(listToInsertInto.get(i))) {
+            int index = -1;
+            for (int i = 0; i < argumentResolvers.size(); i++) {
+                if (argumentResolvers.get(i) instanceof ProxyingHandlerMethodArgumentResolver) {
                     index = i;
                     break;
                 }
             }
 
             if (index != -1) {
-                listToInsertInto.add(index, elementToInsert);
+                argumentResolvers.add(index, resourceResolver);
             } else {
-                listToInsertInto.add(elementToInsert);
+                argumentResolvers.add(resourceResolver);
             }
         }
 
         @Override
-        public void addArgumentResolvers(List<HandlerMethodArgumentResolver> argumentResolvers) {
-            insertBeforeOrAppend(new ResourceHandlerMethodArgumentResolver(context, config, repositories, stores, requestMappingContext, mappingContext, entityResolvers), argumentResolvers, ProxyingHandlerMethodArgumentResolver.class);
-        }
-
-        @Override
-        public void afterPropertiesSet() throws Exception {
+        public void afterPropertiesSet() {
 
             if (repositories == null) {
                 repositories = new Repositories(context);
@@ -320,66 +310,39 @@ public class RestConfiguration implements InitializingBean {
 
     public static class Exclusions extends HashMap<String, List<MediaType>> {
 
+        @Serial
         private static final long serialVersionUID = 5499454344207867070L;
 
         public Exclusions exclude(String method, MediaType mediaType) {
             Assert.hasLength(method, "method must not be null or empty");
 
-            List<MediaType> excludes = this.get(method);
-            if (excludes == null) {
-                excludes = new ArrayList<>();
-                this.put(method, excludes);
-            }
+            List<MediaType> excludes = this.computeIfAbsent(method, k -> new ArrayList<>());
             excludes.add(mediaType);
 
             return this;
         }
     }
 
-    public class DomainTypeConfig {
+    public static class DomainTypeConfig {
 
-        private Resolver<Method, HttpHeaders> setContentResolver = new Resolver<Method, HttpHeaders>() {
-
-            @Override
-            public boolean resolve(Method method, HttpHeaders context) {
-                return preferInputStream(method);
-            }
-        };
-
-        public DomainTypeConfig() {
-        }
+        private Resolver<Method, HttpHeaders> setContentResolver =
+            (method, headers) -> hasParameterType(method, InputStream.class);
 
         public Resolver<Method, HttpHeaders> getSetContentResolver() {
             return setContentResolver;
         }
 
-        public void setSetContentResolver(Resolver<Method, HttpHeaders> resolver) {
+        public void setContentResolver(Resolver<Method, HttpHeaders> resolver) {
             this.setContentResolver = resolver;
         }
 
         public void putAndPostPreferResource() {
-            setContentResolver = new Resolver<Method, HttpHeaders>() {
-
-                @Override
-                public boolean resolve(Method method, HttpHeaders context) {
-                    return preferResource(method);
-                }
-            };
+            setContentResolver((method, headers) -> hasParameterType(method, Resource.class));
         }
 
-        /* package */ boolean preferResource(Method method) {
+        private static boolean hasParameterType(Method method, Class<?> type) {
             for (Class<?> paramType : method.getParameterTypes()) {
-                if (Resource.class.equals(paramType)) {
-                    return true;
-                }
-            }
-            return false;
-        }
-
-        /* package */ boolean preferInputStream(Method method) {
-
-            for (Class<?> paramType : method.getParameterTypes()) {
-                if (InputStream.class.equals(paramType)) {
+                if (type.equals(paramType)) {
                     return true;
                 }
             }

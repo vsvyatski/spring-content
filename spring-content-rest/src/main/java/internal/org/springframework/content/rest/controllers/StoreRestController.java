@@ -227,6 +227,6 @@ public class StoreRestController implements InitializingBean {
             this.repoInvokerFactory = new DefaultRepositoryInvokerFactory(this.repositories);
         }
 
-        contentServiceFactory = new ContentServiceFactory(config, repositories, repoInvokerFactory, stores, mappingContext, exportedMappingContext, byteRangeRestRequestHandler);
+        contentServiceFactory = new ContentServiceFactory(config, repoInvokerFactory, mappingContext, exportedMappingContext, byteRangeRestRequestHandler);
     }
 }

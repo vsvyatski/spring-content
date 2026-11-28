@@ -22,10 +22,10 @@ import static java.lang.String.format;
 
 public class RevisionEntityResolver implements EntityResolver {
 
-    private Repositories repositories;
-    private Stores stores;
-    private String mapping;
-    private MappingContext mappingContext;
+    private final Repositories repositories;
+    private final Stores stores;
+    private final String mapping;
+    private final MappingContext mappingContext;
 
     public RevisionEntityResolver(Repositories repositories, Stores stores, String mapping, MappingContext mappingContext) {
         this.repositories = repositories;
@@ -48,8 +48,8 @@ public class RevisionEntityResolver implements EntityResolver {
         String id = variables.get("id");
         String revisionId = variables.get("revisionId");
 
-        Method FIND_REVISION_METHOD = ReflectionUtils.findMethod(RevisionRepository.class, "findRevision", Object.class, Number.class);
-        Assert.notNull(FIND_REVISION_METHOD, "findRevision method cannot be null");
+        Method findRevisionMethod = ReflectionUtils.findMethod(RevisionRepository.class, "findRevision", Object.class, Number.class);
+        Assert.notNull(findRevisionMethod, "findRevision method cannot be null");
 
         String[] pathSegments = pathInfo.split("/");
         String store = pathSegments[1];
@@ -62,30 +62,20 @@ public class RevisionEntityResolver implements EntityResolver {
         Optional<Object> repo = repositories.getRepositoryFor(info.getDomainObjectClass());
         repo.orElseThrow(() -> new IllegalStateException(format("Unable to find repository '%s'", repository)));
 
-        Optional<Revision<?, ?>> revision = (Optional<Revision<?, ?>>) ReflectionUtils.invokeMethod(FIND_REVISION_METHOD, repo.get(), Long.parseLong(id), Integer.parseInt(revisionId));
-
-        Object domainObj = null;
-        if (revision.isPresent()) {
-            domainObj = revision.get().getEntity();
-        } else {
+        Optional<Revision<?, ?>> revision = findRevision(findRevisionMethod, repo.get(), Long.parseLong(id), Integer.parseInt(revisionId));
+        if (revision.isEmpty()) {
             throw new ResourceNotFoundException();
         }
+        Object domainObj = revision.get().getEntity();
 
         String propertyPath = matcher.extractPathWithinPattern(this.mapping, pathInfo);
-        if (propertyPath == null) {
-            propertyPath = "";
-        }
-
         return new EntityResolution(domainObj, PropertyPath.from(propertyPath));
     }
-
 
     @Override
     public boolean hasPropertyFor(String pathInfo) {
 
         AntPathMatcher matcher = new AntPathMatcher();
-        Map<String, String> variables = matcher.extractUriTemplateVariables(this.mapping, pathInfo);
-
         String[] pathSegments = pathInfo.split("/");
         String store = pathSegments[1];
 
@@ -95,9 +85,15 @@ public class RevisionEntityResolver implements EntityResolver {
         }
 
         String propertyPath = matcher.extractPathWithinPattern(this.mapping, pathInfo);
-        if (propertyPath == null) {
-            propertyPath = "";
-        }
         return mappingContext.getContentProperty(info.getDomainObjectClass(), propertyPath) != null;
+    }
+
+    @SuppressWarnings("unchecked")
+    private static Optional<Revision<?, ?>> findRevision(Method findRevisionMethod, Object repository, long entityId, int revisionNumber) {
+        Object result = ReflectionUtils.invokeMethod(findRevisionMethod, repository, entityId, revisionNumber);
+        if (result == null) {
+            return Optional.empty();
+        }
+        return (Optional<Revision<?, ?>>) result;
     }
 }

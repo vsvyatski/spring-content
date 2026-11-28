@@ -1,9 +1,9 @@
 package internal.org.springframework.content.rest.controllers.resolvers;
 
 import internal.org.springframework.content.rest.io.AssociatedStoreResourceImpl;
+import internal.org.springframework.content.commons.store.service.StoreInfoOperations;
 import org.springframework.content.commons.mappingcontext.MappingContext;
 import org.springframework.content.commons.property.PropertyPath;
-import org.springframework.content.commons.store.AssociativeStore;
 import org.springframework.content.commons.store.GetResourceParams;
 import org.springframework.content.commons.storeservice.StoreInfo;
 import org.springframework.core.io.Resource;
@@ -25,7 +25,7 @@ public class AssociativeStoreResourceResolver implements ResourceResolver {
     @Override
     public Resource resolve(NativeWebRequest nativeWebRequest, StoreInfo info, Object domainObj, PropertyPath propertyPath) {
         GetResourceParams params = new GetResourceParams(nativeWebRequest.getHeader("Range"));
-        Resource r = info.getImplementation(AssociativeStore.class).getResource(domainObj, propertyPath, params);
+        Resource r = StoreInfoOperations.getResource(info, domainObj, propertyPath, params);
         return new AssociatedStoreResourceImpl<>(info, domainObj, propertyPath,
             mappingContext.getContentProperty(domainObj.getClass(), propertyPath.name()), r);
     }

@@ -1,9 +1,9 @@
 package internal.org.springframework.content.rest.controllers.resolvers;
 
 public interface EntityResolver {
-    public String getMapping();
+    String getMapping();
 
-    public EntityResolution resolve(String path);
+    EntityResolution resolve(String path);
 
-    public boolean hasPropertyFor(String path);
+    boolean hasPropertyFor(String path);
 }

@@ -1,8 +1,10 @@
 package internal.org.springframework.content.rest.contentservice;
 
+import internal.org.springframework.content.commons.store.service.StoreInfoOperations;
 import internal.org.springframework.content.rest.controllers.BadRequestException;
 import internal.org.springframework.content.rest.controllers.MethodNotAllowedException;
 import internal.org.springframework.content.rest.io.AssociatedStoreResource;
+import internal.org.springframework.content.rest.io.AssociatedStoreResources;
 import internal.org.springframework.content.rest.io.RenderedResource;
 import internal.org.springframework.content.rest.io.StoreResource;
 import internal.org.springframework.content.rest.mappingcontext.ContentPropertyToExportedContext;
@@ -93,7 +95,7 @@ public class ContentStoreContentService implements ContentService {
     public void getContent(HttpServletRequest request, HttpServletResponse response, HttpHeaders headers, Resource resource, MediaType resourceType)
         throws ResponseStatusException, MethodNotAllowedException {
 
-        AssociatedStoreResource<?> storeResource = requireAssociatedStoreResource(resource);
+        AssociatedStoreResource<?> storeResource = AssociatedStoreResources.requireAssociated(resource);
 
         Method[] methodsToUse = getExportedMethodsFor(storeResource.getStoreInfo().getInterface(), storeResource.getPropertyPath(), exportContext).getContentMethods();
 
@@ -151,10 +153,11 @@ public class ContentStoreContentService implements ContentService {
         try {
             byteRangeRestRequestHandler.handleRequest(request, response);
         } catch (Exception e) {
-            if (!isClientAbortException(e)) {
-                logger.error("Unable to handle request", e);
-                throw new ResponseStatusException(HttpStatus.INTERNAL_SERVER_ERROR, format("Failed to handle request for %s", resource.getDescription()), e);
+            if (isClientAbortException(e)) {
+                return;
             }
+            logger.error("Unable to handle request", e);
+            throw new ResponseStatusException(HttpStatus.INTERNAL_SERVER_ERROR, format("Failed to handle request for %s", resource.getDescription()), e);
         }
     }
 
@@ -167,7 +170,7 @@ public class ContentStoreContentService implements ContentService {
             throw new BadRequestException("Missing Content-Type header");
         }
 
-        AssociatedStoreResource<?> storeResource = requireAssociatedStoreResource(target);
+        AssociatedStoreResource<?> storeResource = AssociatedStoreResources.requireAssociated(target);
         ContentProperty property = storeResource.getContentProperty();
 
         // Update mimeType and originalFilename before setContent-method invocation,
@@ -216,12 +219,12 @@ public class ContentStoreContentService implements ContentService {
             int ordinal = config.getSetContentDisposition().ordinal();
             argsList.add(new SetContentParams(
                 contentLength,
-                true,
+                config.overwriteExistingContent(),
                 SetContentParams.ContentDisposition.values()[ordinal]));
         }
 
         try {
-            Object targetObj = storeResource.getStoreInfo().getImplementation(ContentStore.class);
+            Object targetObj = StoreInfoOperations.contentStore(storeResource.getStoreInfo());
             ReflectionUtils.makeAccessible(methodToUse);
             Object updatedDomainObj = ReflectionUtils.invokeMethod(methodToUse, targetObj, argsList.toArray());
             if (updatedDomainObj == null) {
@@ -237,7 +240,7 @@ public class ContentStoreContentService implements ContentService {
     @Override
     public void unsetContent(Resource resource) throws MethodNotAllowedException {
 
-        AssociatedStoreResource<?> storeResource = requireAssociatedStoreResource(resource);
+        AssociatedStoreResource<?> storeResource = AssociatedStoreResources.requireAssociated(resource);
         ContentProperty property = storeResource.getContentProperty();
 
         Method[] methodsToUse = getExportedMethodsFor(storeResource.getStoreInfo().getInterface(), storeResource.getPropertyPath(), exportContext).unsetContentMethods();
@@ -251,7 +254,7 @@ public class ContentStoreContentService implements ContentService {
         }
 
         Object domainObject = storeResource.getAssociation();
-        Object targetObj = storeResource.getStoreInfo().getImplementation(ContentStore.class);
+        Object targetObj = StoreInfoOperations.contentStore(storeResource.getStoreInfo());
 
         Object unsetParams = null;
         if (methodsToUse[0].getParameters().length == 3 && methodsToUse[0].getParameters()[2].getType().equals(UnsetContentParams.class)) {
@@ -344,13 +347,6 @@ public class ContentStoreContentService implements ContentService {
         return 0;
     }
 
-    private static AssociatedStoreResource<?> requireAssociatedStoreResource(Resource resource) {
-        if (resource instanceof AssociatedStoreResource<?> associated) {
-            return associated;
-        }
-        throw new IllegalArgumentException(format("Expected AssociatedStoreResource but got %s", resource));
-    }
-
     @SuppressWarnings("unchecked")
     private static InputStream getStoreContent(ContentStore<?, ?> store, Object entity, PropertyPath path)
         throws IOException {
@@ -372,7 +368,7 @@ public class ContentStoreContentService implements ContentService {
                 try {
                     MediaType candidateType = MediaType.parseMediaType(strCandidateMimeType);
                     if (acceptedMimeType.includes(candidateType) && matchParameters(acceptedMimeType, candidateType)) {
-                        ContentStore<?, ?> store = storeResource.getStoreInfo().getImplementation(ContentStore.class);
+                        ContentStore<?, ?> store = StoreInfoOperations.contentStore(storeResource.getStoreInfo());
                         PropertyPath renditionPath = PropertyPath.from(contentProperty.getContentPropertyPath());
                         storedRenditionResource = new RenderedResource(
                             getStoreContent(store, entity, renditionPath), storeResource);

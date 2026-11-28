@@ -1,5 +1,6 @@
 package org.springframework.data.rest.extensions.contentsearch;
 
+import internal.org.springframework.content.commons.store.service.StoreInfoOperations;
 import internal.org.springframework.content.rest.controllers.BadRequestException;
 import internal.org.springframework.content.rest.mappings.ContentHandlerMapping.StoreType;
 import internal.org.springframework.content.rest.utils.ControllerUtils;
@@ -152,9 +153,7 @@ public class ContentSearchRestController {
 
         StoreInfo info = infos[0];
 
-        @SuppressWarnings("unchecked")
-        ContentStore<Object, Serializable> store =
-            (ContentStore<Object, Serializable>) info.getImplementation(ContentStore.class);
+        ContentStore<Object, Serializable> store = StoreInfoOperations.contentStore(info);
         if (!(store instanceof Searchable)) {
             throw new ResourceNotFoundException("Entity content is not searchable");
         }

@@ -2,7 +2,7 @@ package internal.org.springframework.content.rest.links;
 
 import internal.org.springframework.content.rest.controllers.StoreRestController;
 import internal.org.springframework.content.rest.io.StoreResource;
-import internal.org.springframework.content.rest.mappingcontext.ContentPropertyToLinkrelMappingContext;
+import internal.org.springframework.content.rest.mappingcontext.ContentPropertyToLinkRelMappingContext;
 import internal.org.springframework.content.rest.mappingcontext.ContentPropertyToRequestMappingContext;
 import internal.org.springframework.content.rest.utils.StoreUtils;
 import jakarta.servlet.http.HttpServletRequest;
@@ -57,18 +57,18 @@ public class ContentLinksResourceProcessor implements RepresentationModelProcess
     }
 
     private final ContentPropertyToRequestMappingContext requestMappingContext;
-    private final ContentPropertyToLinkrelMappingContext linkrelMappingContext;
+    private final ContentPropertyToLinkRelMappingContext linkRelMappingContext;
 
     private Stores stores;
     private RestConfiguration config;
     private MappingContext mappingContext;
 
-    public ContentLinksResourceProcessor(Stores stores, RestConfiguration config, MappingContext mappingContext, ContentPropertyToRequestMappingContext requestMappingContext, ContentPropertyToLinkrelMappingContext linkrelMappingContext) {
+    public ContentLinksResourceProcessor(Stores stores, RestConfiguration config, MappingContext mappingContext, ContentPropertyToRequestMappingContext requestMappingContext, ContentPropertyToLinkRelMappingContext linkRelMappingContext) {
         this.stores = stores;
         this.config = config;
         this.mappingContext = mappingContext;
         this.requestMappingContext = requestMappingContext;
-        this.linkrelMappingContext = linkrelMappingContext;
+        this.linkRelMappingContext = linkRelMappingContext;
     }
 
     RestConfiguration getRestConfiguration() {
@@ -132,7 +132,7 @@ public class ContentLinksResourceProcessor implements RepresentationModelProcess
     private String propertyLinkRel(StoreInfo storeInfo, Map.Entry<String, ContentProperty> contentProperty) {
 //        String uriPath = StringUtils.uncapitalize(contentProperty.getKey());
         String uriPath = contentProperty.getKey();
-        Map<String, String> linkrelMappings = this.linkrelMappingContext.getMappings(storeInfo.getDomainObjectClass());
+        Map<String, String> linkrelMappings = this.linkRelMappingContext.getMappings(storeInfo.getDomainObjectClass());
         String linkrel = linkrelMappings.get(uriPath);
         if (linkrel == null || !StringUtils.hasLength(linkrel)) {
             linkrel = uriPath;
