@@ -4,7 +4,7 @@ import internal.org.springframework.content.rest.controllers.MethodNotAllowedExc
 import internal.org.springframework.content.commons.store.service.StoreInfoOperations;
 import internal.org.springframework.content.rest.io.AssociatedStoreResources;
 import internal.org.springframework.content.rest.io.AssociatedStoreResource;
-import internal.org.springframework.content.rest.io.RenderedResource;
+import org.springframework.content.renditions.io.RenderedResource;
 import internal.org.springframework.content.rest.io.StoreResource;
 import internal.org.springframework.content.rest.mappings.StoreByteRangeHttpRequestHandler;
 import jakarta.servlet.http.HttpServletRequest;

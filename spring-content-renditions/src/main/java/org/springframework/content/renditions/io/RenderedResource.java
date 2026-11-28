@@ -1,9 +1,9 @@
-package internal.org.springframework.content.rest.io;
+package org.springframework.content.renditions.io;
 
+import org.jspecify.annotations.NullMarked;
 import org.jspecify.annotations.Nullable;
 import org.springframework.core.io.InputStreamResource;
 import org.springframework.core.io.Resource;
-
 import java.io.File;
 import java.io.IOException;
 import java.io.InputStream;
@@ -11,20 +11,22 @@ import java.net.URI;
 import java.net.URL;
 import java.nio.channels.ReadableByteChannel;
 import java.time.ZonedDateTime;
+import java.util.Objects;
 
 /**
  * Represents an input stream provided by a renderer as a resource.
- * <p>
- * TODO: refactor this into the renditions sub-system.
+ *
+ * @author Vladimir Svyatski
  */
+@NullMarked
 public class RenderedResource extends InputStreamResource {
 
-    private Resource original;
-    private long lastModified;
+    private final Resource original;
+    private final long lastModified;
 
     public RenderedResource(InputStream rendition, Resource original) {
-        super(rendition);
-        this.original = original;
+        super(Objects.requireNonNull(rendition, "rendition must not be null"));
+        this.original = Objects.requireNonNull(original, "original must not be null");
         this.lastModified = ZonedDateTime.now().toInstant().toEpochMilli();
     }
 
@@ -34,7 +36,7 @@ public class RenderedResource extends InputStreamResource {
     }
 
     @Override
-    public long lastModified() throws IOException {
+    public long lastModified() {
         return lastModified;
     }
 

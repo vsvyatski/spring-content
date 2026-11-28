@@ -1,7 +1,7 @@
 package internal.org.springframework.content.rest.contentservice;
 
 import internal.org.springframework.content.rest.controllers.MethodNotAllowedException;
-import internal.org.springframework.content.rest.io.RenderedResource;
+import org.springframework.content.renditions.io.RenderedResource;
 import internal.org.springframework.content.rest.io.StoreResource;
 import internal.org.springframework.content.rest.mappings.StoreByteRangeHttpRequestHandler;
 import jakarta.servlet.http.HttpServletRequest;

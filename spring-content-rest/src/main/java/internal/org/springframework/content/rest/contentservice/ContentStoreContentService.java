@@ -5,7 +5,7 @@ import internal.org.springframework.content.rest.controllers.BadRequestException
 import internal.org.springframework.content.rest.controllers.MethodNotAllowedException;
 import internal.org.springframework.content.rest.io.AssociatedStoreResource;
 import internal.org.springframework.content.rest.io.AssociatedStoreResources;
-import internal.org.springframework.content.rest.io.RenderedResource;
+import org.springframework.content.renditions.io.RenderedResource;
 import internal.org.springframework.content.rest.io.StoreResource;
 import internal.org.springframework.content.rest.mappingcontext.ContentPropertyToExportedContext;
 import internal.org.springframework.content.rest.mappings.StoreByteRangeHttpRequestHandler;
