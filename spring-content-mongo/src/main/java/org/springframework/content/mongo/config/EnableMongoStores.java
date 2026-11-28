@@ -44,5 +44,4 @@ public @interface EnableMongoStores {
      * @return Mongo content store factory bean class
      */
     Class<?> storeFactoryBeanClass() default MongoStoreFactoryBean.class;
-
 }

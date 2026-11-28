@@ -3,22 +3,24 @@ package internal.org.springframework.content.mongo.io;
 import com.mongodb.client.gridfs.model.GridFSFile;
 import org.apache.commons.logging.Log;
 import org.apache.commons.logging.LogFactory;
-import org.jspecify.annotations.NonNull;
+import org.jspecify.annotations.NullMarked;
 import org.springframework.content.commons.io.DeletableResource;
 import org.springframework.core.io.Resource;
 import org.springframework.core.io.WritableResource;
-import org.springframework.data.mongodb.gridfs.GridFsResource;
 import org.springframework.data.mongodb.gridfs.GridFsTemplate;
 import org.springframework.util.Assert;
 
 import java.io.*;
 import java.net.URI;
 import java.net.URL;
+import java.util.Optional;
 import java.util.concurrent.CountDownLatch;
+import java.util.concurrent.atomic.AtomicBoolean;
 
 import static org.springframework.data.mongodb.core.query.Query.query;
 import static org.springframework.data.mongodb.gridfs.GridFsCriteria.whereFilename;
 
+@NullMarked
 public class GridFsStoreResource implements Resource, WritableResource, DeletableResource {
 
     private static final Log logger = LogFactory.getLog(GridFsStoreResource.class);
@@ -26,78 +28,65 @@ public class GridFsStoreResource implements Resource, WritableResource, Deletabl
     private final String location;
     private final GridFsTemplate gridfs;
 
-    public GridFsStoreResource(String location, GridFsTemplate gridfs) {
+    public GridFsStoreResource(String location, GridFsTemplate template) {
         Assert.notNull(location, "location must be specified");
-        Assert.notNull(location, "gridfs must be specified");
+        Assert.notNull(template, "template must be specified");
         this.location = location;
-        this.gridfs = gridfs;
+        this.gridfs = template;
     }
 
+    @Override
     public long contentLength() throws IOException {
-        GridFSFile file = gridfs.findOne(query(whereFilename().is(location)));
-        if (file == null) {
-            return 0L;
-        }
-        return file.getLength();
+        return requireFile().getLength();
     }
 
-    public String getFilename() throws IllegalStateException {
+    @Override
+    public String getFilename() {
         return location;
     }
 
-    public long lastModified() {
-        GridFSFile file = gridfs.findOne(query(whereFilename().is(location)));
-        if (file == null) {
-            return -1L;
-        }
-        return file.getUploadDate().getTime();
+    @Override
+    public long lastModified() throws IOException {
+        return requireFile().getUploadDate().getTime();
     }
 
-    public Object getId() {
-        GridFSFile file = gridfs.findOne(query(whereFilename().is(location)));
-        if (file == null) {
-            return null;
-        }
-        return file.getId();
+    public Object getId() throws IOException {
+        return requireFile().getId();
     }
 
+    @Override
     public boolean exists() {
-        return gridfs.findOne(query(whereFilename().is(location))) != null;
+        return findFile().isPresent();
     }
 
-    public boolean isOpen() {
-        return true;
-    }
-
-    public InputStream getInputStream() throws IOException, IllegalStateException {
-        GridFSFile file = gridfs.findOne(query(whereFilename().is(location)));
-        if (file == null) {
-            return null;
-        }
+    @Override
+    public InputStream getInputStream() throws IOException {
+        requireFile();
         return gridfs.getResource(location).getInputStream();
     }
 
+    @Override
     public String getDescription() {
-        return "GridFsStoreResource [location = '%s'" + location + "]";
+        return String.format("GridFsStoreResource [location = '%s']", location);
     }
 
-    public boolean isReadable() {
-        return true;
-    }
-
+    @Override
     public URL getURL() {
         throw new UnsupportedOperationException();
     }
 
+    @Override
     public URI getURI() {
         throw new UnsupportedOperationException();
     }
 
+    @Override
     public File getFile() {
         throw new UnsupportedOperationException();
     }
 
-    public Resource createRelative(String relativePath) throws IOException {
+    @Override
+    public Resource createRelative(String relativePath) {
         throw new UnsupportedOperationException();
     }
 
@@ -107,76 +96,78 @@ public class GridFsStoreResource implements Resource, WritableResource, Deletabl
     }
 
     @Override
-    public boolean isWritable() {
-        return true;
+    public OutputStream getOutputStream() throws IOException {
+        PipedInputStream pipedInputStream = new PipedInputStream();
+        OutputStream uploadOutputStream = newUploadOutputStream(pipedInputStream);
+        startGridFsUpload(pipedInputStream);
+        return uploadOutputStream;
     }
 
-    @Override
-    public OutputStream getOutputStream() throws IOException {
-        final GridFsStoreResource resource = this;
+    /**
+     * Starts a background thread that reads {@code pipedInputStream} and stores it in GridFS at {@link #location}.
+     * Blocks until the thread is ready to consume the pipe (avoids deadlocking on an unconnected
+     * {@link PipedOutputStream}).
+     */
+    private void startGridFsUpload(PipedInputStream pipedInputStream) {
+        CountDownLatch latch = new CountDownLatch(1);
+        Thread uploadThread = new Thread(() -> {
+            synchronized (this) {
+                latch.countDown();
+                gridfs.store(pipedInputStream, location);
+            }
+        });
+        uploadThread.start();
 
-        final PipedInputStream is = new PipedInputStream();
-        final OutputStream synchronizedOutputStream = new PipedOutputStream(is) {
-            private boolean firstWrite = true;
+        try {
+            latch.await();
+        } catch (InterruptedException e) {
+            Thread.currentThread().interrupt();
+            logger.warn(String.format("waiting for countdown latch for resource %s", location), e);
+        }
+    }
 
+    private OutputStream newUploadOutputStream(PipedInputStream pipedInputStream) throws IOException {
+        AtomicBoolean firstWrite = new AtomicBoolean(true);
+
+        return new PipedOutputStream(pipedInputStream) {
             @Override
             public void write(byte[] b, int off, int len) throws IOException {
-                deleteOnFirstWrite();
+                deleteExistingOnFirstWrite(firstWrite);
                 super.write(b, off, len);
             }
 
             @Override
-            public void write(byte @NonNull [] b) throws IOException {
-                deleteOnFirstWrite();
+            public void write(byte[] b) throws IOException {
+                deleteExistingOnFirstWrite(firstWrite);
                 super.write(b);
             }
 
             @Override
             public void write(int b) throws IOException {
-                deleteOnFirstWrite();
+                deleteExistingOnFirstWrite(firstWrite);
                 super.write(b);
             }
-
-            private void deleteOnFirstWrite() {
-                if (firstWrite) {
-                    try {
-                        gridfs.delete(query(whereFilename().is(resource.getFilename())));
-                    } finally {
-                        firstWrite = false;
-                    }
-                }
-            }
-
-            @Override
-            public void close() throws IOException {
-                super.close();
-            }
         };
+    }
 
-        CountDownLatch latch = new CountDownLatch(1);
-        Thread t = new Thread(() -> {
-            synchronized (resource) {
-                latch.countDown();
-                gridfs.store(is, resource.getFilename());
-            }
-        });
-        t.start();
-
-        try {
-            latch.await();
-        } catch (InterruptedException e) {
-            logger.warn(String.format("waiting for countdown latch for resource %s",
-                resource.getFilename()), e);
+    private void deleteExistingOnFirstWrite(AtomicBoolean firstWrite) {
+        if (firstWrite.compareAndSet(true, false)) {
+            delete();
         }
-
-        return synchronizedOutputStream;
     }
 
     @Override
     public void delete() {
-        if (gridfs.findOne(query(whereFilename().is(location))) == null) {
-            return;
-        }
         gridfs.delete(query(whereFilename().is(location)));
+    }
+
+    @SuppressWarnings("OptionalOfNullableMisuse")
+    private Optional<GridFSFile> findFile() {
+        return Optional.ofNullable(gridfs.findOne(query(whereFilename().is(location))));
+    }
+
+    private GridFSFile requireFile() throws IOException {
+        return findFile().orElseThrow(() -> new FileNotFoundException(
+            String.format("GridFS resource not found [location = '%s']", location)));
     }
 }

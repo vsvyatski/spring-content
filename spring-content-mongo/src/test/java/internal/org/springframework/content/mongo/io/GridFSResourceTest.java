@@ -6,15 +6,16 @@ import org.junit.jupiter.api.BeforeEach;
 import org.junit.jupiter.api.DisplayName;
 import org.junit.jupiter.api.Nested;
 import org.junit.jupiter.api.Test;
-import org.springframework.content.test.support.NullableAssertions;
 import org.springframework.data.mongodb.gridfs.GridFsResource;
 import org.springframework.data.mongodb.gridfs.GridFsTemplate;
 
+import java.io.FileNotFoundException;
 import java.io.InputStream;
 import java.io.OutputStream;
 import java.util.Date;
 
 import static org.assertj.core.api.Assertions.assertThat;
+import static org.assertj.core.api.Assertions.assertThatThrownBy;
 import static org.mockito.ArgumentMatchers.any;
 import static org.mockito.ArgumentMatchers.eq;
 import static org.mockito.Mockito.*;
@@ -28,8 +29,6 @@ public class GridFSResourceTest {
 
     private GridFSFile file;
 
-    private Object rc;
-
     @BeforeEach
     void createTemplate() {
         location = "some-location";
@@ -41,8 +40,8 @@ public class GridFSResourceTest {
     class Resource {
 
         @Test
-        void isOpenShouldReturnTrue() {
-            assertThat(r.isOpen()).isTrue();
+        void isOpenShouldReturnFalse() {
+            assertThat(r.isOpen()).isFalse();
         }
 
         @Test
@@ -50,9 +49,30 @@ public class GridFSResourceTest {
             assertThat(r.getDescription()).isNotNull();
         }
 
-        @Test
-        void isReadableShouldReturnTrue() {
-            assertThat(r.isReadable()).isTrue();
+        @Nested
+        class IsReadable {
+            @Nested
+            @DisplayName("Given the file exists")
+            class FileExists {
+                @BeforeEach
+                void fileExists() {
+                    when(gridfs.findOne(any())).thenReturn(mock(GridFSFile.class));
+                }
+
+                @Test
+                void shouldReturnTrue() {
+                    assertThat(r.isReadable()).isTrue();
+                }
+            }
+
+            @Nested
+            @DisplayName("Given the file doesn't exist")
+            class FileDoesntExist {
+                @Test
+                void shouldReturnFalse() {
+                    assertThat(r.isReadable()).isFalse();
+                }
+            }
         }
 
         @Nested
@@ -81,10 +101,11 @@ public class GridFSResourceTest {
             @DisplayName("Given the file doesn't exist")
             class FileDoesntExist {
                 @Test
-                void shouldReturnZero() throws Exception {
-                    rc = r.contentLength();
+                void shouldThrowFileNotFoundException() {
+                    assertThatThrownBy(() -> r.contentLength())
+                        .isInstanceOf(FileNotFoundException.class)
+                        .hasMessage(String.format("GridFS resource not found [location = '%s']", location));
                     verify(file, never()).getLength();
-                    assertThat(rc).isEqualTo(0L);
                 }
             }
         }
@@ -113,7 +134,7 @@ public class GridFSResourceTest {
                 }
 
                 @Test
-                void shouldReturnFilesId() {
+                void shouldReturnFilesId() throws Exception {
                     r.getId();
                     verify(file).getId();
                 }
@@ -123,10 +144,11 @@ public class GridFSResourceTest {
             @DisplayName("Given the file doesn't exist")
             class FileDoesntExist {
                 @Test
-                void shouldReturnNull() {
-                    rc = r.getId();
+                void shouldThrowFileNotFoundException() {
+                    assertThatThrownBy(() -> r.getId())
+                        .isInstanceOf(FileNotFoundException.class)
+                        .hasMessage(String.format("GridFS resource not found [location = '%s']", location));
                     verify(file, never()).getId();
-                    NullableAssertions.assertNull(rc);
                 }
             }
         }
@@ -181,8 +203,10 @@ public class GridFSResourceTest {
             @DisplayName("Given the file doesn't exist")
             class FileDoesntExist {
                 @Test
-                void shouldReturnNull() throws Exception {
-                    NullableAssertions.assertNull(r.getInputStream());
+                void shouldThrowFileNotFoundException() {
+                    assertThatThrownBy(() -> r.getInputStream())
+                        .isInstanceOf(FileNotFoundException.class)
+                        .hasMessage(String.format("GridFS resource not found [location = '%s']", location));
                     verify(gridfs, never()).getResource(location);
                 }
             }
@@ -215,10 +239,11 @@ public class GridFSResourceTest {
             @DisplayName("Given the file doesn't exist")
             class FileDoesntExist {
                 @Test
-                void shouldReturnMinusOne() throws Exception {
-                    rc = r.lastModified();
+                void shouldThrowFileNotFoundException() {
+                    assertThatThrownBy(() -> r.lastModified())
+                        .isInstanceOf(FileNotFoundException.class)
+                        .hasMessage(String.format("GridFS resource not found [location = '%s']", location));
                     verify(file, never()).getUploadDate();
-                    assertThat(rc).isEqualTo(-1L);
                 }
             }
         }
@@ -226,9 +251,30 @@ public class GridFSResourceTest {
 
     @Nested
     class WritableResource {
-        @Test
-        void isWritableShouldReturnTrue() {
-            assertThat(r.isWritable()).isTrue();
+        @Nested
+        class IsWritable {
+            @Nested
+            @DisplayName("Given the file exists")
+            class FileExists {
+                @BeforeEach
+                void fileExists() {
+                    when(gridfs.findOne(any())).thenReturn(mock(GridFSFile.class));
+                }
+
+                @Test
+                void shouldReturnTrue() {
+                    assertThat(r.isWritable()).isTrue();
+                }
+            }
+
+            @Nested
+            @DisplayName("Given the file doesn't exist")
+            class FileDoesntExist {
+                @Test
+                void shouldReturnTrueBecauseOutputStreamCanCreate() {
+                    assertThat(r.isWritable()).isTrue();
+                }
+            }
         }
 
         @Nested
@@ -269,9 +315,9 @@ public class GridFSResourceTest {
             @DisplayName("Given the file doesn't exist")
             class FileDoesntExist {
                 @Test
-                void shouldNotDelete() {
+                void shouldDeleteByFilenameQuery() {
                     r.delete();
-                    verify(gridfs, never()).delete(any());
+                    verify(gridfs).delete(any());
                 }
             }
         }

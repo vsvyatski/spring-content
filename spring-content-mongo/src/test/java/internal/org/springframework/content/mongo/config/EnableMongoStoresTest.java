@@ -40,6 +40,12 @@ public class EnableMongoStoresTest {
     }
 
     @Configuration
+    @EnableMongoStores(basePackageClasses = SingleContentMongoStore.class)
+    @Import(InfrastructureConfig.class)
+    public static class BasePackageClassesConfig {
+    }
+
+    @Configuration
     @EnableMongoStores(basePackages = TestSupportPackages.MONGO)
     @Import(InfrastructureConfig.class)
     public static class ConverterConfig {
@@ -153,6 +159,43 @@ public class EnableMongoStoresTest {
             void shouldLoadContextButHaveNoMongoRepositoryBeans() {
                 assertThat(context.getBeanNamesForType(SingleContentMongoStore.class)).isEmpty();
             }
+        }
+
+        @Nested
+        @DisplayName("Given basePackageClasses on the annotation")
+        class BasePackageClassesScan {
+            @BeforeEach
+            void setUp() {
+                context = new AnnotationConfigApplicationContext();
+                context.register(BasePackageClassesConfig.class);
+                context.refresh();
+            }
+
+            @AfterEach
+            void tearDown() {
+                context.close();
+            }
+
+            @Test
+            void shouldHaveContentStoreBean() {
+                assertThat(context.getBean(SingleContentMongoStore.class)).isNotNull();
+            }
+        }
+    }
+
+    @Nested
+    @DisplayName("EnableMongoStores annotation attributes")
+    class EnableMongoStoresAnnotation {
+        @Test
+        void shouldExposeBasePackageClassesAndStoreFactoryBeanClass() {
+            EnableMongoStores byClass =
+                BasePackageClassesConfig.class.getAnnotation(EnableMongoStores.class);
+            assertThat(byClass.basePackageClasses()).containsExactly(SingleContentMongoStore.class);
+            assertThat(byClass.storeFactoryBeanClass()).isEqualTo(MongoStoreFactoryBean.class);
+
+            EnableMongoStores byPackage = TestConfig.class.getAnnotation(EnableMongoStores.class);
+            assertThat(byPackage.basePackageClasses()).isEmpty();
+            assertThat(byPackage.storeFactoryBeanClass()).isEqualTo(MongoStoreFactoryBean.class);
         }
     }
 }
