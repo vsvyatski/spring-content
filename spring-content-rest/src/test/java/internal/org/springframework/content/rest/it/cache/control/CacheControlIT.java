@@ -9,13 +9,14 @@ import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.boot.test.context.SpringBootTest;
 import org.springframework.boot.test.context.SpringBootTest.WebEnvironment;
 import org.springframework.content.fs.store.FileSystemContentStore;
+import org.springframework.content.rest.StoreRestResource;
 import org.springframework.data.repository.CrudRepository;
+import org.springframework.data.rest.core.annotation.RepositoryRestResource;
 import org.springframework.http.MediaType;
 import org.springframework.test.context.junit.jupiter.SpringExtension;
 import org.springframework.web.context.WebApplicationContext;
 
 import java.io.ByteArrayInputStream;
-import java.util.UUID;
 
 import static io.restassured.module.mockmvc.RestAssuredMockMvc.given;
 
@@ -46,7 +47,7 @@ public class CacheControlIT {
         given()
             .accept(MediaType.TEXT_PLAIN_VALUE)
             .when()
-            .get("/uuidSingleContentEntities/" + entity.getId())
+            .get("/uuidSingleContentEntitiesContent/" + entity.getId() + "/content")
             .then()
             .statusCode(200)
             .header("Cache-Control", "max-age=60");
@@ -61,17 +62,18 @@ public class CacheControlIT {
         entity = repo.save(entity);
 
         given()
-            .accept(MediaType.TEXT_PLAIN_VALUE)
             .when()
-            .get("/uuidSingleContentEntities/" + entity.getId() + "/content")
+            .get("/uuidSingleContentEntities/" + entity.getId())
             .then()
             .statusCode(200)
             .header("Cache-Control", "no-cache, no-store, max-age=0, must-revalidate");
     }
 
+    @RepositoryRestResource(path = "uuidSingleContentEntities")
     public interface CacheControlRepository extends CrudRepository<UuidSingleContentEntity, Long> {
     }
 
-    private interface CacheControlStore extends FileSystemContentStore<UuidSingleContentEntity, UUID> {
+    @StoreRestResource(path = "uuidSingleContentEntitiesContent")
+    public interface CacheControlStore extends FileSystemContentStore<UuidSingleContentEntity, Long> {
     }
 }

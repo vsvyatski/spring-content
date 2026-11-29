@@ -4,6 +4,7 @@ import org.springframework.http.MediaType;
 import internal.org.springframework.content.rest.support.*;
 import internal.org.springframework.content.rest.support.EventListenerConfig.TestEventListener;
 import it.internal.org.springframework.content.rest.controllers.support.LastModifiedDateTests;
+import it.internal.org.springframework.content.rest.controllers.support.RestControllerIntegrationTest;
 import it.internal.org.springframework.content.rest.controllers.support.VersionTests;
 import jakarta.servlet.ServletException;
 import org.apache.commons.io.IOUtils;
@@ -32,6 +33,7 @@ import org.springframework.web.servlet.config.annotation.DelegatingWebMvcConfigu
 
 import java.io.ByteArrayInputStream;
 import java.nio.charset.Charset;
+import java.util.Objects;
 import java.util.Optional;
 
 import static java.lang.String.format;
@@ -49,6 +51,7 @@ import static org.springframework.test.web.servlet.result.MockMvcResultMatchers.
 @Transactional
 @ActiveProfiles("store")
 @ExtendWith(SpringExtension.class)
+@RestControllerIntegrationTest
 public class ContentEntityRestEndpointsIT {
 
     // different exported URI
@@ -362,7 +365,8 @@ public class ContentEntityRestEndpointsIT {
                 assertThat(saved.getContentId()).isNotNull();
                 assertThat(saved.getContentLen()).isEqualTo(27L);
                 assertThat(saved.getContentMimeType()).isEqualTo(MediaType.TEXT_PLAIN_VALUE);
-                assertThat(IOUtils.toString(store9.getContent(saved), Charset.defaultCharset())).isEqualTo(content);
+                assertThat(IOUtils.toString(Objects.requireNonNull(store9.getContent(saved)), Charset.defaultCharset()))
+                    .isEqualTo(content);
 
                 MockHttpServletResponse response = mvc
                     .perform(get("/jsonIgnoredContentEntities/" + testEntity9.id)

@@ -1,5 +1,6 @@
 package it.internal.org.springframework.content.rest.controllers;
 
+import it.internal.org.springframework.content.rest.controllers.support.RestControllerIntegrationTest;
 import internal.org.springframework.content.rest.support.EmbeddedChildContentEntity;
 import internal.org.springframework.content.rest.support.EmbeddedChildContentEntityRepository;
 import internal.org.springframework.content.rest.support.EmbeddedChildContentEntityStore;
@@ -35,6 +36,7 @@ import java.io.ByteArrayInputStream;
 import java.io.IOException;
 import java.io.InputStream;
 import java.io.OutputStream;
+import java.util.Objects;
 import java.util.Optional;
 import java.util.UUID;
 
@@ -52,6 +54,7 @@ import static org.springframework.test.web.servlet.result.MockMvcResultMatchers.
 @Transactional
 @ActiveProfiles("store")
 @ExtendWith(SpringExtension.class)
+@RestControllerIntegrationTest
 public class NestedContentPropertyRestEndpointsIT {
 
     @Autowired
@@ -180,7 +183,9 @@ public class NestedContentPropertyRestEndpointsIT {
                         assertThat(fetched.get().getChild().contentId).isNotNull();
                         assertThat(fetched.get().getChild().contentLen).isEqualTo(31L);
                         assertThat(fetched.get().getChild().contentMimeType).isEqualTo(MediaType.TEXT_PLAIN_VALUE);
-                        try (InputStream actual = store.getResource(fetched.get(), PropertyPath.from("child")).getInputStream()) {
+                        try (InputStream actual = Objects
+                            .requireNonNull(store.getResource(fetched.get(), PropertyPath.from("child")))
+                            .getInputStream()) {
                             IOUtils.contentEquals(actual, new ByteArrayInputStream("Hello New Spring Content World!".getBytes()));
                         }
                     }
@@ -209,7 +214,9 @@ public class NestedContentPropertyRestEndpointsIT {
                         assertThat(fetched.get().getChild().getContentId()).isNotNull();
                         assertThat(fetched.get().getChild().getContentLen()).isEqualTo(45L);
                         assertThat(fetched.get().getChild().getContentMimeType()).isEqualTo(MediaType.APPLICATION_JSON_VALUE);
-                        try (InputStream actual = store.getResource(fetched.get(), PropertyPath.from("child")).getInputStream()) {
+                        try (InputStream actual = Objects
+                            .requireNonNull(store.getResource(fetched.get(), PropertyPath.from("child")))
+                            .getInputStream()) {
                             IOUtils.contentEquals(actual, new ByteArrayInputStream(content.getBytes()));
                         }
                     }
@@ -231,7 +238,8 @@ public class NestedContentPropertyRestEndpointsIT {
                         testEntity8.getChild().contentMimeType = MediaType.TEXT_PLAIN_VALUE;
                         UUID contentId = UUID.randomUUID();
                         store.associate(testEntity8, PropertyPath.from("child"), contentId);
-                        WritableResource r = (WritableResource) store.getResource(testEntity8, PropertyPath.from("child"));
+                        WritableResource r = (WritableResource) Objects
+                            .requireNonNull(store.getResource(testEntity8, PropertyPath.from("child")));
                         try (OutputStream out = r.getOutputStream()) {
                             out.write(content.getBytes());
                         }
@@ -266,7 +274,8 @@ public class NestedContentPropertyRestEndpointsIT {
                         testEntity8.getChild().contentMimeType = MediaType.TEXT_PLAIN_VALUE;
                         UUID contentId = UUID.randomUUID();
                         store.associate(testEntity8, PropertyPath.from("child"), contentId);
-                        WritableResource r = (WritableResource) store.getResource(testEntity8, PropertyPath.from("child"));
+                        WritableResource r = (WritableResource) Objects
+                            .requireNonNull(store.getResource(testEntity8, PropertyPath.from("child")));
                         try (OutputStream out = r.getOutputStream()) {
                             out.write(content.getBytes());
                         }
@@ -299,7 +308,8 @@ public class NestedContentPropertyRestEndpointsIT {
                         testEntity8.getChild().contentMimeType = MediaType.TEXT_PLAIN_VALUE;
                         UUID contentId = UUID.randomUUID();
                         store.associate(testEntity8, PropertyPath.from("child"), contentId);
-                        WritableResource r = (WritableResource) store.getResource(testEntity8, PropertyPath.from("child"));
+                        WritableResource r = (WritableResource) Objects
+                            .requireNonNull(store.getResource(testEntity8, PropertyPath.from("child")));
                         try (OutputStream out = r.getOutputStream()) {
                             out.write(content.getBytes());
                         }
@@ -334,7 +344,8 @@ public class NestedContentPropertyRestEndpointsIT {
                         testEntity8.getChild().contentMimeType = MediaType.TEXT_PLAIN_VALUE;
                         UUID contentId = UUID.randomUUID();
                         store.associate(testEntity8, PropertyPath.from("child"), contentId);
-                        WritableResource r = (WritableResource) store.getResource(testEntity8, PropertyPath.from("child"));
+                        WritableResource r = (WritableResource) Objects
+                            .requireNonNull(store.getResource(testEntity8, PropertyPath.from("child")));
                         try (OutputStream out = r.getOutputStream()) {
                             out.write(content.getBytes());
                         }
@@ -369,7 +380,8 @@ public class NestedContentPropertyRestEndpointsIT {
                         testEntity8.getChild().contentMimeType = MediaType.TEXT_PLAIN_VALUE;
                         UUID contentId = UUID.randomUUID();
                         store.associate(testEntity8, PropertyPath.from("child"), contentId);
-                        WritableResource r = (WritableResource) store.getResource(testEntity8, PropertyPath.from("child"));
+                        WritableResource r = (WritableResource) Objects
+                            .requireNonNull(store.getResource(testEntity8, PropertyPath.from("child")));
                         try (OutputStream out = r.getOutputStream()) {
                             out.write(content.getBytes());
                         }

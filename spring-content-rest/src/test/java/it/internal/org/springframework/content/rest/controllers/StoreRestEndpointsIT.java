@@ -1,8 +1,8 @@
 package it.internal.org.springframework.content.rest.controllers;
 
-import org.springframework.http.MediaType;
 import internal.org.springframework.content.rest.support.StoreConfig;
 import internal.org.springframework.content.rest.support.TestStore;
+import it.internal.org.springframework.content.rest.controllers.support.RestControllerIntegrationTest;
 import org.apache.commons.io.IOUtils;
 import org.junit.jupiter.api.BeforeEach;
 import org.junit.jupiter.api.DisplayName;
@@ -14,6 +14,7 @@ import org.springframework.content.rest.config.RestConfiguration;
 import org.springframework.core.io.Resource;
 import org.springframework.core.io.WritableResource;
 import org.springframework.data.rest.webmvc.config.RepositoryRestMvcConfiguration;
+import org.springframework.http.MediaType;
 import org.springframework.mock.web.MockHttpServletResponse;
 import org.springframework.mock.web.MockMultipartFile;
 import org.springframework.test.context.ActiveProfiles;
@@ -28,6 +29,7 @@ import org.springframework.web.servlet.config.annotation.DelegatingWebMvcConfigu
 
 import java.io.ByteArrayInputStream;
 import java.io.IOException;
+import java.util.Objects;
 import java.util.UUID;
 
 import static org.assertj.core.api.Assertions.assertThat;
@@ -42,6 +44,7 @@ import static org.springframework.test.web.servlet.result.MockMvcResultMatchers.
 @Transactional
 @ActiveProfiles("store")
 @ExtendWith(SpringExtension.class)
+@RestControllerIntegrationTest
 public class StoreRestEndpointsIT {
 
     @Autowired
@@ -93,7 +96,7 @@ public class StoreRestEndpointsIT {
                             "test-file.txt", MediaType.TEXT_PLAIN_VALUE, content.getBytes())))
                         .andExpect(status().isCreated());
 
-                    Resource r = store.getResource(path);
+                    Resource r = Objects.requireNonNull(store.getResource(path));
                     assertThat(IOUtils.contentEquals(
                         new ByteArrayInputStream("New multi-part content".getBytes()),
                         r.getInputStream())).isTrue();
@@ -128,7 +131,7 @@ public class StoreRestEndpointsIT {
 
                 path = "/" + UUID.randomUUID() + ".txt";
                 request = "/testStore" + path;
-                Resource r = store.getResource(path);
+                Resource r = Objects.requireNonNull(store.getResource(path));
                 if (r instanceof WritableResource) {
                     IOUtils.copy(
                         new ByteArrayInputStream("Existing content".getBytes()),
@@ -161,7 +164,7 @@ public class StoreRestEndpointsIT {
                 mvc.perform(put(request).content("New Existing content")
                     .contentType(MediaType.TEXT_PLAIN_VALUE)).andExpect(status().isOk());
 
-                Resource r = store.getResource(path);
+                Resource r = Objects.requireNonNull(store.getResource(path));
                 assertThat(IOUtils.contentEquals(
                     new ByteArrayInputStream("New Existing content".getBytes()),
                     r.getInputStream())).isTrue();
@@ -171,7 +174,7 @@ public class StoreRestEndpointsIT {
             void shouldDeleteResource() throws Exception {
                 mvc.perform(delete(request)).andExpect(status().isNoContent());
 
-                Resource r = store.getResource(path);
+                Resource r = Objects.requireNonNull(store.getResource(path));
                 assertThat(r.exists()).isFalse();
             }
 
@@ -184,7 +187,7 @@ public class StoreRestEndpointsIT {
 
                     path = "/" + UUID.randomUUID() + ".txt";
                     request = "/testStore" + path;
-                    Resource r = store.getResource(path);
+                    Resource r = Objects.requireNonNull(store.getResource(path));
                     if (r instanceof WritableResource) {
                         IOUtils.copy(
                             new ByteArrayInputStream("Existing content".getBytes()),
@@ -200,7 +203,7 @@ public class StoreRestEndpointsIT {
                             "tests-file.txt", MediaType.TEXT_PLAIN_VALUE, content.getBytes())))
                         .andExpect(status().isOk());
 
-                    Resource r = store.getResource(path);
+                    Resource r = Objects.requireNonNull(store.getResource(path));
                     assertThat(IOUtils.contentEquals(
                         new ByteArrayInputStream(
                             "New multi-part content".getBytes()),
@@ -219,7 +222,7 @@ public class StoreRestEndpointsIT {
 
                 path = "/a/b/" + UUID.randomUUID() + ".txt";
                 request = "/testStore" + path;
-                Resource r = store.getResource(path);
+                Resource r = Objects.requireNonNull(store.getResource(path));
                 if (r instanceof WritableResource) {
                     IOUtils.copy(
                         new ByteArrayInputStream("Existing content".getBytes()),
@@ -252,7 +255,7 @@ public class StoreRestEndpointsIT {
                 mvc.perform(put(request).content("New Existing content")
                     .contentType(MediaType.TEXT_PLAIN_VALUE)).andExpect(status().isOk());
 
-                Resource r = store.getResource(path);
+                Resource r = Objects.requireNonNull(store.getResource(path));
                 assertThat(IOUtils.contentEquals(
                     new ByteArrayInputStream("New Existing content".getBytes()),
                     r.getInputStream())).isTrue();
@@ -262,7 +265,7 @@ public class StoreRestEndpointsIT {
             void shouldDeleteResource() throws Exception {
                 mvc.perform(delete(request)).andExpect(status().isNoContent());
 
-                Resource r = store.getResource(path);
+                Resource r = Objects.requireNonNull(store.getResource(path));
                 assertThat(r.exists()).isFalse();
             }
 
@@ -275,7 +278,7 @@ public class StoreRestEndpointsIT {
 
                     path = "/a/b/" + UUID.randomUUID() + ".txt";
                     request = "/testStore" + path;
-                    Resource r = store.getResource(path);
+                    Resource r = Objects.requireNonNull(store.getResource(path));
                     if (r instanceof WritableResource) {
                         IOUtils.copy(
                             new ByteArrayInputStream("Existing content".getBytes()),
@@ -305,10 +308,9 @@ public class StoreRestEndpointsIT {
 
                     path = "/a/b/" + UUID.randomUUID() + ".txt";
                     request = "/testStore" + path;
-                    Resource r = store.getResource(path);
+                    Resource r = Objects.requireNonNull(store.getResource(path));
                     if (r instanceof WritableResource) {
-                        IOUtils.copy(
-                            new ByteArrayInputStream("Existing content".getBytes()),
+                        IOUtils.copy(new ByteArrayInputStream("Existing content".getBytes()),
                             ((WritableResource) r).getOutputStream());
                     }
                 }
@@ -321,11 +323,9 @@ public class StoreRestEndpointsIT {
                             "tests-file.txt", MediaType.TEXT_PLAIN_VALUE, content.getBytes())))
                         .andExpect(status().isOk());
 
-                    Resource r = store.getResource(path);
+                    Resource r = Objects.requireNonNull(store.getResource(path));
                     assertThat(IOUtils.contentEquals(
-                        new ByteArrayInputStream(
-                            "New multi-part content".getBytes()),
-                        r.getInputStream())).isTrue();
+                        new ByteArrayInputStream("New multi-part content".getBytes()), r.getInputStream())).isTrue();
                     assertThat(r.contentLength()).isEqualTo(Long.valueOf(content.length()));
                 }
             }

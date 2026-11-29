@@ -3,6 +3,7 @@ package it.internal.org.springframework.content.rest.controllers;
 import com.theoryinpractise.halbuilder.api.ReadableRepresentation;
 import com.theoryinpractise.halbuilder.api.RepresentationFactory;
 import com.theoryinpractise.halbuilder.standard.StandardRepresentationFactory;
+import it.internal.org.springframework.content.rest.controllers.support.RestControllerIntegrationTest;
 import internal.org.springframework.content.rest.support.JsonMappedContentEntity;
 import internal.org.springframework.content.rest.support.JsonMappedContentEntityRepository;
 import internal.org.springframework.content.rest.support.config.JpaInfrastructureConfig;
@@ -47,6 +48,7 @@ import static org.springframework.test.web.servlet.result.MockMvcResultMatchers.
 })
 @Transactional
 @ExtendWith(SpringExtension.class)
+@RestControllerIntegrationTest
 public class ShortcutExclusionsIT {
 
     @Autowired

@@ -26,6 +26,7 @@ import org.springframework.context.annotation.Configuration;
 import org.springframework.core.io.Resource;
 import org.springframework.core.io.WritableResource;
 import org.springframework.data.rest.webmvc.config.RepositoryRestMvcConfiguration;
+import org.springframework.test.context.NestedTestConfiguration;
 import org.springframework.test.context.ActiveProfiles;
 import org.springframework.test.context.ContextConfiguration;
 import org.springframework.test.context.junit.jupiter.SpringExtension;
@@ -41,6 +42,7 @@ import java.io.IOException;
 import java.io.InputStream;
 import java.io.OutputStream;
 import java.nio.charset.StandardCharsets;
+import java.util.Objects;
 import java.util.Optional;
 import java.util.UUID;
 
@@ -58,6 +60,7 @@ import static org.springframework.test.web.servlet.result.MockMvcResultMatchers.
 @Transactional
 @ActiveProfiles("store")
 @ExtendWith(SpringExtension.class)
+@NestedTestConfiguration(NestedTestConfiguration.EnclosingConfiguration.INHERIT)
 public class StoredRenditionsRestIT {
 
     @Autowired
@@ -123,14 +126,16 @@ public class StoredRenditionsRestIT {
             DualContentRenditionEntity entity = (DualContentRenditionEntity) event.getSource();
 
             long renderedLength;
-            try (InputStream inputStream = store.getContent(entity, PropertyPath.from("content"))) {
+            try (InputStream inputStream = Objects.requireNonNull(store.getContent(entity, PropertyPath.from("content")))) {
 
                 String renderedContent = IOUtils.toString(inputStream, StandardCharsets.UTF_8);
 
                 UUID resourceId = UUID.randomUUID();
                 store.associate(entity, PropertyPath.from("rendition"), resourceId);
 
-                try (OutputStream stream = ((WritableResource) store.getResource(entity, PropertyPath.from("rendition"))).getOutputStream()) {
+                WritableResource rendition = (WritableResource) Objects
+                    .requireNonNull(store.getResource(entity, PropertyPath.from("rendition")));
+                try (OutputStream stream = rendition.getOutputStream()) {
                     renderedLength = IOUtils.copyLarge(
                         new ByteArrayInputStream(String.format("<html><head><title>Stored Rendition</title></head><body>%s</body></html>", renderedContent).getBytes()),
                         stream);
@@ -147,7 +152,8 @@ public class StoredRenditionsRestIT {
 
             DualContentRenditionEntity entity = (DualContentRenditionEntity) event.getSource();
 
-            ((DeletableResource) store.getResource(entity, PropertyPath.from("rendition"))).delete();
+            ((DeletableResource) Objects.requireNonNull(store.getResource(entity, PropertyPath.from("rendition"))))
+                .delete();
 
             entity.setRenditionId(null);
             entity.setRenditionLen(0L);
@@ -175,12 +181,12 @@ public class StoredRenditionsRestIT {
                 @Test
                 void shouldStoreRendition() throws IOException {
                     testEntity5 = repo.findById(testEntity5.getId()).orElseThrow();
-                    Resource r = store.getResource(testEntity5, PropertyPath.from("content"));
+                    Resource r = Objects.requireNonNull(store.getResource(testEntity5, PropertyPath.from("content")));
                     try (InputStream actual = r.getInputStream()) {
                         assertThat(IOUtils.toString(actual, StandardCharsets.UTF_8)).isEqualTo("foo");
                     }
 
-                    r = store.getResource(testEntity5, PropertyPath.from("rendition"));
+                    r = Objects.requireNonNull(store.getResource(testEntity5, PropertyPath.from("rendition")));
                     try (InputStream actual = r.getInputStream()) {
                         assertThat(IOUtils.toString(actual, StandardCharsets.UTF_8)).isEqualTo("<html><head><title>Stored Rendition</title></head><body>foo</body></html>");
                     }

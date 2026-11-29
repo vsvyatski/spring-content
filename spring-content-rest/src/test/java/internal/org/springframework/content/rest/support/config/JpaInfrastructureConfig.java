@@ -28,7 +28,6 @@ public class JpaInfrastructureConfig {
         LocalContainerEntityManagerFactoryBean factory =
             EmbeddedJpa.entityManagerFactory(dataSource(), Database.H2, packagesToScan());
         factory.setPersistenceUnitName("spring-data-rest-webmvc");
-        factory.afterPropertiesSet();
         return factory;
     }
 

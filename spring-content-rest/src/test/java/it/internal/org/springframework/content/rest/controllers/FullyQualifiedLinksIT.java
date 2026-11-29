@@ -1,5 +1,6 @@
 package it.internal.org.springframework.content.rest.controllers;
 
+import it.internal.org.springframework.content.rest.controllers.support.RestControllerIntegrationTest;
 import internal.org.springframework.content.rest.support.FullyQualifiedLinksConfig;
 import internal.org.springframework.content.rest.support.UuidSingleContentEntity;
 import internal.org.springframework.content.rest.support.UuidSingleContentEntityRepository;
@@ -28,6 +29,7 @@ import org.springframework.web.servlet.config.annotation.DelegatingWebMvcConfigu
 })
 @Transactional
 @ExtendWith(SpringExtension.class)
+@RestControllerIntegrationTest
 public class FullyQualifiedLinksIT {
 
     @Autowired

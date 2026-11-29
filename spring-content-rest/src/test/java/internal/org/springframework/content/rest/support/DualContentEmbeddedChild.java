@@ -82,8 +82,16 @@ public class DualContentEmbeddedChild implements UuidDualContentAccessor {
         return previewId;
     }
 
+    public void setPreviewId(UUID previewId) {
+        this.previewId = previewId;
+    }
+
     public Long getPreviewLen() {
         return previewLen;
+    }
+
+    public void setPreviewLen(Long previewLen) {
+        this.previewLen = previewLen;
     }
 
     public String getPreviewMimeType() {
@@ -101,7 +109,7 @@ public class DualContentEmbeddedChild implements UuidDualContentAccessor {
 
     @Override
     public void setRenditionId(UUID renditionId) {
-        this.previewId = renditionId;
+        setPreviewId(renditionId);
     }
 
     @Override
@@ -111,6 +119,6 @@ public class DualContentEmbeddedChild implements UuidDualContentAccessor {
 
     @Override
     public void setRenditionLen(Long renditionLen) {
-        this.previewLen = renditionLen;
+        setPreviewLen(renditionLen);
     }
 }

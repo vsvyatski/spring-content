@@ -1,5 +1,6 @@
 package it.internal.org.springframework.content.rest.controllers;
 
+import it.internal.org.springframework.content.rest.controllers.support.RestControllerIntegrationTest;
 import internal.org.springframework.content.rest.support.JsonMappedContentEntity;
 import internal.org.springframework.content.rest.support.JsonMappedContentEntityRepository;
 import internal.org.springframework.content.rest.support.JsonMappedContentEntityStore;
@@ -36,10 +37,12 @@ import java.io.File;
 @WebAppConfiguration
 @ContextConfiguration(classes = {
     ContextPathIT.ContextPathConfig.class, DelegatingWebMvcConfiguration.class,
-    RepositoryRestMvcConfiguration.class, RestConfiguration.class})
+    RepositoryRestMvcConfiguration.class, RestConfiguration.class
+})
 @Transactional
 @ActiveProfiles("store")
 @ExtendWith(SpringExtension.class)
+@RestControllerIntegrationTest
 public class ContextPathIT {
 
     @Autowired
