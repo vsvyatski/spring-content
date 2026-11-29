@@ -1,6 +1,7 @@
 package it.internal.org.springframework.content.rest.controllers;
 
 import it.internal.org.springframework.content.rest.controllers.support.RestControllerIntegrationTest;
+import it.internal.org.springframework.content.rest.controllers.support.RestControllerItPaths;
 import it.internal.org.springframework.content.rest.controllers.support.RestControllerItPropertySource;
 import internal.org.springframework.content.rest.support.FullyQualifiedLinksSliceConfig;
 import internal.org.springframework.content.rest.support.StoreConfig;
@@ -60,7 +61,7 @@ public class FullyQualifiedLinksIT {
                 UuidSingleContentEntity testEntity3 = repo3.save(new UuidSingleContentEntity());
                 testEntity3 = repo3.save(testEntity3);
                 this.setMvc(mvc);
-                this.setUrl("/contentApi/uuidSingleContentEntitiesContent/" + testEntity3.getId() + "/content");
+                this.setUrl(RestControllerItPaths.CONTENT_API + "/uuidSingleContentEntitiesContent/" + testEntity3.getId() + "/content");
                 this.setEntity(testEntity3);
                 this.setRepository(repo3);
                 this.setStore(store3);

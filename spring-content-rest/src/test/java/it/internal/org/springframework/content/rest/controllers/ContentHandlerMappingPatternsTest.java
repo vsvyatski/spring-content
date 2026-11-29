@@ -8,6 +8,7 @@ import internal.org.springframework.content.rest.support.StoreConfig;
 import internal.org.springframework.content.rest.support.TestStore;
 import org.springframework.core.io.Resource;
 import org.springframework.core.io.WritableResource;
+import it.internal.org.springframework.content.rest.controllers.support.RestControllerItPaths;
 import it.internal.org.springframework.content.rest.controllers.support.RestControllerItPropertySource;
 import org.junit.jupiter.api.Test;
 import org.junit.jupiter.api.extension.ExtendWith;
@@ -69,7 +70,7 @@ class ContentHandlerMappingPatternsTest {
 
     @Test
     void contentBaseUriAndTestStoreMapping() throws Exception {
-        assertThat(restConfiguration.getBaseUri().toString()).isEqualTo("/contentApi");
+        assertThat(restConfiguration.getBaseUri().toString()).isEqualTo(RestControllerItPaths.CONTENT_API);
 
         String patterns = contentHandlerMapping.getHandlerMethods().keySet().stream()
             .map(RequestMappingInfo::getPathPatternsCondition)
@@ -77,7 +78,7 @@ class ContentHandlerMappingPatternsTest {
             .flatMap(condition -> condition.getPatternValues().stream())
             .collect(Collectors.joining(";"));
 
-        assertThat(patterns).contains("/contentApi/{store}");
+        assertThat(patterns).contains(RestControllerItPaths.CONTENT_API + "/{store}");
 
         MockMvc mockMvc = MockMvcBuilders.webAppContextSetup(webApplicationContext).build();
         String path = "/patterns-smoke.txt";
@@ -87,7 +88,7 @@ class ContentHandlerMappingPatternsTest {
         try (var out = Objects.requireNonNull(resource.getOutputStream())) {
             out.write("ok".getBytes());
         }
-        mockMvc.perform(get("/contentApi/testStore" + path).accept(MediaType.TEXT_PLAIN)).andExpect(status().isOk());
+        mockMvc.perform(get(RestControllerItPaths.CONTENT_API + "/testStore" + path).accept(MediaType.TEXT_PLAIN)).andExpect(status().isOk());
     }
 
     @Test
@@ -100,7 +101,7 @@ class ContentHandlerMappingPatternsTest {
         entity = jsonMappedContentEntityRepository.save(entity);
         assertThat(entity.getContentId()).isNotNull();
 
-        String shortcut = "/contentApi/jsonMappedContentEntities/" + entity.getId();
+        String shortcut = RestControllerItPaths.CONTENT_API + "/jsonMappedContentEntities/" + entity.getId();
         String qualified = shortcut + "/content";
         mockMvc.perform(get(shortcut).accept(MediaType.TEXT_PLAIN)).andExpect(status().isOk());
         mockMvc.perform(get(qualified).accept(MediaType.TEXT_PLAIN)).andExpect(status().isOk());

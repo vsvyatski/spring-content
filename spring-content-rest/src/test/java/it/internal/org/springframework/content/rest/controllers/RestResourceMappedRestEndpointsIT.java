@@ -2,6 +2,7 @@ package it.internal.org.springframework.content.rest.controllers;
 
 import org.springframework.http.MediaType;
 import it.internal.org.springframework.content.rest.controllers.support.RestControllerIntegrationTest;
+import it.internal.org.springframework.content.rest.controllers.support.RestControllerItPaths;
 import it.internal.org.springframework.content.rest.controllers.support.RestControllerItPropertySource;
 import internal.org.springframework.content.rest.support.RestTestMediaTypes;
 import com.fasterxml.jackson.core.type.TypeReference;
@@ -113,7 +114,7 @@ public class RestResourceMappedRestEndpointsIT {
                 @Test
                 void shouldReturn404() throws Exception {
                     mvc.perform(
-                            get("/contentApi/restResourcePackageEntities/9999999/package/content"))
+                            get(RestControllerItPaths.CONTENT_API + "/restResourcePackageEntities/9999999/package/content"))
                         .andExpect(status().isNotFound());
                 }
             }
@@ -132,7 +133,7 @@ public class RestResourceMappedRestEndpointsIT {
                 @Test
                 void shouldReturn404() throws Exception {
                     mvc.perform(
-                            get("/contentApi/restResourcePackageEntities/" + testEntity11.getId() + "/doesnotexist"))
+                            get(RestControllerItPaths.CONTENT_API + "/restResourcePackageEntities/" + testEntity11.getId() + "/doesnotexist"))
                         .andExpect(status().isNotFound());
                 }
             }
@@ -155,7 +156,7 @@ public class RestResourceMappedRestEndpointsIT {
                     @Test
                     void shouldReturn404() throws Exception {
                         mvc.perform(
-                                get("/contentApi/restResourcePackageEntities/" + testEntity11.getId() + "/package/content"))
+                                get(RestControllerItPaths.CONTENT_API + "/restResourcePackageEntities/" + testEntity11.getId() + "/package/content"))
                             .andExpect(status().isNotFound());
                     }
                 }
@@ -174,7 +175,7 @@ public class RestResourceMappedRestEndpointsIT {
                     @Test
                     void shouldCreateContent() throws Exception {
                         mvc.perform(
-                                put("/contentApi/restResourcePackageEntities/" + testEntity11.getId() + "/package/content")
+                                put(RestControllerItPaths.CONTENT_API + "/restResourcePackageEntities/" + testEntity11.getId() + "/package/content")
                                     .content("Hello New Spring Content World!")
                                     .contentType(MediaType.TEXT_PLAIN_VALUE))
                             .andExpect(status().is2xxSuccessful());
@@ -207,7 +208,7 @@ public class RestResourceMappedRestEndpointsIT {
                     void shouldSetContentAndReturn201() throws Exception {
                         String content = "{\"content\":\"Hello New Spring Content World!\"}";
                         mvc.perform(
-                                put("/contentApi/restResourcePackageEntities/" + testEntity11.getId() + "/package/content")
+                                put(RestControllerItPaths.CONTENT_API + "/restResourcePackageEntities/" + testEntity11.getId() + "/package/content")
                                     .content(content)
                                     .contentType(MediaType.APPLICATION_JSON_VALUE))
                             .andExpect(status().isCreated());
@@ -255,7 +256,7 @@ public class RestResourceMappedRestEndpointsIT {
                     @Test
                     void shouldReturnMappedContentLinks() throws Exception {
                         MockHttpServletResponse res = mvc.perform(
-                                get("/api/restResourcePackageEntities/" + testEntity11.getId())
+                                get(RestControllerItPaths.DATA_REST + "/restResourcePackageEntities/" + testEntity11.getId())
                                     .accept(RestTestMediaTypes.APPLICATION_HAL_JSON_VALUE))
                             .andExpect(status().is2xxSuccessful())
                             .andReturn().getResponse();
@@ -268,7 +269,7 @@ public class RestResourceMappedRestEndpointsIT {
                         Object val = parse(obj, "_links", "package/content", "href");
                         assertThat(val).isNotNull();
                         assertThat(val.toString()).matches(
-                            "http://localhost/contentApi/restResourcePackageEntities/.*/package/content");
+                            "http://localhost" + RestControllerItPaths.CONTENT_API + "/restResourcePackageEntities/.*/package/content");
                     }
                 }
 
@@ -297,7 +298,7 @@ public class RestResourceMappedRestEndpointsIT {
                     @Test
                     void shouldReturnContent() throws Exception {
                         MockHttpServletResponse response = mvc
-                            .perform(get("/contentApi/restResourcePackageEntities/" + testEntity11.getId() + "/package/content")
+                            .perform(get(RestControllerItPaths.CONTENT_API + "/restResourcePackageEntities/" + testEntity11.getId() + "/package/content")
                                 .accept(MediaType.TEXT_PLAIN_VALUE))
                             .andExpect(status().isOk())
                             .andExpect(header().string("etag", is(format("\"%s\"", testEntity11.getVersion()))))
@@ -336,7 +337,7 @@ public class RestResourceMappedRestEndpointsIT {
                     void shouldReturnRenditionAnd200() throws Exception {
                         MockHttpServletResponse response = mvc
                             .perform(get(
-                                "/contentApi/restResourcePackageEntities/" + testEntity11.getId() + "/package/content")
+                                RestControllerItPaths.CONTENT_API + "/restResourcePackageEntities/" + testEntity11.getId() + "/package/content")
                                 .accept(MediaType.TEXT_HTML_VALUE))
                             .andExpect(status().isOk()).andReturn()
                             .getResponse();
@@ -371,7 +372,7 @@ public class RestResourceMappedRestEndpointsIT {
                     @Test
                     void shouldReturnOriginalContentAnd200() throws Exception {
                         MockHttpServletResponse response = mvc
-                            .perform(get("/contentApi/restResourcePackageEntities/" + testEntity11.getId() + "/package/content").accept(
+                            .perform(get(RestControllerItPaths.CONTENT_API + "/restResourcePackageEntities/" + testEntity11.getId() + "/package/content").accept(
                                 MediaType.TEXT_XML_VALUE,
                                 MediaType.TEXT_PLAIN_VALUE))
                             .andExpect(status().isOk()).andReturn()
@@ -407,7 +408,7 @@ public class RestResourceMappedRestEndpointsIT {
                     @Test
                     void shouldCreateContent() throws Exception {
                         mvc.perform(
-                                put("/contentApi/restResourcePackageEntities/" + testEntity11.getId() + "/package/content")
+                                put(RestControllerItPaths.CONTENT_API + "/restResourcePackageEntities/" + testEntity11.getId() + "/package/content")
                                     .content("Hello New Spring Content World!")
                                     .contentType(MediaType.TEXT_PLAIN_VALUE))
                             .andExpect(status().is2xxSuccessful());
@@ -445,7 +446,7 @@ public class RestResourceMappedRestEndpointsIT {
                     @Test
                     void shouldDeleteContent() throws Exception {
                         mvc.perform(delete(
-                                "/contentApi/restResourcePackageEntities/" + testEntity11.getId() + "/package/content"))
+                                RestControllerItPaths.CONTENT_API + "/restResourcePackageEntities/" + testEntity11.getId() + "/package/content"))
                             .andExpect(status().isNoContent());
 
                         Optional<RestResourcePackageEntity> fetched = repo.findById(testEntity11.getId());

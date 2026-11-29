@@ -6,6 +6,7 @@ import internal.org.springframework.content.rest.support.JsonMappedContentEntity
 import internal.org.springframework.content.rest.support.JsonMappedContentEntityStore;
 import internal.org.springframework.content.rest.support.StoreConfig;
 import it.internal.org.springframework.content.rest.controllers.support.ContentTests;
+import it.internal.org.springframework.content.rest.controllers.support.RestControllerItPaths;
 import it.internal.org.springframework.content.rest.controllers.support.RestControllerItPropertySource;
 import org.junit.jupiter.api.BeforeEach;
 import org.junit.jupiter.api.DisplayName;
@@ -65,7 +66,7 @@ public class ContextPathIT {
                     testEntity3 = repo3.save(testEntity3);
                     this.setMvc(mvc);
                     this.setContextPath("/contextPath");
-                    this.setUrl("/contextPath/contentApi/jsonMappedContentEntities/" + testEntity3.getId() + "/content");
+                    this.setUrl("/contextPath" + RestControllerItPaths.CONTENT_API + "/jsonMappedContentEntities/" + testEntity3.getId() + "/content");
                     this.setEntity(testEntity3);
                     this.setRepository(repo3);
                     this.setStore(store3);

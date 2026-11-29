@@ -4,6 +4,7 @@ import com.theoryinpractise.halbuilder.api.ReadableRepresentation;
 import com.theoryinpractise.halbuilder.api.RepresentationFactory;
 import com.theoryinpractise.halbuilder.standard.StandardRepresentationFactory;
 import it.internal.org.springframework.content.rest.controllers.support.RestControllerIntegrationTest;
+import it.internal.org.springframework.content.rest.controllers.support.RestControllerItPaths;
 import it.internal.org.springframework.content.rest.controllers.support.RestControllerItPropertySource;
 import internal.org.springframework.content.rest.support.JsonMappedContentEntity;
 import internal.org.springframework.content.rest.support.JsonMappedContentEntityRepository;
@@ -123,7 +124,7 @@ public class ShortcutExclusionsIT {
             @Test
             void shouldReturnEntity() throws Exception {
                 MockHttpServletResponse response = mvc
-                    .perform(get("/api/jsonMappedContentEntities/" + testEntity.getId())
+                    .perform(get(RestControllerItPaths.DATA_REST + "/jsonMappedContentEntities/" + testEntity.getId())
                         .accept(MediaType.ALL_VALUE))
                     .andExpect(status().isOk())
                     .andReturn().getResponse();
