@@ -101,7 +101,7 @@ public class BaseUriIT {
                     testEntity3.name = "tests";
                     testEntity3 = repo3.save(testEntity3);
                     this.setMvc(mvc);
-                    this.setUrl("/contentApi/jsonMappedContentEntities/" + testEntity3.getId());
+                    this.setUrl("/contentApi/jsonMappedContentEntities/" + testEntity3.getId() + "/content");
                     this.setEntity(testEntity3);
                     this.setRepository(repo3);
                     this.setStore(store3);
@@ -117,7 +117,7 @@ public class BaseUriIT {
                     mvc = MockMvcBuilders.webAppContextSetup(context).build();
                     testEntity = repository.save(new UuidSingleContentEntity());
                     this.setMvc(mvc);
-                    this.setUrl("/contentApi/uuidSingleContentEntitiesContent/" + testEntity.getId());
+                    this.setUrl("/contentApi/uuidSingleContentEntitiesContent/" + testEntity.getId() + "/content");
                     this.setEntity(testEntity);
                     this.setRepository(repository);
                     this.setStore(contentStore);
@@ -133,7 +133,7 @@ public class BaseUriIT {
                     mvc = MockMvcBuilders.webAppContextSetup(context).build();
                     testEntity = repository.save(new UuidSingleContentEntity());
                     this.setMvc(mvc);
-                    this.setUrl("/contentApi/uuidSingleContentEntitiesContent/" + testEntity.getId());
+                    this.setUrl("/contentApi/uuidSingleContentEntitiesContent/" + testEntity.getId() + "/content");
                 }
             }
 
@@ -148,7 +148,7 @@ public class BaseUriIT {
                     testEntity4 = store4.setContent(testEntity4, TestSupportData.sampleTextStream());
                     testEntity4.mimeType = MediaType.TEXT_PLAIN_VALUE;
                     testEntity4 = repo4.save(testEntity4);
-                    String url = "/contentApi/oneToOneLinkedContentEntities/" + testEntity4.getId();
+                    String url = "/contentApi/oneToOneLinkedContentEntities/" + testEntity4.getId() + "/content";
                     this.setEntity(testEntity4);
                     this.setMvc(mvc);
                     this.setUrl(url);
@@ -172,7 +172,7 @@ public class BaseUriIT {
                     testEntity4 = store4.setContent(testEntity4, new ByteArrayInputStream(content.getBytes()));
                     testEntity4.mimeType = MediaType.TEXT_PLAIN_VALUE;
                     testEntity4 = repo4.save(testEntity4);
-                    String url = "/contentApi/oneToOneLinkedContentEntities/" + testEntity4.getId();
+                    String url = "/contentApi/oneToOneLinkedContentEntities/" + testEntity4.getId() + "/content";
                     this.setMvc(mvc);
                     this.setUrl(url);
                     this.setLastModifiedDate(testEntity4.getModifiedDate());

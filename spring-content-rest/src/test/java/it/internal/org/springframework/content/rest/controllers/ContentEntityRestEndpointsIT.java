@@ -161,7 +161,7 @@ public class ContentEntityRestEndpointsIT {
                     testEntity4 = store4.setContent(testEntity4, TestSupportData.sampleTextStream());
                     testEntity4.mimeType = MediaType.TEXT_PLAIN_VALUE;
                     testEntity4 = repo4.save(testEntity4);
-                    String url = "/oneToOneLinkedContentEntities/" + testEntity4.getId();
+                    String url = "/contentApi/oneToOneLinkedContentEntities/" + testEntity4.getId() + "/content";
                     this.setMvc(mvc);
                     this.setUrl(url);
                     this.setCollectionUrl("/oneToOneLinkedContentEntities");
@@ -185,7 +185,7 @@ public class ContentEntityRestEndpointsIT {
                     testEntity4 = store4.setContent(testEntity4, new ByteArrayInputStream(content.getBytes()));
                     testEntity4.mimeType = MediaType.TEXT_PLAIN_VALUE;
                     testEntity4 = repo4.save(testEntity4);
-                    String url = "/oneToOneLinkedContentEntities/" + testEntity4.getId();
+                    String url = "/contentApi/oneToOneLinkedContentEntities/" + testEntity4.getId() + "/content";
                     this.setMvc(mvc);
                     this.setUrl(url);
                     this.setLastModifiedDate(testEntity4.getModifiedDate());

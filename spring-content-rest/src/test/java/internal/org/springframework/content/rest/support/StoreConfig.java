@@ -29,7 +29,7 @@ public class StoreConfig extends JpaInfrastructureConfig {
 
             corsRegistry.addMapping("/**") //
                 .allowedMethods("GET", "PUT", "POST") //
-                .allowedOrigins("http://far.far.away");
+                .allowedOrigins("http://far.far.away", "http://www.someurl.com");
 
             config.withEntityLookup().forRepository(NaturalIdContentEntityRepository.class, NaturalIdContentEntity::getName, NaturalIdContentEntityRepository::findByName);
         });
@@ -39,7 +39,7 @@ public class StoreConfig extends JpaInfrastructureConfig {
     ContentRestConfigurer contentRestConfigurer() {
         return config -> config.getCorsRegistry().addMapping("/**") //
             .allowedMethods("GET", "PUT", "POST") //
-            .allowedOrigins("http://far.far.away");
+            .allowedOrigins("http://far.far.away", "http://www.someurl.com");
     }
 
     @Bean
