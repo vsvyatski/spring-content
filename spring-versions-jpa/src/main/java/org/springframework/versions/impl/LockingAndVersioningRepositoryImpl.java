@@ -221,7 +221,7 @@ public class LockingAndVersioningRepositoryImpl<T> implements LockingAndVersioni
 
             this.unlock(currentVersion);
 
-            newVersion = establishSuccessor(newVersion, info.getNumber(), info.getLabel(), ancestorRoot, currentVersion);
+            newVersion = establishSuccessor(newVersion, info.number(), info.label(), ancestorRoot, currentVersion);
             em.persist(newVersion);
 
             newVersion = this.lock(newVersion);
@@ -229,8 +229,8 @@ public class LockingAndVersioningRepositoryImpl<T> implements LockingAndVersioni
         } else {
 
             newVersion = currentVersion;
-            BeanUtils.setAnnotatedValue(newVersion, VersionNumber.class, info.getNumber());
-            BeanUtils.setAnnotatedValue(newVersion, VersionLabel.class, info.getLabel());
+            BeanUtils.setAnnotatedValue(newVersion, VersionNumber.class, info.number());
+            BeanUtils.setAnnotatedValue(newVersion, VersionLabel.class, info.label());
             newVersion = em.merge(newVersion);
 
             currentVersion = findEntity(newVersion.getClass(), BeanUtils.getAnnotatedValue(newVersion, AncestorId.class));
