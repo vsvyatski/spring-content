@@ -3,6 +3,7 @@ package internal.org.springframework.content.jpa.io;
 import org.apache.commons.io.IOUtils;
 import org.apache.commons.logging.Log;
 import org.apache.commons.logging.LogFactory;
+import org.springframework.content.jpa.JpaContentBlob;
 import org.springframework.content.jpa.io.BlobResource;
 import org.springframework.jdbc.core.JdbcTemplate;
 import org.springframework.jdbc.datasource.DataSourceUtils;
@@ -55,7 +56,7 @@ public class BlobResourceOutputStream extends OutputStream {
         final Object rid = blobResource.getId();
         con = DataSourceUtils.getConnection(dataSource());
 
-        String sql = "SELECT id FROM BLOBS WHERE id=?";
+        String sql = "SELECT id FROM " + JpaContentBlob.TABLE_NAME + " WHERE id=?";
         try {
             ps = con.prepareStatement(sql);
             ps.setString(1, rid.toString());
@@ -89,14 +90,16 @@ public class BlobResourceOutputStream extends OutputStream {
 
             if (insert) {
                 try (PreparedStatement insertStmt =
-                         con.prepareStatement("INSERT INTO BLOBS (id, content) VALUES (?, ?)")) {
+                         con.prepareStatement(
+                             "INSERT INTO " + JpaContentBlob.TABLE_NAME + " (id, content) VALUES (?, ?)")) {
                     insertStmt.setString(1, rid.toString());
                     insertStmt.setBlob(2, blob);
                     insertStmt.executeUpdate();
                 }
             } else {
                 try (PreparedStatement updateStmt =
-                         con.prepareStatement("UPDATE BLOBS SET content = ? WHERE id = ?")) {
+                         con.prepareStatement(
+                             "UPDATE " + JpaContentBlob.TABLE_NAME + " SET content = ? WHERE id = ?")) {
                     updateStmt.setBlob(1, blob);
                     updateStmt.setString(2, rid.toString());
                     int updated = updateStmt.executeUpdate();

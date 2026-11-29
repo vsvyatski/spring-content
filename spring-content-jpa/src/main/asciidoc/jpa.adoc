@@ -90,6 +90,16 @@ The last bean prepares the database to be able to store content by creating data
 We activate Spring Data JPA repositories using the `@EnableJpaRepositories` annotation.  We activate Spring Content JPA
 stores using `@EnableJpaStores` (also only required when not using the boot starter) and enable transaction management with the `@EnableTransactionManagement` annotation.
 
+=== Content table
+
+Binary content rows are stored in a single JDBC table named `SPRING_CONTENT_BLOBS`
+(`org.springframework.content.jpa.JpaContentBlob#TABLE_NAME` in Java).  The bundled `schema-*.sql` scripts create this
+table; column types for `content` differ by database (for example `oid` on PostgreSQL).
+
+Upgrading from older releases that used a table named `BLOBS`: stop the application, rename the existing table to
+`SPRING_CONTENT_BLOBS` (for example `ALTER TABLE BLOBS RENAME TO SPRING_CONTENT_BLOBS` on PostgreSQL), then deploy.  The
+shipped `schema-drop-*.sql` scripts drop only `SPRING_CONTENT_BLOBS`; they do not remove a legacy `BLOBS` table.
+
 == Accessing Content
 
 === Signature Types

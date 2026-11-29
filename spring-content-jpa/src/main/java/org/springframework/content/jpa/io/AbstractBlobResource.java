@@ -1,6 +1,7 @@
 package org.springframework.content.jpa.io;
 
 import internal.org.springframework.content.jpa.io.BlobResourceOutputStream;
+import org.springframework.content.jpa.JpaContentBlob;
 import org.apache.commons.logging.Log;
 import org.apache.commons.logging.LogFactory;
 import org.jspecify.annotations.NonNull;
@@ -58,7 +59,7 @@ public abstract class AbstractBlobResource extends AbstractResource implements B
     @Override
     public boolean exists() {
         final Object blobId = this.id;
-        String sql = "SELECT COUNT(id) FROM BLOBS WHERE id='" + blobId + "'";
+        String sql = "SELECT COUNT(id) FROM " + JpaContentBlob.TABLE_NAME + " WHERE id='" + blobId + "'";
 
         return Boolean.TRUE.equals(this.template.query(sql, rs -> {
             try {
@@ -105,12 +106,12 @@ public abstract class AbstractBlobResource extends AbstractResource implements B
 
     @Override
     public void delete() throws IOException {
-        String sql = "DELETE FROM BLOBS WHERE id='" + this.id + "'";
+        String sql = "DELETE FROM " + JpaContentBlob.TABLE_NAME + " WHERE id='" + this.id + "'";
         this.template.update(sql);
     }
 
     protected String getSelectBlobSQL(Object blobId) {
-        return "SELECT id, content FROM BLOBS WHERE id='" + blobId + "'";
+        return "SELECT id, content FROM " + JpaContentBlob.TABLE_NAME + " WHERE id='" + blobId + "'";
     }
 
     private void releaseAfterMissingRow(ResultSet rs, Statement stmt, Connection conn, DataSource ds, Object blobId) {

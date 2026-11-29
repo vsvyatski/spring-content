@@ -8,6 +8,7 @@ import org.junit.jupiter.api.Nested;
 import org.junit.jupiter.api.Test;
 import org.junit.jupiter.api.extension.ExtendWith;
 import org.springframework.beans.factory.annotation.Autowired;
+import org.springframework.content.jpa.JpaContentBlob;
 import org.springframework.content.test.support.TestSupportData;
 import org.springframework.context.annotation.Configuration;
 import org.springframework.jdbc.core.JdbcTemplate;
@@ -78,7 +79,8 @@ public class PostgresBlobResourceIT {
 
                 // assert associated lob resource exist
                 {
-                    String sql = "SELECT id, content FROM BLOBS WHERE id='" + entityId + "'";
+                    String sql = "SELECT id, content FROM " + JpaContentBlob.TABLE_NAME
+                        + " WHERE id='" + entityId + "'";
 
                     Statement stmt = conn.createStatement();
                     ResultSet rs = stmt.executeQuery(sql);

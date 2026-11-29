@@ -6,6 +6,7 @@ import org.apache.commons.logging.LogFactory;
 import org.postgresql.PGConnection;
 import org.postgresql.largeobject.LargeObject;
 import org.postgresql.largeobject.LargeObjectManager;
+import org.springframework.content.jpa.JpaContentBlob;
 import org.springframework.content.jpa.io.BlobResource;
 import org.springframework.jdbc.core.JdbcTemplate;
 import org.springframework.jdbc.datasource.DataSourceUtils;
@@ -36,7 +37,7 @@ public class PostgresBlobResourceOutputStream extends BlobResourceOutputStream {
         DataSource ds = Objects.requireNonNull(getTemplate().getDataSource(), "JdbcTemplate DataSource");
         con = DataSourceUtils.getConnection(ds);
 
-        String sql = "SELECT id, content FROM BLOBS WHERE id=?";
+        String sql = "SELECT id, content FROM " + JpaContentBlob.TABLE_NAME + " WHERE id=?";
         try {
             ps = con.prepareStatement(sql, ResultSet.TYPE_SCROLL_SENSITIVE, ResultSet.CONCUR_UPDATABLE);
             ps.setString(1, rid.toString());
