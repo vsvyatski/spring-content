@@ -31,7 +31,7 @@ import static org.mockito.Mockito.mock;
 public class StoreIT {
 
     /**
-     * Shared by JPA storage ITs; SqlServer needs Docker and stays commented until re-enabled (#2227).
+     * Shared by JPA storage ITs; SqlServer needs Docker (Testcontainers).
      */
     public static final Class<?>[] DATABASE_CONFIG_CLASSES = {
         H2StoreItJdbcConfig.class,
@@ -86,7 +86,6 @@ public class StoreIT {
         @MethodSource("internal.org.springframework.content.jpa.StoreIT#databaseConfigs")
         void shouldNotExistWhenResourceIsMissing(Class<?> configClass) {
             bootStoreContext(configClass);
-
             status = ptm.getTransaction(new DefaultTransactionDefinition());
 
             try {
@@ -101,7 +100,6 @@ public class StoreIT {
         @MethodSource("internal.org.springframework.content.jpa.StoreIT#databaseConfigs")
         void shouldStoreThatContent(Class<?> configClass) throws IOException {
             bootStoreContext(configClass);
-
             status = ptm.getTransaction(new DefaultTransactionDefinition());
 
             r = Objects.requireNonNull(store.getResource(getId()));
@@ -134,7 +132,6 @@ public class StoreIT {
         @MethodSource("internal.org.springframework.content.jpa.StoreIT#databaseConfigs")
         void shouldStoreThatUpdatedContent(Class<?> configClass) throws IOException {
             bootStoreContext(configClass);
-
             status = ptm.getTransaction(new DefaultTransactionDefinition());
 
             r = Objects.requireNonNull(store.getResource(getId()));
@@ -177,7 +174,6 @@ public class StoreIT {
         @MethodSource("internal.org.springframework.content.jpa.StoreIT#databaseConfigs")
         void shouldExistAfterWritingContent(Class<?> configClass) throws IOException {
             bootStoreContext(configClass);
-
             status = ptm.getTransaction(new DefaultTransactionDefinition());
 
             r = Objects.requireNonNull(store.getResource(getId()));
