@@ -13,7 +13,7 @@ public final class StoreItJdbcUrls {
 
     public static final String POSTGRESQL = "jdbc:tc:postgresql:16:///databasename" + TESTCONTAINERS_OPTIONS;
 
-    public static final String SQL_SERVER = "jdbc:tc:sqlserver:///databasename" + TESTCONTAINERS_OPTIONS;
+    public static final String SQL_SERVER = "jdbc:tc:sqlserver:2022-latest:///databasename" + TESTCONTAINERS_OPTIONS;
 
     public static final String SQL_SERVER_USERNAME = "SA";
 

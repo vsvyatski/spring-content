@@ -1,9 +1,6 @@
 package internal.org.springframework.content.jpa;
 
-import internal.org.springframework.content.jpa.it.support.H2StoreItJdbcConfig;
-import internal.org.springframework.content.jpa.it.support.HsqlStoreItJdbcConfig;
-import internal.org.springframework.content.jpa.it.support.MariaDbStoreItJdbcConfig;
-import internal.org.springframework.content.jpa.it.support.PostgresStoreItJdbcConfig;
+import internal.org.springframework.content.jpa.it.support.*;
 import internal.org.springframework.content.jpa.support.stores.DocumentStore;
 import org.apache.commons.io.IOUtils;
 import org.junit.jupiter.api.Nested;
@@ -25,6 +22,7 @@ import org.springframework.transaction.support.DefaultTransactionDefinition;
 import java.io.IOException;
 import java.io.InputStream;
 import java.io.OutputStream;
+import java.util.Objects;
 import java.util.stream.Stream;
 
 import static org.assertj.core.api.Assertions.assertThat;
@@ -40,7 +38,7 @@ public class StoreIT {
         HsqlStoreItJdbcConfig.class,
         MariaDbStoreItJdbcConfig.class,
         PostgresStoreItJdbcConfig.class,
-        //SqlServerStoreItJdbcConfig.class,
+        SqlServerStoreItJdbcConfig.class,
     };
 
     private static final String IT_PACKAGE = "internal.org.springframework.content.jpa";
@@ -92,7 +90,7 @@ public class StoreIT {
             status = ptm.getTransaction(new DefaultTransactionDefinition());
 
             try {
-                r = store.getResource(getId());
+                r = Objects.requireNonNull(store.getResource(getId()));
                 assertThat(r.exists()).isFalse();
             } finally {
                 ptm.commit(status);
@@ -106,7 +104,7 @@ public class StoreIT {
 
             status = ptm.getTransaction(new DefaultTransactionDefinition());
 
-            r = store.getResource(getId());
+            r = Objects.requireNonNull(store.getResource(getId()));
             try (InputStream is = TestSupportData.sampleTextStream();
                  OutputStream os = ((WritableResource) r).getOutputStream()) {
                 IOUtils.copy(is, os);
@@ -139,7 +137,7 @@ public class StoreIT {
 
             status = ptm.getTransaction(new DefaultTransactionDefinition());
 
-            r = store.getResource(getId());
+            r = Objects.requireNonNull(store.getResource(getId()));
             try (InputStream is = TestSupportData.sampleTextStream();
                  OutputStream os = ((WritableResource) r).getOutputStream()) {
                 IOUtils.copy(is, os);
@@ -182,7 +180,7 @@ public class StoreIT {
 
             status = ptm.getTransaction(new DefaultTransactionDefinition());
 
-            r = store.getResource(getId());
+            r = Objects.requireNonNull(store.getResource(getId()));
             InputStream is = TestSupportData.sampleTextStream();
             try (OutputStream os = ((WritableResource) r).getOutputStream()) {
                 IOUtils.copy(is, os);
