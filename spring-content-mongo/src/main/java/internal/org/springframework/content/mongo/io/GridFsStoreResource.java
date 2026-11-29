@@ -4,6 +4,7 @@ import com.mongodb.client.gridfs.model.GridFSFile;
 import org.apache.commons.logging.Log;
 import org.apache.commons.logging.LogFactory;
 import org.jspecify.annotations.NullMarked;
+import org.jspecify.annotations.Nullable;
 import org.springframework.content.commons.io.DeletableResource;
 import org.springframework.core.io.Resource;
 import org.springframework.core.io.WritableResource;
@@ -16,6 +17,7 @@ import java.net.URL;
 import java.util.Optional;
 import java.util.concurrent.CountDownLatch;
 import java.util.concurrent.atomic.AtomicBoolean;
+import java.util.concurrent.atomic.AtomicReference;
 
 import static org.springframework.data.mongodb.core.query.Query.query;
 import static org.springframework.data.mongodb.gridfs.GridFsCriteria.whereFilename;
@@ -98,22 +100,25 @@ public class GridFsStoreResource implements Resource, WritableResource, Deletabl
     @Override
     public OutputStream getOutputStream() throws IOException {
         PipedInputStream pipedInputStream = new PipedInputStream();
-        OutputStream uploadOutputStream = newUploadOutputStream(pipedInputStream);
-        startGridFsUpload(pipedInputStream);
-        return uploadOutputStream;
+        GridFsUpload gridFsUpload = startGridFsUpload(pipedInputStream);
+        return newUploadOutputStream(pipedInputStream, gridFsUpload);
     }
 
     /**
      * Starts a background thread that reads {@code pipedInputStream} and stores it in GridFS at {@link #location}.
      * Blocks until the thread is ready to consume the pipe (avoids deadlocking on an unconnected
-     * {@link PipedOutputStream}).
+     * {@link PipedOutputStream}). Callers must wait on {@link GridFsUpload#awaitCompletion()} after the
+     * {@link OutputStream} is closed so GridFS metadata is visible before {@link #exists()} or reads.
      */
-    private void startGridFsUpload(PipedInputStream pipedInputStream) {
+    private GridFsUpload startGridFsUpload(PipedInputStream pipedInputStream) {
         CountDownLatch latch = new CountDownLatch(1);
+        AtomicReference<@Nullable Throwable> uploadFailure = new AtomicReference<>(null);
         Thread uploadThread = new Thread(() -> {
-            synchronized (this) {
-                latch.countDown();
+            latch.countDown();
+            try {
                 gridfs.store(pipedInputStream, location);
+            } catch (Throwable ex) {
+                uploadFailure.set(ex);
             }
         });
         uploadThread.start();
@@ -124,9 +129,11 @@ public class GridFsStoreResource implements Resource, WritableResource, Deletabl
             Thread.currentThread().interrupt();
             logger.warn(String.format("waiting for countdown latch for resource %s", location), e);
         }
+        return new GridFsUpload(uploadThread, uploadFailure);
     }
 
-    private OutputStream newUploadOutputStream(PipedInputStream pipedInputStream) throws IOException {
+    private OutputStream newUploadOutputStream(PipedInputStream pipedInputStream, GridFsUpload gridFsUpload)
+        throws IOException {
         AtomicBoolean firstWrite = new AtomicBoolean(true);
 
         return new PipedOutputStream(pipedInputStream) {
@@ -147,7 +154,38 @@ public class GridFsStoreResource implements Resource, WritableResource, Deletabl
                 deleteExistingOnFirstWrite(firstWrite);
                 super.write(b);
             }
+
+            @Override
+            public void close() throws IOException {
+                try {
+                    super.close();
+                } finally {
+                    gridFsUpload.awaitCompletion();
+                }
+            }
         };
+    }
+
+    private record GridFsUpload(Thread uploadThread, AtomicReference<@Nullable Throwable> uploadFailure) {
+
+        void awaitCompletion() throws IOException {
+            try {
+                uploadThread.join();
+            } catch (InterruptedException e) {
+                Thread.currentThread().interrupt();
+                throw new IOException("Interrupted waiting for GridFS upload", e);
+            }
+            Throwable failure = uploadFailure.get();
+            if (failure != null) {
+                if (failure instanceof IOException io) {
+                    throw io;
+                }
+                if (failure instanceof RuntimeException runtime) {
+                    throw runtime;
+                }
+                throw new IOException("GridFS upload failed", failure);
+            }
+        }
     }
 
     private void deleteExistingOnFirstWrite(AtomicBoolean firstWrite) {
