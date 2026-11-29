@@ -67,7 +67,7 @@ public class BaseUriIT {
 
     @Nested
     @RestControllerIntegrationTest
-    class BaseUriContentTests {
+    class BaseUriScenarios {
         @Nested
         @RestControllerIntegrationTest
         @DisplayName("Given an entity is the subject of a repository and storage")
@@ -75,7 +75,7 @@ public class BaseUriIT {
             @Nested
             @RestControllerIntegrationTest
             @DisplayName("Given the repository and storage are exported to the same URI")
-            class RepositoryAndStorageAreExportedToSameURIEntity extends EntityTests {
+            class RepositoryAndStorageAreExportedToSameURIEntity extends BaseUriEntityTests {
                 @BeforeEach
                 void setUp() {
                     mvc = MockMvcBuilders.webAppContextSetup(context).build();
@@ -93,7 +93,7 @@ public class BaseUriIT {
             @Nested
             @RestControllerIntegrationTest
             @DisplayName("Given the repository and storage are exported to the same URI")
-            class RepositoryAndStorageAreExportedToSameURIContent extends ContentTests {
+            class RepositoryAndStorageAreExportedToSameURIContent extends BaseUriContentTests {
                 @BeforeEach
                 void setUp() {
                     mvc = MockMvcBuilders.webAppContextSetup(context).build();
@@ -111,7 +111,7 @@ public class BaseUriIT {
             @Nested
             @RestControllerIntegrationTest
             @DisplayName("Given the repository and storage are exported to different URIs")
-            class RepositoryAndStorageAreExportedToDifferentURIsContent extends ContentTests {
+            class RepositoryAndStorageAreExportedToDifferentURIsContent extends BaseUriContentTests {
                 @BeforeEach
                 void setUp() {
                     mvc = MockMvcBuilders.webAppContextSetup(context).build();
@@ -127,7 +127,7 @@ public class BaseUriIT {
             @Nested
             @RestControllerIntegrationTest
             @DisplayName("Given the repository and storage are exported to different URIs")
-            class RepositoryAndStorageAreExportedToDifferentURIsCors extends CorsTests {
+            class RepositoryAndStorageAreExportedToDifferentURIsCors extends BaseUriCorsTests {
                 @BeforeEach
                 void setUp() {
                     mvc = MockMvcBuilders.webAppContextSetup(context).build();
@@ -140,7 +140,7 @@ public class BaseUriIT {
             @Nested
             @RestControllerIntegrationTest
             @DisplayName("Given an entity with @Version")
-            class EntityWithVersion extends VersionTests {
+            class EntityWithVersion extends BaseUriVersionTests {
                 @BeforeEach
                 void setUp() {
                     mvc = MockMvcBuilders.webAppContextSetup(context).build();
@@ -163,7 +163,7 @@ public class BaseUriIT {
             @Nested
             @RestControllerIntegrationTest
             @DisplayName("Given an entity with @LastModifiedDate")
-            class EntityWithLastModifiedDate extends LastModifiedDateTests {
+            class EntityWithLastModifiedDate extends BaseUriLastModifiedDateTests {
                 @BeforeEach
                 void setUp() {
                     mvc = MockMvcBuilders.webAppContextSetup(context).build();

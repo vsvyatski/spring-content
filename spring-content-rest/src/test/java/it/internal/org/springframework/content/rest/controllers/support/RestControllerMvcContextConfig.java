@@ -1,6 +1,5 @@
 package it.internal.org.springframework.content.rest.controllers.support;
 
-import internal.org.springframework.content.rest.support.BaseUriSliceConfig;
 import internal.org.springframework.content.rest.support.EventListenerConfig;
 import internal.org.springframework.content.rest.support.StoreConfig;
 import org.springframework.content.rest.config.HypermediaConfiguration;
@@ -15,8 +14,10 @@ import org.springframework.web.servlet.config.annotation.DelegatingWebMvcConfigu
 import java.lang.annotation.*;
 
 /**
- * Context configuration inherited by nested tests in shared controller scenario classes (for example
- * {@link VersionTests}) without making those classes standalone Spring tests.
+ * Default harness MVC slice (no {@link internal.org.springframework.content.rest.support.BaseUriSliceConfig}). Scenario
+ * types carry this meta-annotation; enclosing ITs add {@code BaseUriSliceConfig} in their own {@link ContextConfiguration}
+ * when scenarios target {@code /contentApi}. Do not put {@link RestControllerBaseUriMvcContextConfig} on scenario
+ * subclasses inside those ITs — that replaces the IT context and breaks {@code @Autowired} on the outer class.
  *
  * @author Vladimir Svyatski
  */
@@ -26,7 +27,7 @@ import java.lang.annotation.*;
 @WebAppConfiguration
 @ActiveProfiles("store")
 @ContextConfiguration(classes = {
-    StoreConfig.class, BaseUriSliceConfig.class, EventListenerConfig.class, DelegatingWebMvcConfiguration.class,
+    StoreConfig.class, EventListenerConfig.class, DelegatingWebMvcConfiguration.class,
     RepositoryRestMvcConfiguration.class, RestConfiguration.class, HypermediaConfiguration.class
 })
 @NestedTestConfiguration(NestedTestConfiguration.EnclosingConfiguration.INHERIT)

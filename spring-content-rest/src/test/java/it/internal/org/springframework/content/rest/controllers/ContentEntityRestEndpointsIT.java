@@ -152,45 +152,50 @@ public class ContentEntityRestEndpointsIT {
 
             @Nested
             @RestControllerIntegrationTest
-            @DisplayName("Given an entity with @Version")
-            class EntityWithVersion extends VersionTests {
-                @BeforeEach
-                void setUp() {
-                    mvc = MockMvcBuilders.webAppContextSetup(context).build();
-                    testEntity4 = new OneToOneLinkedContentEntity();
-                    testEntity4 = store4.setContent(testEntity4, TestSupportData.sampleTextStream());
-                    testEntity4.mimeType = MediaType.TEXT_PLAIN_VALUE;
-                    testEntity4 = repo4.save(testEntity4);
-                    String url = "/contentApi/oneToOneLinkedContentEntities/" + testEntity4.getId() + "/content";
-                    this.setMvc(mvc);
-                    this.setUrl(url);
-                    this.setCollectionUrl("/oneToOneLinkedContentEntities");
-                    this.setContentLinkRel("content");
-                    this.setRepo(repo4);
-                    this.setStore(store4);
-                    this.setEtag(format("\"%s\"", testEntity4.getVersion()));
-                    this.setEntity(testEntity4);
+            @ContextConfiguration(classes = BaseUriSliceConfig.class)
+            class ContentApiStorePaths {
+                @Nested
+                @RestControllerIntegrationTest
+                @DisplayName("Given an entity with @Version")
+                class EntityWithVersion extends VersionTests {
+                    @BeforeEach
+                    void setUp() {
+                        mvc = MockMvcBuilders.webAppContextSetup(context).build();
+                        testEntity4 = new OneToOneLinkedContentEntity();
+                        testEntity4 = store4.setContent(testEntity4, TestSupportData.sampleTextStream());
+                        testEntity4.mimeType = MediaType.TEXT_PLAIN_VALUE;
+                        testEntity4 = repo4.save(testEntity4);
+                        String url = "/contentApi/oneToOneLinkedContentEntities/" + testEntity4.getId() + "/content";
+                        this.setMvc(mvc);
+                        this.setUrl(url);
+                        this.setCollectionUrl("/api/oneToOneLinkedContentEntities");
+                        this.setContentLinkRel("content");
+                        this.setRepo(repo4);
+                        this.setStore(store4);
+                        this.setEtag(format("\"%s\"", testEntity4.getVersion()));
+                        this.setEntity(testEntity4);
+                    }
                 }
-            }
 
-            @Nested
-            @RestControllerIntegrationTest
-            @DisplayName("Given an entity with @LastModifiedDate")
-            class EntityWithLastModifiedDate extends LastModifiedDateTests {
-                @BeforeEach
-                void setUp() {
-                    mvc = MockMvcBuilders.webAppContextSetup(context).build();
-                    String content = TestSupportData.SAMPLE_LAST_MODIFIED_DATE_PAYLOAD;
-                    testEntity4 = new OneToOneLinkedContentEntity();
-                    testEntity4 = store4.setContent(testEntity4, new ByteArrayInputStream(content.getBytes()));
-                    testEntity4.mimeType = MediaType.TEXT_PLAIN_VALUE;
-                    testEntity4 = repo4.save(testEntity4);
-                    String url = "/contentApi/oneToOneLinkedContentEntities/" + testEntity4.getId() + "/content";
-                    this.setMvc(mvc);
-                    this.setUrl(url);
-                    this.setLastModifiedDate(testEntity4.getModifiedDate());
-                    this.setEtag(testEntity4.getVersion().toString());
-                    this.setContent(content);
+                @Nested
+                @RestControllerIntegrationTest
+                @DisplayName("Given an entity with @LastModifiedDate")
+                class EntityWithLastModifiedDate extends LastModifiedDateTests {
+                    @BeforeEach
+                    void setUp() {
+                        mvc = MockMvcBuilders.webAppContextSetup(context).build();
+                        String content = TestSupportData.SAMPLE_LAST_MODIFIED_DATE_PAYLOAD;
+                        testEntity4 = new OneToOneLinkedContentEntity();
+                        testEntity4 = store4.setContent(testEntity4, new ByteArrayInputStream(content.getBytes()));
+                        testEntity4.mimeType = MediaType.TEXT_PLAIN_VALUE;
+                        testEntity4 = repo4.save(testEntity4);
+                        String url = "/contentApi/oneToOneLinkedContentEntities/" + testEntity4.getId() + "/content";
+                        this.setMvc(mvc);
+                        this.setUrl(url);
+                        this.setLastModifiedDate(testEntity4.getModifiedDate());
+                        this.setEtag(testEntity4.getVersion().toString());
+                        this.setContent(content);
+                    }
                 }
             }
 
