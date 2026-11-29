@@ -3,10 +3,10 @@ package it.internal.org.springframework.content.rest.controllers.support;
 import com.fasterxml.jackson.databind.JsonNode;
 import com.fasterxml.jackson.databind.ObjectMapper;
 import internal.org.springframework.content.rest.support.ContentEntity;
+import org.apache.commons.lang3.StringUtils;
 import org.junit.jupiter.api.DisplayName;
 import org.junit.jupiter.api.Nested;
 import org.junit.jupiter.api.Test;
-import org.apache.commons.lang3.StringUtils;
 import org.springframework.beans.BeanWrapperImpl;
 import org.springframework.content.commons.store.ContentStore;
 import org.springframework.data.repository.CrudRepository;
@@ -94,16 +94,19 @@ public class VersionTests {
             JsonNode contentNode = linksNode.get(contentLinkRel);
             String contentHref = contentNode.get("href").asText();
 
+            Long versionAtCreation = responseJson.path("version").asLong(0L);
+            String etagAtCreation = format("\"%s\"", versionAtCreation);
+
             Long entityId = Long.parseLong(StringUtils.substringAfterLast(entityUrl, "/"));
 
-            mvc.perform(put(contentHref).header("If-Match", "\"0\"").contentType(MediaType.TEXT_PLAIN_VALUE)
+            mvc.perform(put(contentHref).header("If-Match", etagAtCreation).contentType(MediaType.TEXT_PLAIN_VALUE)
                     .content("Hello world!"))
                 .andExpect(status().is2xxSuccessful());
 
             ContentEntity managed = repo.findById(entityId).orElseThrow();
-            Object version = new BeanWrapperImpl(managed).getPropertyValue("version");
-            assertThat(version).isNotNull();
-            String etagAfterPut = format("\"%s\"", version);
+            Long versionAfterPut = (Long) new BeanWrapperImpl(managed).getPropertyValue("version");
+            assertThat(versionAfterPut).isNotNull();
+            String etagAfterPut = format("\"%s\"", versionAfterPut);
 
             mvc.perform(delete(contentHref).header("If-Match", etagAfterPut))
                 .andExpect(status().is2xxSuccessful());  // User A
@@ -111,7 +114,14 @@ public class VersionTests {
             ContentEntity afterDelete = repo.findById(entityId).orElseThrow();
             Long versionAfterDelete = (Long) new BeanWrapperImpl(afterDelete).getPropertyValue("version");
             assertThat(versionAfterDelete).isNotNull();
-            String staleEtag = format("\"%s\"", versionAfterDelete + 1);
+            String staleEtag;
+            if (!versionAfterDelete.equals(versionAfterPut)) {
+                staleEtag = etagAfterPut;
+            } else if (versionAfterPut > versionAtCreation) {
+                staleEtag = etagAtCreation;
+            } else {
+                staleEtag = format("\"%s\"", versionAfterDelete + 1);
+            }
 
             mvc.perform(put(contentHref).header("If-Match", staleEtag).contentType(MediaType.TEXT_PLAIN_VALUE)
                     .content("foo bar"))

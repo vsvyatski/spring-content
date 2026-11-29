@@ -2,11 +2,7 @@ package it.internal.org.springframework.content.rest.controllers;
 
 import internal.org.springframework.content.rest.support.*;
 import internal.org.springframework.content.rest.support.EventListenerConfig.TestEventListener;
-import it.internal.org.springframework.content.rest.controllers.support.BaseUriLastModifiedDateTests;
-import it.internal.org.springframework.content.rest.controllers.support.BaseUriVersionTests;
-import it.internal.org.springframework.content.rest.controllers.support.RestControllerIntegrationTest;
-import it.internal.org.springframework.content.rest.controllers.support.RestControllerItPropertySource;
-import it.internal.org.springframework.content.rest.controllers.support.RestControllerItPaths;
+import it.internal.org.springframework.content.rest.controllers.support.*;
 import jakarta.servlet.ServletException;
 import org.apache.commons.io.IOUtils;
 import org.apache.commons.lang3.StringUtils;
@@ -514,31 +510,26 @@ public class ContentEntityRestEndpointsIT {
 
         @Nested
         @RestControllerIntegrationTest
-        class PostMultipartWithWrongContentPropertyName {
+        @DisplayName("Given a POST with an unknown multipart content part name")
+        class PostMultipartUnknownContentPartName {
             @BeforeEach
             void setUp() {
                 mvc = MockMvcBuilders.webAppContextSetup(context).build();
             }
 
             @Test
-            void shouldReturnErrorAndNotMakeEntity() {
+            void shouldPersistEntityWithoutContentWhenMultipartPartNameIsUnknown() {
                 MockMultipartFile file = new MockMultipartFile("oopsDoesntExist", "filename.txt", MediaType.TEXT_PLAIN_VALUE,
                     "foo".getBytes());
 
                 var before = repo3.count();
 
-                // POST the entity
-                assertThrows(ServletException.class, () ->
-                    mvc.perform(multipart("/api/jsonMappedContentEntities")
-                            .file(file)
-                            .param("name", "foo foo")
-                            .param("hidden", "bar bar")
-                            .param("ying", "yang")
-                            .param("things", "one", "two"))
-
-                        .andExpect(status().isCreated())
-                        .andReturn().getResponse()
-                );
+                assertThrows(ServletException.class, () -> mvc.perform(multipart("/api/jsonMappedContentEntities")
+                        .file(file)
+                        .param("name", "foo foo")
+                        .param("hidden", "bar bar")
+                        .param("ying", "yang")
+                        .param("things", "one", "two")));
 
                 assertThat(repo3.count()).isEqualTo(before + 1);
                 JsonMappedContentEntity created = repo3.findAll().stream()
