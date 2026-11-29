@@ -6,6 +6,7 @@ import internal.org.springframework.content.rest.support.EmbeddedDualContentEnti
 import internal.org.springframework.content.rest.support.StoreConfig;
 import it.internal.org.springframework.content.rest.controllers.support.LastModifiedDateTests;
 import it.internal.org.springframework.content.rest.controllers.support.RestControllerIntegrationTest;
+import it.internal.org.springframework.content.rest.controllers.support.RestControllerItPaths;
 import org.apache.commons.io.IOUtils;
 import org.junit.jupiter.api.BeforeEach;
 import org.junit.jupiter.api.DisplayName;
@@ -90,7 +91,7 @@ public class NestedContentPropertiesRestEndpointsIT {
                 @Test
                 void shouldReturn404() throws Exception {
                     mvc.perform(
-                            get("/embeddedDualContentEntities/9999999/foo"))
+                            get("/contentApi/embeddedDualContentEntities/9999999/foo"))
                         .andExpect(status().isNotFound());
                 }
             }
@@ -109,7 +110,7 @@ public class NestedContentPropertiesRestEndpointsIT {
                 @Test
                 void shouldReturn404() throws Exception {
                     mvc.perform(
-                            get("/embeddedDualContentEntities/" + testEntity10.getId() + "/doesnotexist"))
+                            get("/contentApi/embeddedDualContentEntities/" + testEntity10.getId() + "/doesnotexist"))
                         .andExpect(status().isNotFound());
                 }
             }
@@ -132,7 +133,7 @@ public class NestedContentPropertiesRestEndpointsIT {
                     @Test
                     void shouldReturn404() throws Exception {
                         mvc.perform(
-                                get("/embeddedDualContentEntities/" + testEntity10.getId() + "/child"))
+                                get("/contentApi/embeddedDualContentEntities/" + testEntity10.getId() + "/child"))
                             .andExpect(status().isNotFound());
                     }
                 }
@@ -151,7 +152,7 @@ public class NestedContentPropertiesRestEndpointsIT {
                     @Test
                     void shouldCreateContent() throws Exception {
                         mvc.perform(
-                                put("/embeddedDualContentEntities/" + testEntity10.getId() + "/child/content")
+                                put("/contentApi/embeddedDualContentEntities/" + testEntity10.getId() + "/child/content")
                                     .content("Hello New Spring Content World!")
                                     .contentType(MediaType.TEXT_PLAIN_VALUE))
                             .andExpect(status().is2xxSuccessful());
@@ -168,7 +169,7 @@ public class NestedContentPropertiesRestEndpointsIT {
                         }
 
                         mvc.perform(
-                                put("/embeddedDualContentEntities/" + testEntity10.getId() + "/child/preview")
+                                put("/contentApi/embeddedDualContentEntities/" + testEntity10.getId() + "/child/preview")
                                     .content("Hello New Spring Content Preview World!")
                                     .contentType(MediaType.TEXT_PLAIN_VALUE))
                             .andExpect(status().is2xxSuccessful());
@@ -201,7 +202,7 @@ public class NestedContentPropertiesRestEndpointsIT {
                     void shouldSetContentAndReturn201() throws Exception {
                         String content = "{\"content\":\"Hello New Spring Content World!\"}";
                         mvc.perform(
-                                put("/embeddedDualContentEntities/" + testEntity10.getId() + "/child/content")
+                                put("/contentApi/embeddedDualContentEntities/" + testEntity10.getId() + "/child/content")
                                     .content(content)
                                     .contentType(MediaType.APPLICATION_JSON_VALUE))
                             .andExpect(status().isCreated());
@@ -249,7 +250,7 @@ public class NestedContentPropertiesRestEndpointsIT {
                     @Test
                     void shouldReturnContent() throws Exception {
                         MockHttpServletResponse response = mvc
-                            .perform(get("/embeddedDualContentEntities/" + testEntity10.getId() + "/child/content")
+                            .perform(get("/contentApi/embeddedDualContentEntities/" + testEntity10.getId() + "/child/content")
                                 .accept(MediaType.TEXT_PLAIN_VALUE))
                             .andExpect(status().isOk())
                             .andExpect(header().string("etag", is("\"1\"")))
@@ -288,7 +289,7 @@ public class NestedContentPropertiesRestEndpointsIT {
                     void shouldReturnRenditionAnd200() throws Exception {
                         MockHttpServletResponse response = mvc
                             .perform(get(
-                                "/embeddedDualContentEntities/" + testEntity10.getId()
+                                "/contentApi/embeddedDualContentEntities/" + testEntity10.getId()
                                     + "/child/content")
                                 .accept(MediaType.TEXT_HTML_VALUE))
                             .andExpect(status().isOk()).andReturn()
@@ -324,7 +325,7 @@ public class NestedContentPropertiesRestEndpointsIT {
                     @Test
                     void shouldReturnOriginalContentAnd200() throws Exception {
                         MockHttpServletResponse response = mvc
-                            .perform(get("/embeddedDualContentEntities/"
+                            .perform(get("/contentApi/embeddedDualContentEntities/"
                                 + testEntity10.getId()
                                 + "/child/content").accept(
                                 MediaType.TEXT_XML_VALUE,
@@ -362,7 +363,7 @@ public class NestedContentPropertiesRestEndpointsIT {
                     @Test
                     void shouldCreateContent() throws Exception {
                         mvc.perform(
-                                put("/embeddedDualContentEntities/" + testEntity10.getId() + "/child/content")
+                                put("/contentApi/embeddedDualContentEntities/" + testEntity10.getId() + "/child/content")
                                     .content("Hello New Spring Content World!")
                                     .contentType(MediaType.TEXT_PLAIN_VALUE))
                             .andExpect(status().is2xxSuccessful());
@@ -401,7 +402,7 @@ public class NestedContentPropertiesRestEndpointsIT {
                     @Test
                     void shouldDeleteContent() throws Exception {
                         mvc.perform(delete(
-                                "/embeddedDualContentEntities/" + testEntity10.getId() + "/child/content"))
+                                "/contentApi/embeddedDualContentEntities/" + testEntity10.getId() + "/child/content"))
                             .andExpect(status().isNoContent());
 
                         Optional<EmbeddedDualContentEntity> fetched = repository.findById(testEntity10.getId());
@@ -433,7 +434,7 @@ public class NestedContentPropertiesRestEndpointsIT {
                 MockMultipartFile file2 = new MockMultipartFile("child/preview", "preview.txt", MediaType.TEXT_PLAIN_VALUE, previewContent.getBytes());
 
                 // POST the new content
-                MockHttpServletResponse response = mvc.perform(multipart("/embeddedDualContentEntities")
+                MockHttpServletResponse response = mvc.perform(multipart("/api/embeddedDualContentEntities")
                         .file(file1)
                         .file(file2)
                         .param("name", "foo"))
@@ -441,16 +442,17 @@ public class NestedContentPropertiesRestEndpointsIT {
                     .andReturn().getResponse();
 
                 String location = response.getHeader("Location");
+                assertThat(location).isNotNull();
 
                 // assert that it now exists
-                response = mvc.perform(get(location + "/child/content")
+                response = mvc.perform(get(RestControllerItPaths.storeFromDataRestLocation(location, "/child/content"))
                         .accept(MediaType.TEXT_PLAIN_VALUE))
                     .andExpect(status().isOk())
                     .andReturn().getResponse();
 
                 assertThat(response.getContentAsString()).isEqualTo(content);
 
-                response = mvc.perform(get(location + "/child/preview")
+                response = mvc.perform(get(RestControllerItPaths.storeFromDataRestLocation(location, "/child/preview"))
                         .accept(MediaType.TEXT_PLAIN_VALUE))
                     .andExpect(status().isOk())
                     .andReturn().getResponse();

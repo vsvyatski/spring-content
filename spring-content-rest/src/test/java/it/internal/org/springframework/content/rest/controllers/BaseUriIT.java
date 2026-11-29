@@ -28,7 +28,7 @@ import static java.lang.String.format;
 
 @WebAppConfiguration
 @ContextConfiguration(classes = {
-    StoreConfig.class, BaseUriSliceConfig.class, EntityConfig.class, DelegatingWebMvcConfiguration.class,
+    StoreConfig.class, EntityConfig.class, DelegatingWebMvcConfiguration.class,
     RepositoryRestMvcConfiguration.class, RestConfiguration.class, HypermediaConfiguration.class
 })
 @Transactional
@@ -74,7 +74,6 @@ public class BaseUriIT {
             @Nested
             @RestControllerIntegrationTest
             @DisplayName("Given the repository and storage are exported to the same URI")
-            @RestControllerBaseUriMvcContextConfig
             class RepositoryAndStorageAreExportedToSameURIEntity extends BaseUriEntityTests {
                 @BeforeEach
                 void setUp() {
@@ -93,7 +92,6 @@ public class BaseUriIT {
             @Nested
             @RestControllerIntegrationTest
             @DisplayName("Given the repository and storage are exported to the same URI")
-            @RestControllerBaseUriMvcContextConfig
             class RepositoryAndStorageAreExportedToSameURIContent extends BaseUriContentTests {
                 @BeforeEach
                 void setUp() {
@@ -112,7 +110,6 @@ public class BaseUriIT {
             @Nested
             @RestControllerIntegrationTest
             @DisplayName("Given the repository and storage are exported to different URIs")
-            @RestControllerBaseUriMvcContextConfig
             class RepositoryAndStorageAreExportedToDifferentURIsContent extends BaseUriContentTests {
                 @BeforeEach
                 void setUp() {
@@ -129,7 +126,6 @@ public class BaseUriIT {
             @Nested
             @RestControllerIntegrationTest
             @DisplayName("Given the repository and storage are exported to different URIs")
-            @RestControllerBaseUriMvcContextConfig
             class RepositoryAndStorageAreExportedToDifferentURIsCors extends BaseUriCorsTests {
                 @BeforeEach
                 void setUp() {
@@ -143,7 +139,6 @@ public class BaseUriIT {
             @Nested
             @RestControllerIntegrationTest
             @DisplayName("Given an entity with @Version")
-            @RestControllerBaseUriMvcContextConfig
             class EntityWithVersion extends BaseUriVersionTests {
                 @BeforeEach
                 void setUp() {
@@ -167,7 +162,6 @@ public class BaseUriIT {
             @Nested
             @RestControllerIntegrationTest
             @DisplayName("Given an entity with @LastModifiedDate")
-            @RestControllerBaseUriMvcContextConfig
             class EntityWithLastModifiedDate extends BaseUriLastModifiedDateTests {
                 @BeforeEach
                 void setUp() {

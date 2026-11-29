@@ -62,11 +62,11 @@ public class ContextPathIT {
                     testEntity3.name = "tests";
                     testEntity3 = repo3.save(testEntity3);
                     this.setMvc(mvc);
-                    this.setUrl("/contextPath/jsonMappedContentEntities/" + testEntity3.getId() + "/content");
+                    this.setContextPath("/contextPath");
+                    this.setUrl("/contextPath/contentApi/jsonMappedContentEntities/" + testEntity3.getId() + "/content");
                     this.setEntity(testEntity3);
                     this.setRepository(repo3);
                     this.setStore(store3);
-                    this.setContextPath("/contextPath");
                 }
             }
         }

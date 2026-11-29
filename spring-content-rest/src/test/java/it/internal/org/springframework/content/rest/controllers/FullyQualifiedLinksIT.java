@@ -58,7 +58,7 @@ public class FullyQualifiedLinksIT {
                 UuidSingleContentEntity testEntity3 = repo3.save(new UuidSingleContentEntity());
                 testEntity3 = repo3.save(testEntity3);
                 this.setMvc(mvc);
-                this.setUrl("/uuidSingleContentEntitiesContent/" + testEntity3.getId() + "/content");
+                this.setUrl("/contentApi/uuidSingleContentEntitiesContent/" + testEntity3.getId() + "/content");
                 this.setEntity(testEntity3);
                 this.setRepository(repo3);
                 this.setStore(store3);

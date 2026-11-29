@@ -5,11 +5,8 @@ import org.jspecify.annotations.NonNull;
 import org.springframework.content.rest.config.RestConfiguration;
 import org.springframework.util.Assert;
 import org.springframework.util.ClassUtils;
-import org.springframework.web.servlet.mvc.condition.PathPatternsRequestCondition;
-import org.springframework.web.servlet.mvc.method.RequestMappingInfo;
 import org.springframework.web.servlet.mvc.method.annotation.RequestMappingHandlerMapping;
 
-import java.lang.reflect.Method;
 import java.net.URI;
 
 import static java.lang.String.format;
@@ -17,8 +14,6 @@ import static java.lang.String.format;
 public class StoreAwareHandlerMapping extends RequestMappingHandlerMapping {
 
     private final RestConfiguration configuration;
-
-    private String prefix;
 
     public StoreAwareHandlerMapping(RestConfiguration configuration) {
         Assert.notNull(configuration, "RestConfiguration must not be null!");
@@ -30,29 +25,7 @@ public class StoreAwareHandlerMapping extends RequestMappingHandlerMapping {
     }
 
     @Override
-    protected RequestMappingInfo getMappingForMethod(@NonNull Method method, @NonNull Class<?> handlerType) {
-
-        RequestMappingInfo info = super.getMappingForMethod(method, handlerType);
-
-        if (info == null) {
-            return null;
-        }
-
-        PathPatternsRequestCondition pathPatterns = info.getPathPatternsCondition();
-        if (pathPatterns == null) {
-            return info;
-        }
-
-        String[] augmentedPatterns = pathPatterns.getPatternValues().stream()
-            .map(pattern -> prefix.concat(pattern))
-            .toArray(String[]::new);
-
-        return info.mutate().paths(augmentedPatterns).build();
-    }
-
-    @Override
     protected boolean isHandler(@NonNull Class<?> beanType) {
-
         Class<?> type = ClassUtils.getUserClass(beanType);
 
         return type.isAnnotationPresent(StoreAwareController.class);
@@ -60,13 +33,9 @@ public class StoreAwareHandlerMapping extends RequestMappingHandlerMapping {
 
     @Override
     public void afterPropertiesSet() {
-
         URI baseUri = configuration.getBaseUri();
-
         if (baseUri.isAbsolute()) {
             throw new UnsupportedOperationException(format("absolute base URIs not supported %s", baseUri));
-        } else {
-            this.prefix = baseUri.toString();
         }
 
         super.afterPropertiesSet();

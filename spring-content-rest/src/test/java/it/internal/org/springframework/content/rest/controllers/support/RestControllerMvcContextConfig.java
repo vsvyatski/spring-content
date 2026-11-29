@@ -8,14 +8,15 @@ import org.springframework.data.rest.webmvc.config.RepositoryRestMvcConfiguratio
 import org.springframework.test.context.ActiveProfiles;
 import org.springframework.test.context.ContextConfiguration;
 import org.springframework.test.context.NestedTestConfiguration;
+import org.springframework.test.context.TestPropertySource;
 import org.springframework.test.context.web.WebAppConfiguration;
 import org.springframework.web.servlet.config.annotation.DelegatingWebMvcConfiguration;
 
 import java.lang.annotation.*;
 
 /**
- * Default harness MVC slice (no {@code /contentApi}) on {@link ContentTests}, {@link EntityTests}, and siblings. For
- * {@code /contentApi} paths use {@link BaseUriContentTests} (scenario nests may add {@link RestControllerBaseUriMvcContextConfig}).
+ * Controller harness MVC slice. {@link StoreConfig} defaults to {@link RestControllerItPaths#CONTENT_API} and
+ * {@link RestControllerItPaths#DATA_REST}. Marker subclasses such as {@link BaseUriContentTests} name path layout only.
  *
  * @author Vladimir Svyatski
  */
@@ -29,5 +30,9 @@ import java.lang.annotation.*;
     RepositoryRestMvcConfiguration.class, RestConfiguration.class, HypermediaConfiguration.class
 })
 @NestedTestConfiguration(NestedTestConfiguration.EnclosingConfiguration.INHERIT)
+@TestPropertySource(properties = {
+    RestControllerItPaths.CONTENT_BASE_URI,
+    RestControllerItPaths.DATA_REST_BASE_PATH
+})
 public @interface RestControllerMvcContextConfig {
 }

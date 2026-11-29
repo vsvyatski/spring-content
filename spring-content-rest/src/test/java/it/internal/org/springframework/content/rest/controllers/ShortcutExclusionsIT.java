@@ -107,7 +107,7 @@ public class ShortcutExclusionsIT {
             @Test
             void shouldReturnEntity() throws Exception {
                 MockHttpServletResponse response = mvc
-                    .perform(get("/jsonMappedContentEntities/" + testEntity.getId())
+                    .perform(get("/api/jsonMappedContentEntities/" + testEntity.getId())
                         .accept(MediaType.ALL_VALUE))
                     .andExpect(status().isOk())
                     .andReturn().getResponse();

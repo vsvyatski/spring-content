@@ -9,7 +9,6 @@ import org.springframework.context.annotation.Bean;
 import org.springframework.context.annotation.Configuration;
 import org.springframework.context.annotation.Import;
 import org.springframework.context.annotation.Profile;
-import org.springframework.util.StringUtils;
 import org.springframework.data.jpa.repository.config.EnableJpaRepositories;
 import org.springframework.data.rest.webmvc.config.RepositoryRestConfigurer;
 import org.springframework.transaction.annotation.EnableTransactionManagement;
@@ -26,18 +25,14 @@ import java.net.URI;
 public class StoreConfig extends JpaInfrastructureConfig {
 
     @Bean
-    RepositoryRestConfigurer repositoryRestConfigurer(
-        @Value("${spring.data.rest.it.base-path:}") String dataRestBasePath) {
-
+    RepositoryRestConfigurer repositoryRestConfigurer(@Value("${spring.data.rest.it.base-path:/api}") String dataRestBasePath) {
         return RepositoryRestConfigurer.withConfig((config, corsRegistry) -> {
 
             corsRegistry.addMapping("/**") //
                 .allowedMethods("GET", "PUT", "POST") //
                 .allowedOrigins("http://far.far.away", "http://www.someurl.com");
 
-            if (StringUtils.hasText(dataRestBasePath)) {
-                config.setBasePath(dataRestBasePath);
-            }
+            config.setBasePath(dataRestBasePath);
 
             config.withEntityLookup().forRepository(NaturalIdContentEntityRepository.class, NaturalIdContentEntity::getName, NaturalIdContentEntityRepository::findByName);
         });
@@ -50,7 +45,7 @@ public class StoreConfig extends JpaInfrastructureConfig {
             config.getCorsRegistry().addMapping("/**") //
                 .allowedMethods("GET", "PUT", "POST") //
                 .allowedOrigins("http://far.far.away", "http://www.someurl.com");
-            if (StringUtils.hasText(contentBaseUri)) {
+            if (org.springframework.util.StringUtils.hasText(contentBaseUri)) {
                 config.setBaseUri(URI.create(contentBaseUri));
             }
         };

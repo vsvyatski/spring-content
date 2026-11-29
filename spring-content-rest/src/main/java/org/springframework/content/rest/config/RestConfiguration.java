@@ -13,6 +13,7 @@ import internal.org.springframework.content.rest.mappings.StoreByteRangeHttpRequ
 import org.jspecify.annotations.NonNull;
 import org.springframework.beans.factory.InitializingBean;
 import org.springframework.beans.factory.NoSuchBeanDefinitionException;
+import org.springframework.beans.factory.ObjectProvider;
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.content.commons.mappingcontext.MappingContext;
 import org.springframework.content.commons.store.SetContentParams.ContentDisposition;
@@ -61,8 +62,8 @@ public class RestConfiguration implements InitializingBean {
     @Autowired
     private ApplicationContext context;
 
-    @Autowired(required = false)
-    private List<ContentRestConfigurer> configurers = new ArrayList<>();
+    @Autowired
+    private ObjectProvider<ContentRestConfigurer> configurerProvider;
 
     private URI baseUri = NO_URI;
     private final StoreCorsRegistry corsRegistry;
@@ -78,6 +79,8 @@ public class RestConfiguration implements InitializingBean {
 
     private StoreCacheControlInterceptor storeHandlerInterceptor;
     private StoresImpl stores;
+
+    private boolean contentRestConfigurersApplied;
 
     public RestConfiguration() {
         this.corsRegistry = new StoreCorsRegistry();
@@ -168,7 +171,10 @@ public class RestConfiguration implements InitializingBean {
 
     @Bean
     Stores stores() {
-        return this.getStores();
+        if (this.stores == null) {
+            this.stores = new StoresImpl(context);
+        }
+        return this.stores;
     }
 
     @Bean
@@ -198,6 +204,7 @@ public class RestConfiguration implements InitializingBean {
 
     @Bean
     RequestMappingHandlerMapping contentHandlerMapping(Stores stores, EntityResolvers entityResolvers, ContentPropertyToRequestMappingContext exportedRequestMappingContext) {
+        applyContentRestConfigurers();
         ContentHandlerMapping mapping = new ContentHandlerMapping(stores, entityResolvers, exportedRequestMappingContext, this);
         mapping.setCorsConfigurations(this.getCorsRegistry().getCorsConfigurations());
         mapping.setInterceptors(this.getStoreHandlerInterceptor());
@@ -234,13 +241,19 @@ public class RestConfiguration implements InitializingBean {
 
     @Override
     public void afterPropertiesSet() {
-        this.stores = new StoresImpl(context);
-
-        for (ContentRestConfigurer configurer : configurers) {
-            configurer.configure(this);
+        applyContentRestConfigurers();
+        if (this.stores == null) {
+            this.stores = new StoresImpl(context);
         }
+    }
 
+    private void applyContentRestConfigurers() {
+        if (contentRestConfigurersApplied) {
+            return;
+        }
+        configurerProvider.forEach(configurer -> configurer.configure(this));
         this.getStoreHandlerInterceptor().setBaseUri(baseUri);
+        contentRestConfigurersApplied = true;
     }
 
     public interface Resolver<S, C> {

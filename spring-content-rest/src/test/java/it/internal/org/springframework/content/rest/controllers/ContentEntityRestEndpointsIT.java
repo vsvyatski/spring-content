@@ -2,10 +2,10 @@ package it.internal.org.springframework.content.rest.controllers;
 
 import internal.org.springframework.content.rest.support.*;
 import internal.org.springframework.content.rest.support.EventListenerConfig.TestEventListener;
-import it.internal.org.springframework.content.rest.controllers.support.BaseUriContentApiProperties;
 import it.internal.org.springframework.content.rest.controllers.support.BaseUriLastModifiedDateTests;
 import it.internal.org.springframework.content.rest.controllers.support.BaseUriVersionTests;
 import it.internal.org.springframework.content.rest.controllers.support.RestControllerIntegrationTest;
+import it.internal.org.springframework.content.rest.controllers.support.RestControllerItPaths;
 import jakarta.servlet.ServletException;
 import org.apache.commons.io.IOUtils;
 import org.apache.commons.lang3.StringUtils;
@@ -24,7 +24,6 @@ import org.springframework.mock.web.MockHttpServletResponse;
 import org.springframework.mock.web.MockMultipartFile;
 import org.springframework.test.context.ActiveProfiles;
 import org.springframework.test.context.ContextConfiguration;
-import org.springframework.test.context.TestPropertySource;
 import org.springframework.test.context.junit.jupiter.SpringExtension;
 import org.springframework.test.context.web.WebAppConfiguration;
 import org.springframework.test.web.servlet.MockMvc;
@@ -122,7 +121,7 @@ public class ContentEntityRestEndpointsIT {
 
                     @Test
                     void shouldReturn200() throws Exception {
-                        mvc.perform(delete("/jsonMappedContentEntities/" + testEntity3.id + "/softDelete"))
+                        mvc.perform(delete("/api/jsonMappedContentEntities/" + testEntity3.id + "/softDelete"))
                             .andExpect(status().is2xxSuccessful());
                     }
                 }
@@ -143,7 +142,7 @@ public class ContentEntityRestEndpointsIT {
 
                     @Test
                     void shouldReturnRelevantCORSHeadersAndOK() throws Exception {
-                        mvc.perform(options("/uuidSingleContentEntities/" + testEntity.getId())
+                        mvc.perform(options("/api/uuidSingleContentEntities/" + testEntity.getId())
                                 .header("Access-Control-Request-Method", "PUT")
                                 .header("Origin", "http://www.someurl.com"))
                             .andExpect(status().isOk())
@@ -154,9 +153,6 @@ public class ContentEntityRestEndpointsIT {
 
             @Nested
             @RestControllerIntegrationTest
-            @TestPropertySource(properties = {
-                BaseUriContentApiProperties.CONTENT_BASE_URI, BaseUriContentApiProperties.DATA_REST_BASE_PATH
-            })
             class ContentApiStorePaths {
                 @Nested
                 @RestControllerIntegrationTest
@@ -216,7 +212,7 @@ public class ContentEntityRestEndpointsIT {
 
                 @Test
                 void shouldReturn404WhenNoContentIsSet() throws Exception {
-                    mvc.perform(get("/sharedUuidContentIdEntities/" + testEntity6.getId() + "/content")
+                    mvc.perform(get("/contentApi/sharedUuidContentIdEntities/" + testEntity6.getId() + "/content")
                             .accept(MediaType.TEXT_PLAIN_VALUE))
                         .andExpect(status().isNotFound());
                 }
@@ -241,14 +237,14 @@ public class ContentEntityRestEndpointsIT {
                 var testEntity4Id = repo4.save(new OneToOneLinkedContentEntity()).getId();
 
                 // POST the new content
-                MockHttpServletResponse response = mvc.perform(multipart("/jsonMappedContentEntities")
+                MockHttpServletResponse response = mvc.perform(multipart("/api/jsonMappedContentEntities")
                         .file(file)
                         .contentType(MediaType.MULTIPART_FORM_DATA_VALUE + "; boundary=c0de8278")
                         .param("name", "foo")
                         .param("hidden", "bar")
                         .param("ying", "yang")
                         .param("things", "one", "two")
-                        .param("testEntity4", "/oneToOneLinkedContentEntities/" + testEntity4Id))
+                        .param("testEntity4", "/api/oneToOneLinkedContentEntities/" + testEntity4Id))
 
                     .andExpect(status().isCreated())
                     .andReturn().getResponse();
@@ -297,7 +293,7 @@ public class ContentEntityRestEndpointsIT {
                         newContent.getBytes());
 
                     // POST the entity
-                    MockHttpServletResponse response = mvc.perform(multipart("/oneToOneLinkedContentEntities")
+                    MockHttpServletResponse response = mvc.perform(multipart("/api/oneToOneLinkedContentEntities")
                             .file(file)
                             .param("name", "foo")
                             .param("title", "bar"))
@@ -339,7 +335,7 @@ public class ContentEntityRestEndpointsIT {
                 @Test
                 void shouldCreateNewEntityAndRespondWith201Created() throws Exception {
                     // POST the entity
-                    MockHttpServletResponse response = mvc.perform(multipart("/oneToOneLinkedContentEntities")
+                    MockHttpServletResponse response = mvc.perform(multipart("/api/oneToOneLinkedContentEntities")
                             .param("name", "foo")
                             .param("title", "bar"))
 
@@ -376,7 +372,7 @@ public class ContentEntityRestEndpointsIT {
             void shouldSupportContentOperations() throws Exception {
                 String content = TestSupportData.SAMPLE_TEXT_PAYLOAD;
                 mvc.perform(
-                        put("/jsonIgnoredContentEntities/" + testEntity9.id)
+                        put("/contentApi/jsonIgnoredContentEntities/" + testEntity9.id)
                             .contextPath("")
                             .content(content)
                             .contentType(MediaType.TEXT_PLAIN_VALUE))
@@ -392,7 +388,7 @@ public class ContentEntityRestEndpointsIT {
                     .isEqualTo(content);
 
                 MockHttpServletResponse response = mvc
-                    .perform(get("/jsonIgnoredContentEntities/" + testEntity9.id)
+                    .perform(get("/contentApi/jsonIgnoredContentEntities/" + testEntity9.id + "/content")
                         .contextPath("")
                         .accept(MediaType.TEXT_PLAIN_VALUE))
                     .andExpect(status().isOk()).andReturn().getResponse();
@@ -418,7 +414,7 @@ public class ContentEntityRestEndpointsIT {
                 MockMultipartFile file = new MockMultipartFile("content", "filename.txt", MediaType.TEXT_PLAIN_VALUE, newContent.getBytes());
 
                 // POST the new content
-                MockHttpServletResponse response = mvc.perform(multipart("/jsonIgnoredContentEntities")
+                MockHttpServletResponse response = mvc.perform(multipart("/api/jsonIgnoredContentEntities")
                         .file(file)
                         .param("name", "foo")
                         .param("hidden", "bar"))
@@ -438,7 +434,7 @@ public class ContentEntityRestEndpointsIT {
                     .andExpect(status().is2xxSuccessful());
 
                 // assert content now exists
-                response = mvc.perform(get(location + "/content")
+                response = mvc.perform(get(RestControllerItPaths.storeFromDataRestLocation(location, "/content"))
                         .accept(MediaType.TEXT_PLAIN_VALUE))
                     .andExpect(status().isOk())
                     .andReturn().getResponse();
@@ -459,12 +455,12 @@ public class ContentEntityRestEndpointsIT {
                 var testEntity4Id = repo4.save(new OneToOneLinkedContentEntity()).getId();
 
                 // POST the entity
-                MockHttpServletResponse response = mvc.perform(multipart("/jsonMappedContentEntities")
+                MockHttpServletResponse response = mvc.perform(multipart("/api/jsonMappedContentEntities")
                         .param("name", "foo")
                         .param("hidden", "bar")
                         .param("ying", "yang")
                         .param("things", "one", "two")
-                        .param("testEntity4", "/oneToOneLinkedContentEntities/" + testEntity4Id))
+                        .param("testEntity4", "/api/oneToOneLinkedContentEntities/" + testEntity4Id))
 
                     .andExpect(status().isCreated())
                     .andReturn().getResponse();
@@ -500,7 +496,7 @@ public class ContentEntityRestEndpointsIT {
             @Test
             void shouldCreateNewEntityAndFireOnBeforeCreateOnAfterCreateEvents() throws Exception {
                 // POST the entity
-                mvc.perform(multipart("/jsonMappedContentEntities")
+                mvc.perform(multipart("/api/jsonMappedContentEntities")
                         .param("name", "foo foo")
                         .param("hidden", "bar bar")
                         .param("ying", "yang")
@@ -531,7 +527,7 @@ public class ContentEntityRestEndpointsIT {
 
                 // POST the entity
                 assertThrows(ServletException.class, () ->
-                    mvc.perform(multipart("/jsonMappedContentEntities")
+                    mvc.perform(multipart("/api/jsonMappedContentEntities")
                             .file(file)
                             .param("name", "foo foo")
                             .param("hidden", "bar bar")
@@ -562,7 +558,7 @@ public class ContentEntityRestEndpointsIT {
                 MockMultipartFile file = new MockMultipartFile("package/content", "filename.txt", MediaType.TEXT_PLAIN_VALUE, newContent.getBytes());
 
                 // POST the new content
-                MockHttpServletResponse response = mvc.perform(multipart("/restResourcePackageEntities")
+                MockHttpServletResponse response = mvc.perform(multipart("/api/restResourcePackageEntities")
                         .file(file))
                     .andExpect(status().isCreated())
                     .andReturn().getResponse();
@@ -580,7 +576,7 @@ public class ContentEntityRestEndpointsIT {
                     .andExpect(status().is2xxSuccessful());
 
                 // assert content now exists
-                response = mvc.perform(get(location + "/package/content")
+                response = mvc.perform(get(RestControllerItPaths.storeFromDataRestLocation(location, "/package/content"))
                         .accept(MediaType.TEXT_PLAIN_VALUE))
                     .andExpect(status().isOk())
                     .andReturn().getResponse();

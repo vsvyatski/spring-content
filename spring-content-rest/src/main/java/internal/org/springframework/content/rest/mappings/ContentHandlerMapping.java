@@ -26,7 +26,6 @@ import org.springframework.web.util.UrlPathHelper;
 
 import java.lang.annotation.*;
 import java.lang.reflect.Method;
-import java.net.URI;
 import java.util.List;
 
 public class ContentHandlerMapping extends StoreAwareHandlerMapping {
@@ -102,11 +101,10 @@ public class ContentHandlerMapping extends StoreAwareHandlerMapping {
                     String resolvedStoreLookupPath = ContentPropertyRequest.from(path[1], path[2], resolvedContentPropertyPath).getRequestURI();
 
                     if (entityResolvers.hasPropertyFor(resolvedStoreLookupPath)) {
-                        return super.lookupHandlerMethod(lookupPath, request);
+                        return super.lookupHandlerMethod(storeLookupPath, request);
                     }
                 } else if (this.getConfiguration().shortcutLinks() && !isExcludedShortcutContentPropertyRequest(request)) {
-                    // for backward compatibility
-                    return super.lookupHandlerMethod(lookupPath, request);
+                    return super.lookupHandlerMethod(storeLookupPath, request);
                 }
             }
         }
@@ -189,7 +187,7 @@ public class ContentHandlerMapping extends StoreAwareHandlerMapping {
         StoreType typeAnnotation = AnnotationUtils.findAnnotation(method,
             StoreType.class);
         if (typeAnnotation != null) {
-            return new StoreCondition(typeAnnotation, this.contentStores, this.getConfiguration().getBaseUri());
+            return new StoreCondition(typeAnnotation, this.contentStores, this.getConfiguration());
         }
         return null;
     }
@@ -210,12 +208,12 @@ public class ContentHandlerMapping extends StoreAwareHandlerMapping {
 
         private final String storeType;
         private final Stores stores;
-        private final URI baseUri;
+        private final RestConfiguration configuration;
 
-        public StoreCondition(StoreType typeAnnotation, Stores stores, URI baseUri) {
+        public StoreCondition(StoreType typeAnnotation, Stores stores, RestConfiguration configuration) {
             this.storeType = typeAnnotation.value();
             this.stores = stores;
-            this.baseUri = baseUri;
+            this.configuration = configuration;
         }
 
         @Override
@@ -270,7 +268,7 @@ public class ContentHandlerMapping extends StoreAwareHandlerMapping {
 
         private String storeLookupPath(HttpServletRequest request) {
             String path = new UrlPathHelper().getPathWithinApplication(request);
-            return StoreUtils.storeLookupPath(path, baseUri);
+            return StoreUtils.storeLookupPath(path, configuration.getBaseUri());
         }
 
         private boolean matchesStoreInterface(StoreInfo info) {
