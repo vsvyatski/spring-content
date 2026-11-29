@@ -1,7 +1,7 @@
 package it.rest.embedded.id;
 
-import org.springframework.http.MediaType;
 import jakarta.persistence.Column;
+import jakarta.persistence.Embeddable;
 import jakarta.persistence.EmbeddedId;
 import jakarta.persistence.Entity;
 import org.junit.jupiter.api.BeforeEach;
@@ -11,14 +11,16 @@ import org.junit.jupiter.api.extension.ExtendWith;
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.boot.autoconfigure.EnableAutoConfiguration;
 import org.springframework.boot.hateoas.autoconfigure.HypermediaAutoConfiguration;
-import org.springframework.boot.security.autoconfigure.SecurityAutoConfiguration;
 import org.springframework.boot.test.context.SpringBootTest;
 import org.springframework.boot.test.context.SpringBootTest.WebEnvironment;
 import org.springframework.content.commons.annotations.ContentId;
 import org.springframework.content.commons.annotations.ContentLength;
 import org.springframework.content.commons.annotations.MimeType;
 import org.springframework.content.fs.store.FileSystemContentStore;
+import org.springframework.content.rest.StoreRestResource;
 import org.springframework.data.jpa.repository.JpaRepository;
+import org.springframework.data.rest.core.annotation.RepositoryRestResource;
+import org.springframework.http.MediaType;
 import org.springframework.mock.web.MockHttpServletResponse;
 import org.springframework.test.context.junit.jupiter.SpringExtension;
 import org.springframework.test.web.servlet.MockMvc;
@@ -35,7 +37,7 @@ import static org.springframework.test.web.servlet.request.MockMvcRequestBuilder
 import static org.springframework.test.web.servlet.result.MockMvcResultMatchers.status;
 
 @SpringBootTest(classes = Application.class, webEnvironment = WebEnvironment.RANDOM_PORT)
-@EnableAutoConfiguration(exclude = {HypermediaAutoConfiguration.class, SecurityAutoConfiguration.class})
+@EnableAutoConfiguration(exclude = HypermediaAutoConfiguration.class)
 @ExtendWith(SpringExtension.class)
 public class EmbeddedIdTest {
 
@@ -50,9 +52,11 @@ public class EmbeddedIdTest {
 
     private MockMvc mvc;
 
+    @RepositoryRestResource(path = "uuidSingleContentEntities")
     public interface TestEntityRepository extends JpaRepository<TestEntity, TestEntityId> {
     }
 
+    @StoreRestResource(path = "uuidSingleContentEntitiesContent")
     public interface TestEntityContentStore extends FileSystemContentStore<TestEntity, TestEntityId> {
     }
 
@@ -114,6 +118,7 @@ public class EmbeddedIdTest {
         }
     }
 
+    @Embeddable
     public static class TestEntityId implements Serializable {
 
         @Serial
@@ -123,7 +128,7 @@ public class EmbeddedIdTest {
 
         private final String last;
 
-        public TestEntityId() {
+        TestEntityId() {
             this.first = UUID.randomUUID().toString();
             this.last = UUID.randomUUID().toString();
         }
@@ -131,6 +136,23 @@ public class EmbeddedIdTest {
         public TestEntityId(String mediumId, String fileId) {
             this.first = mediumId;
             this.last = fileId;
+        }
+
+        @Override
+        public boolean equals(Object object) {
+            if (this == object) {
+                return true;
+            }
+            if (object == null || getClass() != object.getClass()) {
+                return false;
+            }
+            TestEntityId that = (TestEntityId) object;
+            return java.util.Objects.equals(first, that.first) && java.util.Objects.equals(last, that.last);
+        }
+
+        @Override
+        public int hashCode() {
+            return java.util.Objects.hash(first, last);
         }
 
         @Override
@@ -155,11 +177,8 @@ public class EmbeddedIdTest {
             entity = repo.save(entity);
 
             MockHttpServletResponse response =
-                mvc.perform(
-                        get("/uuidSingleContentEntities/" + entity.getId()).
-                            accept(MediaType.TEXT_PLAIN_VALUE)).
-                    andExpect(status().isOk()).
-                    andReturn().getResponse();
+                mvc.perform(get("/uuidSingleContentEntitiesContent/" + entity.getId() + "/content")
+                        .accept(MediaType.TEXT_PLAIN_VALUE)).andExpect(status().isOk()).andReturn().getResponse();
 
             assertThat(response).isNotNull();
             assertThat(response.getContentAsString()).isEqualTo(content);
