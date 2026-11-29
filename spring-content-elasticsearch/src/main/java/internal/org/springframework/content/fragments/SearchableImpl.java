@@ -114,9 +114,9 @@ public class SearchableImpl implements Searchable<Object>, ContentStoreAware {
     }
 
     private Class<?> requireSearchResultType() {
-        Assert.notNull(domainClass, "domainClass must be configured on the Searchable fragment");
-        Assert.notNull(genericArguments, "genericArguments must be configured on the Searchable fragment");
-        Assert.isTrue(genericArguments.length > 0, "genericArguments must not be empty");
+        Assert.state(domainClass != null, "domainClass must be configured on the Searchable fragment");
+        Assert.state(genericArguments != null, "genericArguments must be configured on the Searchable fragment");
+        Assert.state(genericArguments.length > 0, "genericArguments must not be empty");
         return genericArguments[0];
     }
 

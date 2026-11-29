@@ -44,7 +44,7 @@ public class PlainTextToJpegRenderer implements RenditionProvider {
 
     private static Font loadRenderingFont() {
         try (InputStream in = PlainTextToJpegRenderer.class.getResourceAsStream(FONT_RESOURCE)) {
-            Assert.notNull(in, () -> "Bundled font not found on classpath: " + FONT_RESOURCE);
+            Assert.state(in != null, () -> "Bundled font not found on classpath: " + FONT_RESOURCE);
             Font base = Font.createFont(Font.TRUETYPE_FONT, in);
             return base.deriveFont(Font.PLAIN, (float) fontSize);
         } catch (IOException | FontFormatException e) {

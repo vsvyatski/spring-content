@@ -29,7 +29,7 @@ public class StoreMethodInterceptor implements MethodInterceptor {
     static {
         setContentStoreMethod = ReflectionUtils.findMethod(ContentStoreAware.class,
             "setContentStore", ContentStore.class);
-        Assert.notNull(setContentStoreMethod, "setContentStore method not found");
+        Assert.state(setContentStoreMethod != null, "setContentStore method not found");
     }
 
     private final Map<Method, Method> methodCache = new ConcurrentReferenceHashMap<>();

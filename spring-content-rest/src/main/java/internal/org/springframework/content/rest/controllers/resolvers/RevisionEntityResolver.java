@@ -49,7 +49,7 @@ public class RevisionEntityResolver implements EntityResolver {
         String revisionId = variables.get("revisionId");
 
         Method findRevisionMethod = ReflectionUtils.findMethod(RevisionRepository.class, "findRevision", Object.class, Number.class);
-        Assert.notNull(findRevisionMethod, "findRevision method cannot be null");
+        Assert.state(findRevisionMethod != null, "findRevision method cannot be null");
 
         String[] pathSegments = pathInfo.split("/");
         String store = pathSegments[1];

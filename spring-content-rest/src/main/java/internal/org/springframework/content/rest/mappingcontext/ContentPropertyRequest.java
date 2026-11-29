@@ -11,8 +11,8 @@ public record ContentPropertyRequest(String store, String id, String contentProp
 
     public ContentPropertyRequest {
         Assert.hasLength(store, "invalid store");
-        Assert.hasLength(store, "invalid id");
-        Assert.notNull(store, "invalid content property path");
+        Assert.hasLength(id, "invalid id");
+        Assert.hasLength(contentPropertyPath, "invalid content property path");
     }
 
     /**

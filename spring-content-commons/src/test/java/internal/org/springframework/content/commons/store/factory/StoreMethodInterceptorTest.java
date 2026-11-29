@@ -78,7 +78,7 @@ public class StoreMethodInterceptorTest {
 
     private static Method requireMethod(Class<?> type, String name, Class<?>... parameterTypes) {
         Method method = ReflectionUtils.findMethod(type, name, parameterTypes);
-        Assert.notNull(method, () -> "Method not found: " + type.getName() + "#" + name);
+        Assert.state(method != null, () -> "Method not found: " + type.getName() + "#" + name);
         return method;
     }
 

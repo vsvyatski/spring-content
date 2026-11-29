@@ -33,7 +33,7 @@ public class JpaStoreFactoryBean extends AbstractStoreFactoryBean {
 
     @Override
     protected Object getContentStoreImpl() {
-        Assert.notNull(blobResourceLoader, "blobResourceLoader cannot be null");
+        Assert.state(blobResourceLoader != null, "blobResourceLoader cannot be null");
         int bufferSize = copyBufferSize != null ? copyBufferSize : 4096;
         return new DefaultJpaStoreImpl<>(blobResourceLoader, mappingContext, bufferSize);
     }

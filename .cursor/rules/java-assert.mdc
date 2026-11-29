@@ -1,0 +1,25 @@
+---
+description: org.springframework.util.Assert — caller arguments only
+globs: "**/*.java"
+alwaysApply: false
+---
+
+# Spring Assert
+
+`org.springframework.util.Assert` is for **incoming values the current method received** (parameters, record
+components in a compact constructor, and the implicit `this` in an instance initializer only when checking a constructor
+argument being assigned to a field).
+
+Use **`Assert.notNull`**, **`Assert.hasText`**, **`Assert.isTrue`**, and siblings that throw **`IllegalArgumentException`**
+only in that case. At public store API boundaries prefer **`StoreEntityValidation`** so messages stay consistent.
+
+## Use `Assert.state` instead
+
+Throw **`IllegalStateException`** via **`Assert.state`** when the failure is not the caller's bad argument:
+
+- **Injected or mutable fields** read after wiring (`getObject`, `@PostConstruct`, interceptors).
+- **Locals** from reflection, parsing, or lookups (`findMethod`, `getEntityInformation`, classpath resources).
+- **Fragment / bean configuration** that should have been set before use (`domainClass`, `genericArguments`).
+
+For invariant checks that are not parameter validation, **`IllegalStateException`** (or **`Assert.state`**) is correct.
+Do not use **`Assert.notNull`** on fields or non-argument locals just to get a short message.

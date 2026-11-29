@@ -165,7 +165,7 @@ public class ElasticsearchIndexServiceImpl<T> implements IndexService<T> {
                 .id(SPRING_CONTENT_ATTACHMENT)
                 .description("Extract attachment information encoded in Base64 with UTF-8 charset")
                 .processors(proc -> proc.attachment(a -> a.field("data"))));
-            Assert.isTrue(wpr.acknowledged(), "Attachment pipeline not acknowledged by server");
+            Assert.state(wpr.acknowledged(), "Attachment pipeline not acknowledged by server");
         }
         pipelinedInitialized = true;
     }

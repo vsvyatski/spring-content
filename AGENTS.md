@@ -13,7 +13,8 @@ renditions, encryption, and locking/versioning.
 - Java 17, Jakarta Persistence 3.2
 - **Platform BOMs (root `pom.xml`):** Spring Boot **4.1.3**, Spring Cloud **2025.1.5** (Oakwood, for Boot 4.0/4.1),
   Testcontainers **2.0.5**, Spring Cloud AWS **4.2.1**. **Spring Cloud 2026.x** targets Boot **4.2+** — do not bump
-  Cloud to 2026 until Boot is on 4.2. GCP/Azure AWS module BOM imports: `spring-cloud-gcp.version`, `spring-cloud-azure.version`.
+  Cloud to 2026 until Boot is on 4.2. GCP/Azure AWS module BOM imports: `spring-cloud-gcp.version`,
+  `spring-cloud-azure.version`.
 - License: Apache 2.0
 - Fork of Paul Warren’s project; this tree targets Spring Boot 4 compatibility
 
@@ -60,7 +61,7 @@ PostgreSQL, SQL Server).
 | `spring-content-encryption`                            | Encrypting store mixin (`EncryptingContentStore`)                   |
 | `spring-versions-commons` / `spring-versions-jpa`      | Locking and versioning (`@LockParticipant`, ancestor/successor IDs) |
 
-`spring-content-docx4j` converts Word documents to text, HTML, and PDF. Renditions auto-configuration imports it
+`spring-content-docx4j` converts Word documents to text, HTML, and PDF. Renditions autoconfiguration imports it
 when `Docx4jConfiguration` is on the classpath.
 
 ### Boot starters
@@ -203,7 +204,8 @@ Check dependency, property, and plugin updates with `./mvnw` so the run matches 
 - Shared fixtures live in `spring-content-commons` test-jar (`org.springframework.content.test.support.**`).
   JPA JDBC IT wiring lives in `spring-content-jpa` test-jar (`internal.org.springframework.content.jpa.it.support.**`);
   `spring-content-rest` test scope depends on that classifier. Bump MariaDB/Postgres Testcontainers image tags in
-  `StoreItJdbcUrls` only. Reuse `TestSupportData` for synthetic content ids, default UTF-8 payloads (`sampleTextStream()`,
+  `StoreItJdbcUrls` only. Reuse `TestSupportData` for synthetic content ids, default UTF-8 payloads
+  (`sampleTextStream()`,
   etc.), and `UNASSOCIATED_RESOURCE_LOCATION` instead of `RandomString` or letter-salad literals.
   `@Enable*Stores` unit tests scan `TestSupportPackages` (`.jpa`, `.mongo`, `.fs`, `.s3`, `.gcs`, `.azure`) instead of
   inner `TestEntity` types. `EnableJpaStoresTest` asserts `DualContentJpaStringIdStore` (dual `@ContentId` entity in the
@@ -224,6 +226,8 @@ When changing a store implementation, run that module’s `*Test` and, if behavi
 
 - **Java 17 only** — see `.cursor/rules/java-17.mdc`. No Java 8/11 language level, no `javax.*` EE APIs in new code, no
   legacy JDK patterns when modern ones fit.
+- **`org.springframework.util.Assert`** — see `.cursor/rules/java-assert.mdc`. Use argument checks on method parameters
+  only; use `Assert.state` for fields, wiring, and reflection-derived locals.
 - Follow repo `.editorconfig`: `insert_final_newline = true` and `trim_trailing_whitespace = true` on every edited file
   (including new files created in a change).
 - Match surrounding Spring Framework style (formatter: Eclipse `eclipse-code-formatter.xml` when present). Tabs vs

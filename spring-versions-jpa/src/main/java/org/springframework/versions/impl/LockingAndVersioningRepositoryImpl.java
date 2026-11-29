@@ -113,7 +113,8 @@ public class LockingAndVersioningRepositoryImpl<T> implements LockingAndVersioni
     @Transactional
     public <S extends T> S save(S entity) {
         EntityInformation<T, ?> entityInformation = this.getEntityInformation(entity.getClass());
-        Assert.notNull(entityInformation, String.format("Unable to get entity information for entity class '%s'", entity.getClass()));
+        Assert.state(entityInformation != null,
+            () -> String.format("Unable to get entity information for entity class '%s'", entity.getClass()));
 
         if (entityInformation.isNew(entity)) {
             BeanUtils.setAnnotatedValue(entity, VersionNumber.class, "1.0");
