@@ -61,10 +61,6 @@ public class DefaultS3StoreImplTest {
     private InputStream result;
     private Exception e;
 
-    private static S3ObjectId objectIdWithNullBucket(String key) {
-        return new S3ObjectId(null, key);
-    }
-
     public static class TestEntityWithBucketAnnotation extends SingleContentFields {
         @Bucket
         private final String bucketId;
@@ -113,7 +109,7 @@ public class DefaultS3StoreImplTest {
         implements Converter<ContentPropertyInfo<SingleContentFields, String>, S3ObjectId> {
         @Override
         public S3ObjectId convert(@NonNull ContentPropertyInfo<SingleContentFields, String> source) {
-            return objectIdWithNullBucket("custom-object-id");
+            throw new StoreAccessException("Bucket not set");
         }
     }
 
@@ -199,9 +195,7 @@ public class DefaultS3StoreImplTest {
                                     loader = new DefaultResourceLoader();
                                     ((DefaultResourceLoader) loader).addProtocolResolver(s3Protocol);
 
-                                    customId = new CustomContentId(
-                                        "some-customer",
-                                        "some-object-id");
+                                    customId = new CustomContentId("some-customer", "some-object-id");
 
                                     customS3ContentIdBasedStore = new DefaultS3StoreImpl<>(context, loader, null, placementService, client, null);
 
@@ -383,8 +377,7 @@ public class DefaultS3StoreImplTest {
 
                                 defaultBucket = "default-defaultBucket";
 
-                                entity = new TestEntityWithBucketAnnotation(
-                                    "some-other-bucket");
+                                entity = new TestEntityWithBucketAnnotation("some-other-bucket");
                                 entity.setContentId(SAMPLE_CONTENT_ID);
 
                                 placementService = new PlacementServiceImpl();
@@ -532,8 +525,9 @@ public class DefaultS3StoreImplTest {
 
                                 placementService = new PlacementServiceImpl();
                                 S3StoreConfiguration.addDefaultS3ObjectIdConverters(placementService, defaultBucket);
-                                placementService.addConverter(CustomContentId.class, S3ObjectId.class,
-                                    entity -> objectIdWithNullBucket(entity.objectId()));
+                                placementService.addConverter(CustomContentId.class, S3ObjectId.class, entity -> {
+                                    throw new StoreAccessException("Bucket not set");
+                                });
 
                                 s3StoreImpl = new DefaultS3StoreImpl<>(context, loader, null, placementService, client, null);
 
@@ -625,8 +619,7 @@ public class DefaultS3StoreImplTest {
 
                                 defaultBucket = "default-defaultBucket";
 
-                                entity = new TestEntityWithBucketAnnotation(
-                                    "some-other-bucket");
+                                entity = new TestEntityWithBucketAnnotation("some-other-bucket");
                                 entity.setContentId(SAMPLE_CONTENT_ID);
 
                                 placementService = new PlacementServiceImpl();
@@ -883,8 +876,7 @@ public class DefaultS3StoreImplTest {
                                 context.refresh();
 
                                 entity = new SingleContentFields();
-                                content = new ByteArrayInputStream(
-                                    "Hello content world!".getBytes());
+                                content = new ByteArrayInputStream("Hello content world!".getBytes());
 
                                 defaultBucket = "default-defaultBucket";
 
@@ -923,8 +915,7 @@ public class DefaultS3StoreImplTest {
                             @Test
                             void shouldWriteToResourcesOutputStream() throws IOException {
                                 verify(resource).getOutputStream();
-                                verify(output, times(1)).write(any(byte[].class),
-                                    eq(0), eq(20));
+                                verify(output, times(1)).write(any(byte[].class), eq(0), eq(20));
                             }
 
                             @Nested
@@ -943,8 +934,7 @@ public class DefaultS3StoreImplTest {
                                     context.refresh();
 
                                     entity = new SingleContentFields();
-                                    content = new ByteArrayInputStream(
-                                        "Hello content world!".getBytes());
+                                    content = new ByteArrayInputStream("Hello content world!".getBytes());
 
                                     defaultBucket = "default-defaultBucket";
 
