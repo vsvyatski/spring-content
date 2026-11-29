@@ -31,6 +31,8 @@ public final class StoreEntityValidation {
 
     public static final String CONTENT_MUST_NOT_BE_NULL = "content must not be null";
 
+    public static final String MIME_TYPE_MUST_NOT_BE_NULL = "mimeType must not be null";
+
     private StoreEntityValidation() {
     }
 
@@ -68,5 +70,9 @@ public final class StoreEntityValidation {
 
     public static void requireContentResource(@Nullable Resource resourceContent) {
         Assert.notNull(resourceContent, CONTENT_MUST_NOT_BE_NULL);
+    }
+
+    public static void requireMimeType(@Nullable String mimeType) {
+        Assert.notNull(mimeType, MIME_TYPE_MUST_NOT_BE_NULL);
     }
 }

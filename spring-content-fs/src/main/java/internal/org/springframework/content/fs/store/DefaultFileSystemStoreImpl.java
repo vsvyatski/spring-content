@@ -21,7 +21,6 @@ import org.springframework.core.convert.TypeDescriptor;
 import org.springframework.core.io.Resource;
 import org.springframework.core.io.WritableResource;
 import org.springframework.transaction.annotation.Transactional;
-import org.springframework.util.Assert;
 
 import java.io.*;
 
@@ -392,7 +391,7 @@ public class DefaultFileSystemStoreImpl<S, SID extends Serializable> implements 
     private void setContentId(S entity, PropertyPath propertyPath, @Nullable SID contentId,
                               @Nullable Condition condition) {
         StoreEntityValidation.requireEntity(entity);
-        Assert.notNull(propertyPath, "propertyPath must not be null");
+        StoreEntityValidation.requirePropertyPath(propertyPath);
 
         ContentProperty property = this.mappingContext.getContentProperty(entity.getClass(), propertyPath.name());
         if (property == null) {

@@ -11,7 +11,8 @@ components in a compact constructor, and the implicit `this` in an instance init
 argument being assigned to a field).
 
 Use **`Assert.notNull`**, **`Assert.hasText`**, **`Assert.isTrue`**, and siblings that throw **`IllegalArgumentException`**
-only in that case. At public store API boundaries prefer **`StoreEntityValidation`** so messages stay consistent.
+only in that case. At public store API boundaries prefer **`StoreEntityValidation`** (`requireEntity`,
+`requirePropertyPath`, `requireMimeType`, content/param helpers) so messages stay consistent.
 
 ## Use `Assert.state` instead
 

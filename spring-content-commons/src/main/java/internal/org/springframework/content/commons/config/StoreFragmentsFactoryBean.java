@@ -28,10 +28,10 @@ public class StoreFragmentsFactoryBean implements FactoryBean<StoreFragments>, B
 
     @Override
     public void afterPropertiesSet() {
+        Assert.state(beanFactory != null, "BeanFactory must be set");
 
         storeFragments = new StoreFragments(fragmentBeanNames.stream()
-            .map(it -> (StoreFragment<?>) beanFactory.getBean(it, StoreFragment.class))
-            .toList());
+            .map(it -> (StoreFragment<?>) beanFactory.getBean(it, StoreFragment.class)).toList());
     }
 
     @Override

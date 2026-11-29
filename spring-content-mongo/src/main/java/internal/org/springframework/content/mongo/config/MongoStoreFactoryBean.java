@@ -9,6 +9,7 @@ import org.springframework.content.commons.store.Store;
 import org.springframework.content.commons.store.factory.AbstractStoreFactoryBean;
 import org.springframework.content.commons.utils.PlacementService;
 import org.springframework.data.mongodb.gridfs.GridFsTemplate;
+import org.springframework.util.Assert;
 import org.springframework.versions.LockingAndVersioningProxyFactory;
 
 import java.io.Serializable;
@@ -16,7 +17,7 @@ import java.io.Serializable;
 public class MongoStoreFactoryBean extends AbstractStoreFactoryBean {
 
     @Autowired
-    private GridFsTemplate gridFs;
+    private GridFsTemplate fsTemplate;
 
     @Autowired
     private PlacementService mongoStorePlacementService;
@@ -45,6 +46,8 @@ public class MongoStoreFactoryBean extends AbstractStoreFactoryBean {
 
     @Override
     protected Object getContentStoreImpl() {
-        return new DefaultMongoStoreImpl<>(gridFs, mappingContext, mongoStorePlacementService);
+        Assert.state(fsTemplate != null, "fsTemplate cannot be null");
+        Assert.state(mongoStorePlacementService != null, "mongoStorePlacementService cannot be null");
+        return new DefaultMongoStoreImpl<>(fsTemplate, mappingContext, mongoStorePlacementService);
     }
 }

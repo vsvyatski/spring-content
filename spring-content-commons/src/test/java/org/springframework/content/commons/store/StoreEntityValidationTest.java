@@ -84,6 +84,18 @@ class StoreEntityValidationTest {
             StoreEntityValidation.CONTENT_MUST_NOT_BE_NULL);
     }
 
+    @Test
+    @DisplayName("requireMimeType accepts a non-null mime type")
+    void acceptsNonNullMimeType() {
+        StoreEntityValidation.requireMimeType("text/plain");
+    }
+
+    @Test
+    @DisplayName("requireMimeType throws when null")
+    void rejectsNullMimeType() {
+        assertRejectsNullArg(StoreEntityValidation::requireMimeType, StoreEntityValidation.MIME_TYPE_MUST_NOT_BE_NULL);
+    }
+
     private static <T> void assertRejectsNullArg(ValidationCall<T> call, String expectedMessage) {
         T value = nullReference();
         assertThatThrownBy(() -> call.validate(value))

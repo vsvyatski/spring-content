@@ -26,7 +26,6 @@ import org.springframework.core.io.Resource;
 import org.springframework.core.io.ResourceLoader;
 import org.springframework.core.io.WritableResource;
 import org.springframework.transaction.annotation.Transactional;
-import org.springframework.util.Assert;
 
 import java.io.IOException;
 import java.io.InputStream;
@@ -370,7 +369,7 @@ public class DefaultJpaStoreImpl<S, SID extends Serializable> implements Content
 
     private @Nullable SID getContentId(S entity, PropertyPath propertyPath) {
         StoreEntityValidation.requireEntity(entity);
-        Assert.notNull(propertyPath, "propertyPath must not be null");
+        StoreEntityValidation.requirePropertyPath(propertyPath);
 
         ContentProperty property = this.mappingContext.getContentProperty(entity.getClass(), propertyPath.name());
         if (property == null) {
@@ -382,7 +381,7 @@ public class DefaultJpaStoreImpl<S, SID extends Serializable> implements Content
 
     private void setContentId(S entity, PropertyPath propertyPath, SID contentId) {
         StoreEntityValidation.requireEntity(entity);
-        Assert.notNull(propertyPath, "propertyPath must not be null");
+        StoreEntityValidation.requirePropertyPath(propertyPath);
 
         ContentProperty property = this.mappingContext.getContentProperty(entity.getClass(), propertyPath.name());
         if (property == null) {

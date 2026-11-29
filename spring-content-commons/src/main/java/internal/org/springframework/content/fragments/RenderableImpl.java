@@ -17,8 +17,6 @@ import org.springframework.content.commons.store.ContentStore;
 import org.springframework.content.commons.store.StoreEntityValidation;
 import org.springframework.content.commons.utils.BeanUtils;
 import org.springframework.core.io.Resource;
-import org.springframework.util.Assert;
-
 import java.io.IOException;
 import java.io.InputStream;
 import java.io.Serializable;
@@ -78,7 +76,7 @@ public class RenderableImpl implements Renderable<Object>, ContentStoreAware {
     @Override
     public InputStream getRendition(@NonNull Object entity, @NonNull String mimeType) {
         StoreEntityValidation.requireEntity(entity);
-        Assert.notNull(mimeType, "mimeType must not be null");
+        StoreEntityValidation.requireMimeType(mimeType);
 
         String fromMimeType = (String) BeanUtils.getAnnotatedValue(entity, MimeType.class);
         if (fromMimeType == null) {
@@ -106,7 +104,7 @@ public class RenderableImpl implements Renderable<Object>, ContentStoreAware {
     public InputStream getRendition(@NonNull Object entity, @NonNull PropertyPath propertyPath, @NonNull String mimeType) {
         StoreEntityValidation.requireEntity(entity);
         StoreEntityValidation.requirePropertyPath(propertyPath);
-        Assert.notNull(mimeType, "mimeType must not be null");
+        StoreEntityValidation.requireMimeType(mimeType);
 
         ContentProperty property = mappingContext.getContentProperty(entity.getClass(), propertyPath.name());
         if (property == null) {
@@ -140,7 +138,7 @@ public class RenderableImpl implements Renderable<Object>, ContentStoreAware {
     @Override
     public boolean hasRendition(@NonNull Object entity, @NonNull String mimeType) {
         StoreEntityValidation.requireEntity(entity);
-        Assert.notNull(mimeType, "mimeType must not be null");
+        StoreEntityValidation.requireMimeType(mimeType);
 
         String fromMimeType = (String) BeanUtils.getAnnotatedValue(entity, MimeType.class);
         if (fromMimeType == null) {
@@ -154,7 +152,7 @@ public class RenderableImpl implements Renderable<Object>, ContentStoreAware {
     public boolean hasRendition(@NonNull Object entity, @NonNull PropertyPath propertyPath, @NonNull String mimeType) {
         StoreEntityValidation.requireEntity(entity);
         StoreEntityValidation.requirePropertyPath(propertyPath);
-        Assert.notNull(mimeType, "mimeType must not be null");
+        StoreEntityValidation.requireMimeType(mimeType);
 
         ContentProperty property = mappingContext.getContentProperty(entity.getClass(), propertyPath.name());
         if (property == null) {

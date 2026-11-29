@@ -12,6 +12,7 @@ import org.springframework.content.commons.store.factory.AbstractStoreFactoryBea
 import org.springframework.content.commons.utils.PlacementService;
 import org.springframework.context.ApplicationContext;
 import org.springframework.core.io.DefaultResourceLoader;
+import org.springframework.util.Assert;
 import org.springframework.versions.LockingAndVersioningProxyFactory;
 
 import java.io.Serializable;
@@ -65,6 +66,10 @@ public class AzureStorageFactoryBean extends AbstractStoreFactoryBean {
 
     @Override
     protected Object getContentStoreImpl() {
+        Assert.state(context != null, "context must be specified");
+        Assert.state(client != null, "client must be specified");
+        Assert.state(storePlacementService != null, "placementService must be specified");
+        Assert.state(resolver != null, "resolver must be specified");
         DefaultResourceLoader loader = new DefaultResourceLoader();
         loader.addProtocolResolver(resolver);
 

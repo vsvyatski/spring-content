@@ -52,6 +52,8 @@ public class FileSystemStoreFactoryBean extends AbstractStoreFactoryBean {
 
     @Override
     protected Object getContentStoreImpl() {
+        Assert.state(loader != null, "resource loader cannot be null");
+        Assert.state(filesystemStorePlacementService != null, "filesystemStorePlacementService cannot be null");
         return new DefaultFileSystemStoreImpl<>(loader, mappingContext, filesystemStorePlacementService,
             new FileServiceImpl());
     }

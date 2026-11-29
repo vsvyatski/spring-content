@@ -16,6 +16,7 @@ import org.springframework.content.commons.utils.PlacementService;
 import org.springframework.content.s3.config.MultiTenantS3ClientProvider;
 import org.springframework.context.ApplicationContext;
 import org.springframework.core.io.DefaultResourceLoader;
+import org.springframework.util.Assert;
 import org.springframework.versions.LockingAndVersioningProxyFactory;
 import software.amazon.awssdk.services.s3.S3AsyncClient;
 import software.amazon.awssdk.services.s3.S3Client;
@@ -70,6 +71,8 @@ public class S3StoreFactoryBean extends AbstractStoreFactoryBean {
 
     @Override
     protected Object getContentStoreImpl() {
+        Assert.state(context != null, "context must be specified");
+        Assert.state(s3StorePlacementService != null, "placementService must be specified");
         SimpleStorageProtocolResolver s3Protocol = new SimpleStorageProtocolResolver(client);
 
         DefaultResourceLoader loader = new DefaultResourceLoader();

@@ -86,7 +86,7 @@ class ContentCryptoService<S, DEK extends StoredDataEncryptionKey> {
 
     public S encrypt(S entity, PropertyPath propertyPath, InputStream plainText, BiFunction<S, InputStream, S> contentSetter) {
         StoreEntityValidation.requireEntity(entity);
-        Assert.notNull(propertyPath, "propertyPath must not be null");
+        StoreEntityValidation.requirePropertyPath(propertyPath);
         Assert.notNull(plainText, "plainText must not be null");
 
         var contentProperty = resolveContentPropertyRequired(entity, propertyPath);
@@ -106,7 +106,7 @@ class ContentCryptoService<S, DEK extends StoredDataEncryptionKey> {
 
     public Resource decrypt(S entity, PropertyPath propertyPath, GetResourceParams getResourceParams, Supplier<Resource> contentGetter) {
         StoreEntityValidation.requireEntity(entity);
-        Assert.notNull(propertyPath, "propertyPath must not be null");
+        StoreEntityValidation.requirePropertyPath(propertyPath);
 
         var contentProperty = resolveContentPropertyRequired(entity, propertyPath);
 
@@ -120,7 +120,6 @@ class ContentCryptoService<S, DEK extends StoredDataEncryptionKey> {
         if (encryptionParameters == null) {
             throw new StoreAccessException(String.format("Content property %s can not be decrypted".formatted(propertyPath.name())));
         }
-
 
         InputStreamRequestParameters requestParams = InputStreamRequestParameters.full();
         try {
