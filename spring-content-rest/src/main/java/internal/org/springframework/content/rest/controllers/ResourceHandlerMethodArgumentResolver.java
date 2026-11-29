@@ -102,8 +102,12 @@ public class ResourceHandlerMethodArgumentResolver implements HandlerMethodArgum
     }
 
     protected Object resolveStoreArgument(HttpServletRequest request, StoreInfo info) {
-        String pathToUse = new UrlPathHelper().getPathWithinApplication(request)
-            .substring(StoreUtils.storePath(info).length() + 1);
+        String storeLookupPath = StoreUtils.storeLookupPath(
+            new UrlPathHelper().getPathWithinApplication(request), config.getBaseUri());
+        if (storeLookupPath == null) {
+            throw new IllegalArgumentException(format("Store for path %s not found", StoreUtils.storePath(info)));
+        }
+        String pathToUse = storeLookupPath.substring(StoreUtils.storePath(info).length() + 1);
 
         return new StoreResourceImpl(info, StoreInfoOperations.getResource(info, pathToUse));
     }

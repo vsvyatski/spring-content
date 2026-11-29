@@ -25,6 +25,7 @@ public class EntityTests {
 
     private MockMvc mvc;
     private String url;
+    private String linkHref;
     private String linkRel;
     private ContentEntity entity;
     private CrudRepository<ContentEntity, Long> repository;
@@ -43,6 +44,10 @@ public class EntityTests {
 
     public void setUrl(String url) {
         this.url = url;
+    }
+
+    public void setLinkHref(String linkHref) {
+        this.linkHref = linkHref;
     }
 
     public void setLinkRel(String linkRel) {
@@ -80,7 +85,8 @@ public class EntityTests {
                     new StringReader(response.getContentAsString()));
             assertThat(halResponse.getLinksByRel(linkRel)).isNotNull();
             assertThat(halResponse.getLinksByRel(linkRel).size()).isEqualTo(1);
-            assertThat(halResponse.getLinksByRel(linkRel).get(0).getHref()).matches("http://localhost" + url);
+            String expectedHref = linkHref != null ? linkHref : url;
+            assertThat(halResponse.getLinksByRel(linkRel).get(0).getHref()).matches("http://localhost" + expectedHref);
         }
     }
 

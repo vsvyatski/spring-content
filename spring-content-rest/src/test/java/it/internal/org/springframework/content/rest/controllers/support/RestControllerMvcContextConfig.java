@@ -1,5 +1,6 @@
 package it.internal.org.springframework.content.rest.controllers.support;
 
+import internal.org.springframework.content.rest.support.EntityConfig;
 import internal.org.springframework.content.rest.support.EventListenerConfig;
 import internal.org.springframework.content.rest.support.StoreConfig;
 import org.springframework.content.rest.config.HypermediaConfiguration;
@@ -25,7 +26,7 @@ import java.lang.annotation.*;
 @WebAppConfiguration
 @ActiveProfiles("store")
 @ContextConfiguration(classes = {
-    StoreConfig.class, EventListenerConfig.class, DelegatingWebMvcConfiguration.class,
+    StoreConfig.class, EntityConfig.class, EventListenerConfig.class, DelegatingWebMvcConfiguration.class,
     RepositoryRestMvcConfiguration.class, RestConfiguration.class, HypermediaConfiguration.class
 })
 @NestedTestConfiguration(NestedTestConfiguration.EnclosingConfiguration.INHERIT)

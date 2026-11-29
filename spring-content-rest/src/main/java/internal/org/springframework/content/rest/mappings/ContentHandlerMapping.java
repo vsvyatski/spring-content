@@ -101,10 +101,10 @@ public class ContentHandlerMapping extends StoreAwareHandlerMapping {
                     String resolvedStoreLookupPath = ContentPropertyRequest.from(path[1], path[2], resolvedContentPropertyPath).getRequestURI();
 
                     if (entityResolvers.hasPropertyFor(resolvedStoreLookupPath)) {
-                        return super.lookupHandlerMethod(storeLookupPath, request);
+                        return super.lookupHandlerMethod(lookupPath, request);
                     }
                 } else if (this.getConfiguration().shortcutLinks() && !isExcludedShortcutContentPropertyRequest(request)) {
-                    return super.lookupHandlerMethod(storeLookupPath, request);
+                    return super.lookupHandlerMethod(lookupPath, request);
                 }
             }
         }

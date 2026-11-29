@@ -247,6 +247,10 @@ public class RestConfiguration implements InitializingBean {
         }
     }
 
+    public void ensureContentRestConfigured() {
+        applyContentRestConfigurers();
+    }
+
     private void applyContentRestConfigurers() {
         if (contentRestConfigurersApplied) {
             return;

@@ -14,10 +14,12 @@ import org.junit.jupiter.api.Nested;
 import org.junit.jupiter.api.Test;
 import org.junit.jupiter.api.extension.ExtendWith;
 import org.springframework.beans.factory.annotation.Autowired;
+import org.springframework.beans.factory.annotation.Value;
 import org.springframework.content.fs.config.EnableFileSystemStores;
 import org.springframework.content.fs.io.FileSystemResourceLoader;
 import org.springframework.content.rest.config.ContentRestConfigurer;
 import org.springframework.content.rest.config.RestConfiguration;
+import org.springframework.data.rest.webmvc.config.RepositoryRestConfigurer;
 import org.springframework.context.annotation.Bean;
 import org.springframework.context.annotation.Configuration;
 import org.springframework.data.jpa.repository.config.EnableJpaRepositories;
@@ -37,6 +39,7 @@ import org.springframework.web.servlet.config.annotation.DelegatingWebMvcConfigu
 
 import java.io.File;
 import java.io.StringReader;
+import java.net.URI;
 
 import static org.assertj.core.api.Assertions.assertThat;
 import static org.springframework.test.web.servlet.request.MockMvcRequestBuilders.get;
@@ -70,9 +73,20 @@ public class ShortcutExclusionsIT {
     public static class Config extends JpaInfrastructureConfig {
 
         @Bean
-        public ContentRestConfigurer contentRestConfigurer() {
+        ContentRestConfigurer contentRestConfigurer(
+            @Value("${spring.content.rest.it.base-uri:}") String contentBaseUri) {
+            return config -> {
+                config.shortcutExclusions().exclude("GET", MediaType.ALL);
+                if (org.springframework.util.StringUtils.hasText(contentBaseUri)) {
+                    config.setBaseUri(URI.create(contentBaseUri));
+                }
+            };
+        }
 
-            return config -> config.shortcutExclusions().exclude("GET", MediaType.ALL);
+        @Bean
+        RepositoryRestConfigurer repositoryRestConfigurer(
+            @Value("${spring.data.rest.it.base-path:/api}") String dataRestBasePath) {
+            return RepositoryRestConfigurer.withConfig((config, corsRegistry) -> config.setBasePath(dataRestBasePath));
         }
 
         @Bean

@@ -84,6 +84,7 @@ public class BaseUriIT {
                     testEntity3 = repo3.save(testEntity3);
                     this.setMvc(mvc);
                     this.setUrl("/api/jsonMappedContentEntities/" + testEntity3.id);
+                    this.setLinkHref(RestControllerItPaths.CONTENT_API + "/jsonMappedContentEntities/" + testEntity3.id);
                     this.setEntity(testEntity3);
                     this.setRepository(repo3);
                     this.setLinkRel("testEntity3");
