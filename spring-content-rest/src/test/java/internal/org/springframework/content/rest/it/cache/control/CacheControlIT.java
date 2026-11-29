@@ -14,14 +14,18 @@ import org.springframework.data.repository.CrudRepository;
 import org.springframework.data.rest.core.annotation.RepositoryRestResource;
 import org.springframework.http.MediaType;
 import org.springframework.test.context.junit.jupiter.SpringExtension;
+import org.springframework.transaction.annotation.Transactional;
 import org.springframework.web.context.WebApplicationContext;
 
 import java.io.ByteArrayInputStream;
+import java.util.UUID;
 
 import static io.restassured.module.mockmvc.RestAssuredMockMvc.given;
+import static org.assertj.core.api.Assertions.assertThat;
 
 @SpringBootTest(classes = Application.class, webEnvironment = WebEnvironment.RANDOM_PORT)
 @ExtendWith(SpringExtension.class)
+@Transactional
 public class CacheControlIT {
 
     @Autowired
@@ -43,11 +47,12 @@ public class CacheControlIT {
         entity = store.setContent(entity, new ByteArrayInputStream("some content".getBytes()));
         entity.setMimeType(MediaType.TEXT_PLAIN_VALUE);
         entity = repo.save(entity);
+        assertThat(entity.getContentId()).isNotNull();
 
         given()
             .accept(MediaType.TEXT_PLAIN_VALUE)
             .when()
-            .get("/uuidSingleContentEntitiesContent/" + entity.getId() + "/content")
+            .get("/uuidSingleContentEntities/" + entity.getId() + "/content")
             .then()
             .statusCode(200)
             .header("Cache-Control", "max-age=60");
@@ -60,8 +65,10 @@ public class CacheControlIT {
         entity = store.setContent(entity, new ByteArrayInputStream("some content".getBytes()));
         entity.setMimeType(MediaType.TEXT_PLAIN_VALUE);
         entity = repo.save(entity);
+        assertThat(entity.getContentId()).isNotNull();
 
         given()
+            .accept("application/hal+json")
             .when()
             .get("/uuidSingleContentEntities/" + entity.getId())
             .then()
@@ -73,7 +80,7 @@ public class CacheControlIT {
     public interface CacheControlRepository extends CrudRepository<UuidSingleContentEntity, Long> {
     }
 
-    @StoreRestResource(path = "uuidSingleContentEntitiesContent")
-    public interface CacheControlStore extends FileSystemContentStore<UuidSingleContentEntity, Long> {
+    @StoreRestResource(path = "uuidSingleContentEntities")
+    interface CacheControlStore extends FileSystemContentStore<UuidSingleContentEntity, UUID> {
     }
 }
