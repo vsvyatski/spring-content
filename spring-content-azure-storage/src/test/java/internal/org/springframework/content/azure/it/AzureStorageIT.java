@@ -413,7 +413,8 @@ public class AzureStorageIT {
                         @Test
                         void shouldNotHonorByteRanges() throws IOException {
                             // relies on REST-layer to serve byte range
-                            Resource r = store.getResource(entity, PropertyPath.from("content"), new GetResourceParams("5-10"));
+                            Resource r = Objects.requireNonNull(store.getResource(entity,
+                                PropertyPath.from("content"), new GetResourceParams("5-10")));
                             try (InputStream is = r.getInputStream()) {
                                 assertThat(IOUtils.toString(is, StandardCharsets.UTF_8)).isEqualTo("Hello Client-side World!");
                             }
