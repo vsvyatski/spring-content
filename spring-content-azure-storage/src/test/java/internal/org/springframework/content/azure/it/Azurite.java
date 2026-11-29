@@ -18,7 +18,7 @@ import java.io.Serializable;
 
 public class Azurite extends GenericContainer<Azurite> implements Serializable {
 
-    private static final String DOCKER_IMAGE_NAME = "mcr.microsoft.com/azure-storage/azurite:3.35.0";
+    private static final String DOCKER_IMAGE_NAME = "mcr.microsoft.com/azure-storage/azurite:3.37.0";
 
     // Default config as per Azurite docs
     private static final int BLOB_SERVICE_PORT = 10000;
