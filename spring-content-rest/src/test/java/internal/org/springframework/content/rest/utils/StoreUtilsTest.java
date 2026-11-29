@@ -11,6 +11,7 @@ import org.springframework.content.commons.store.Store;
 import org.springframework.content.commons.storeservice.StoreInfo;
 import org.springframework.content.rest.StoreRestResource;
 
+import java.net.URI;
 import java.util.UUID;
 
 import static org.assertj.core.api.Assertions.assertThat;
@@ -42,6 +43,34 @@ public class StoreUtilsTest {
 
     @StoreRestResource(path = "some-other-path")
     public interface ContentStoreWithAnotherPath extends ContentStore<UuidSingleContentEntity, UUID> {
+    }
+
+    @Nested
+    class ContentBaseUriPath {
+        @Test
+        void normalizesLeadingSlashAndTrailingSlash() {
+            assertThat(StoreUtils.contentBaseUriPath(URI.create("contentApi"))).isEqualTo("/contentApi");
+            assertThat(StoreUtils.contentBaseUriPath(URI.create("/contentApi/"))).isEqualTo("/contentApi");
+        }
+
+        @Test
+        void returnsEmptyWhenUnset() {
+            assertThat(StoreUtils.contentBaseUriPath(URI.create(""))).isEmpty();
+        }
+    }
+
+    @Nested
+    class StoreLookupPath {
+        @Test
+        void stripsNormalizedBaseUriPrefix() {
+            assertThat(StoreUtils.storeLookupPath("/contentApi/testStore/a.txt", URI.create("contentApi")))
+                .isEqualTo("/testStore/a.txt");
+        }
+
+        @Test
+        void returnsNullWhenPrefixDoesNotMatch() {
+            assertThat(StoreUtils.storeLookupPath("/testStore/a.txt", URI.create("/contentApi"))).isNull();
+        }
     }
 
     @Nested

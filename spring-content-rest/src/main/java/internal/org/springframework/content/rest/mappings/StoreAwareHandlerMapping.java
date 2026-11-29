@@ -1,6 +1,7 @@
 package internal.org.springframework.content.rest.mappings;
 
 import internal.org.springframework.content.rest.annotations.StoreAwareController;
+import internal.org.springframework.content.rest.utils.StoreUtils;
 import org.jspecify.annotations.NonNull;
 import org.springframework.content.rest.config.RestConfiguration;
 import org.springframework.util.Assert;
@@ -34,14 +35,13 @@ public class StoreAwareHandlerMapping extends RequestMappingHandlerMapping {
         if (info == null) {
             return null;
         }
-        String prefix = configuration.getBaseUri().toString();
+        String prefix = StoreUtils.contentBaseUriPath(configuration.getBaseUri());
         if (!StringUtils.hasText(prefix)) {
             return info;
         }
         PathPatternsRequestCondition pathPatterns = info.getPathPatternsCondition();
-        if (pathPatterns == null) {
-            return info;
-        }
+        Assert.state(pathPatterns != null,
+            () -> format("Cannot apply content base URI prefix %s without path patterns on %s", prefix, method));
         String[] augmentedPatterns = pathPatterns.getPatternValues().stream()
             .map(prefix::concat).toArray(String[]::new);
         return info.mutate().paths(augmentedPatterns).build();

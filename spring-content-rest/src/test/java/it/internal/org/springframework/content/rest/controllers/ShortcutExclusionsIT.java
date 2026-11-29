@@ -133,7 +133,7 @@ public class ShortcutExclusionsIT {
                     .readRepresentation(RestTestMediaTypes.APPLICATION_HAL_JSON_VALUE,
                         new StringReader(response.getContentAsString()));
                 assertThat(halResponse.getLinks().size()).isGreaterThan(2);
-                assertThat(halResponse.getLinksByRel("testEntity3")).isNotNull();
+                assertThat(halResponse.getLinksByRel("content")).isNotNull();
             }
         }
     }

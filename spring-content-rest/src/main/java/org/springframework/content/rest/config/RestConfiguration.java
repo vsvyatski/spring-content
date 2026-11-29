@@ -35,7 +35,9 @@ import org.springframework.data.repository.support.RepositoryInvokerFactory;
 import org.springframework.data.web.ProxyingHandlerMethodArgumentResolver;
 import org.springframework.http.HttpHeaders;
 import org.springframework.http.MediaType;
+import internal.org.springframework.content.rest.utils.StoreUtils;
 import org.springframework.util.Assert;
+import org.springframework.util.StringUtils;
 import org.springframework.web.method.support.HandlerMethodArgumentResolver;
 import org.springframework.web.servlet.config.annotation.WebMvcConfigurer;
 import org.springframework.web.servlet.mvc.method.annotation.RequestMappingHandlerMapping;
@@ -91,7 +93,12 @@ public class RestConfiguration implements InitializingBean {
     }
 
     public void setBaseUri(URI baseUri) {
-        this.baseUri = baseUri;
+        Assert.notNull(baseUri, "baseUri must not be null");
+        if (!StringUtils.hasText(baseUri.toString())) {
+            this.baseUri = NO_URI;
+            return;
+        }
+        this.baseUri = URI.create(StoreUtils.contentBaseUriPath(baseUri));
     }
 
     public boolean fullyQualifiedLinks() {

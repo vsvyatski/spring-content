@@ -50,23 +50,34 @@ public final class StoreUtils {
         return iface.getSimpleName().replace("Store", "");
     }
 
+    /**
+     * Normalized servlet path prefix for Spring Content REST ({@code /contentApi}), with a leading slash and no
+     * trailing slash; empty when the base URI is unset.
+     */
+    public static String contentBaseUriPath(URI baseUri) {
+        Assert.notNull(baseUri, "baseUri must not be null");
+        if (baseUri.isAbsolute()) {
+            throw new UnsupportedOperationException("Absolute BaseUri is not supported");
+        }
+        String uri = baseUri.toString();
+        if (!StringUtils.hasText(uri)) {
+            return "";
+        }
+        uri = trimTrailingCharacter(uri.trim(), '/');
+        return uri.startsWith("/") ? uri : "/".concat(uri);
+    }
+
     public static String storeLookupPath(String requestPath, URI baseUri) {
         Assert.notNull(requestPath, "requestPath must not be null");
         Assert.notNull(baseUri, "baseUri must not be null");
 
         requestPath = trimTrailingCharacter(requestPath, '/');
 
-        if (baseUri.isAbsolute()) {
-            throw new UnsupportedOperationException("Absolute BaseUri is not supported");
-        }
-
-        String uri = baseUri.toString();
-
+        String uri = contentBaseUriPath(baseUri);
         if (!StringUtils.hasText(uri)) {
             return requestPath;
         }
 
-        uri = uri.startsWith("/") ? uri : "/".concat(uri);
         return requestPath.startsWith(uri) ? requestPath.substring(uri.length()) : null;
     }
 }

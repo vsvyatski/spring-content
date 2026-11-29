@@ -10,6 +10,7 @@ import org.springframework.test.context.ActiveProfiles;
 import org.springframework.test.context.ContextConfiguration;
 import org.springframework.test.context.NestedTestConfiguration;
 import org.springframework.test.context.web.WebAppConfiguration;
+import org.springframework.transaction.annotation.Transactional;
 import org.springframework.web.servlet.config.annotation.DelegatingWebMvcConfiguration;
 
 import java.lang.annotation.*;
@@ -17,9 +18,12 @@ import java.lang.annotation.*;
 /**
  * Controller harness MVC slice. {@link StoreConfig} defaults to {@link RestControllerItPaths#CONTENT_API} and
  * {@link RestControllerItPaths#DATA_REST}. Marker subclasses such as {@link BaseUriContentTests} name path layout only.
+ * {@link Transactional} applies to nested JUnit test classes that inherit this harness (outer {@code *IT}
+ * {@link Transactional} does not).
  *
  * @author Vladimir Svyatski
  */
+@Transactional
 @Target(ElementType.TYPE)
 @Retention(RetentionPolicy.RUNTIME)
 @Documented
