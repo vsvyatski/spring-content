@@ -147,13 +147,13 @@ public class DefaultS3StoreImpl<S, SID extends Serializable> implements ContentS
     }
 
     protected Resource getResourceInternal(S3ObjectId id, GetResourceParams params) {
-        String bucket = id.getBucket();
+        String bucket = id.bucket();
 
         String location;
         if (placementService.canConvert(S3ObjectId.class, String.class)) {
             location = placementService.convert(id, String.class);
         } else {
-            Object objectId = id.getKey();
+            Object objectId = id.key();
             location = placementService.convert(objectId, String.class);
         }
         assert location != null;
@@ -169,7 +169,6 @@ public class DefaultS3StoreImpl<S, SID extends Serializable> implements ContentS
             S3Client tenantClient = clientProvider.getS3Client();
             if (tenantClient != null) {
                 SimpleStorageProtocolResolver s3Protocol = new SimpleStorageProtocolResolver(tenantClient);
-                s3Protocol.afterPropertiesSet();
 
                 DefaultResourceLoader tenantLoader = new DefaultResourceLoader();
                 tenantLoader.addProtocolResolver(s3Protocol);
@@ -181,7 +180,10 @@ public class DefaultS3StoreImpl<S, SID extends Serializable> implements ContentS
 
         Resource resource = loaderToUse.getResource(location);
         S3StoreResource s3Resource = new S3StoreResource(clientToUse, bucket, resource);
-        s3Resource.setRange(params.range());
+        String range = params.range();
+        if (range != null) {
+            s3Resource.setRange(range);
+        }
         return s3Resource;
     }
 

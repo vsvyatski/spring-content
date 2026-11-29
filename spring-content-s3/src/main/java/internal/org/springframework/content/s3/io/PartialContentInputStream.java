@@ -141,7 +141,7 @@ class PartialContentInputStream extends InputStream {
             this.currentPosition += readBytes;
             return readBytes;
         } else {
-            // Outside of the range; fill the necessary part of the buffer with NUL bytes
+            // Outside the range; fill the necessary part of the buffer with NUL bytes
             Arrays.fill(buffer, off, off + positionState.intLength(), (byte) 0);
             this.currentPosition = positionState.endPosition();
             return positionState.intLength();

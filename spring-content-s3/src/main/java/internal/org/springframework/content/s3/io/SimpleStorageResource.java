@@ -1,5 +1,6 @@
 package internal.org.springframework.content.s3.io;
 
+import org.jspecify.annotations.NonNull;
 import org.springframework.content.commons.io.RangeableResource;
 import org.springframework.core.io.AbstractResource;
 import org.springframework.core.io.WritableResource;
@@ -58,7 +59,6 @@ public class SimpleStorageResource extends AbstractResource implements WritableR
 
     public SimpleStorageResource(S3Client amazonS3, String bucketName, String objectName,
                                  TaskExecutor taskExecutor, String versionId, String contentType) {
-//        this.amazonS3 = AmazonS3ProxyFactory.createProxy(amazonS3);
         this.amazonS3 = amazonS3;
         this.bucketName = bucketName;
         this.objectName = objectName;
@@ -68,14 +68,11 @@ public class SimpleStorageResource extends AbstractResource implements WritableR
     }
 
     @Override
-    public String getDescription() {
+    public @NonNull String getDescription() {
         StringBuilder builder = new StringBuilder("Amazon s3 resource [bucket='");
-        builder.append(this.bucketName);
-        builder.append("' and object='");
-        builder.append(this.objectName);
+        builder.append(this.bucketName).append("' and object='").append(this.objectName);
         if (this.versionId != null) {
-            builder.append("' and versionId='");
-            builder.append(this.versionId);
+            builder.append("' and versionId='").append(this.versionId);
         }
         builder.append("']");
         return builder.toString();
@@ -90,23 +87,13 @@ public class SimpleStorageResource extends AbstractResource implements WritableR
         this.contentType = contentType;
     }
 
-    /**
-     * Determine the Content-Type value of the resource as saved in object storage.
-     *
-     * @return Content-Type value of the resource
-     * @throws IOException
-     */
-    public String contentType() throws IOException {
-        return getRequiredObjectMetadata().contentType();
-    }
-
     @Override
     public void setRange(String range) {
         this.range = range;
     }
 
     @Override
-    public InputStream getInputStream() throws IOException {
+    public @NonNull InputStream getInputStream() throws IOException {
         GetObjectRequest.Builder getObjectRequestBuilder = GetObjectRequest.builder()
             .bucket(this.bucketName).key(this.objectName);
         if (this.versionId != null) {
@@ -158,27 +145,24 @@ public class SimpleStorageResource extends AbstractResource implements WritableR
     }
 
     @Override
-    public URL getURL() {
+    public @NonNull URL getURL() {
         return this.amazonS3.utilities().getUrl(GetUrlRequest.builder()
             .bucket(this.bucketName).key(this.objectName).build());
     }
 
     @Override
-    public File getFile() throws IOException {
-        throw new UnsupportedOperationException(
-            "Amazon S3 resource can not be resolved to java.io.File objects.Use "
-                + "getInputStream() to retrieve the contents of the object!");
+    public @NonNull File getFile() {
+        throw new UnsupportedOperationException("Amazon S3 resource can not be resolved to java.io.File objects. "
+            + "Use getInputStream() to retrieve the contents of the object!");
     }
 
     private HeadObjectResponse getRequiredObjectMetadata() throws FileNotFoundException {
         HeadObjectResponse metadata = getObjectMetadata();
         if (metadata == null) {
             StringBuilder builder = new StringBuilder().append("Resource with bucket='")
-                .append(this.bucketName).append("' and objectName='")
-                .append(this.objectName);
+                .append(this.bucketName).append("' and objectName='").append(this.objectName);
             if (this.versionId != null) {
-                builder.append("' and versionId='");
-                builder.append(this.versionId);
+                builder.append("' and versionId='").append(this.versionId);
             }
             builder.append("' not found!");
 
@@ -188,20 +172,14 @@ public class SimpleStorageResource extends AbstractResource implements WritableR
     }
 
     @Override
-    public boolean isWritable() {
-        return true;
-    }
-
-    @Override
-    public OutputStream getOutputStream() throws IOException {
+    public @NonNull OutputStream getOutputStream() {
         return new SimpleStorageOutputStream();
     }
 
     @Override
-    public SimpleStorageResource createRelative(String relativePath) throws IOException {
+    public @NonNull SimpleStorageResource createRelative(@NonNull String relativePath) {
         String relativeKey = this.objectName + "/" + relativePath;
-        return new SimpleStorageResource(this.amazonS3, this.bucketName, relativeKey,
-            this.taskExecutor);
+        return new SimpleStorageResource(this.amazonS3, this.bucketName, relativeKey, this.taskExecutor);
     }
 
     private HeadObjectResponse getObjectMetadata() {
@@ -212,8 +190,7 @@ public class SimpleStorageResource extends AbstractResource implements WritableR
                 if (this.versionId != null) {
                     headObjectRequestBuilder.versionId(this.versionId);
                 }
-                this.objectMetadata = this.amazonS3
-                    .headObject(headObjectRequestBuilder.build());
+                this.objectMetadata = this.amazonS3.headObject(headObjectRequestBuilder.build());
             } catch (S3Exception e) {
                 // Catch 404 (object not found) and 301 (bucket not found, moved
                 // permanently)
@@ -229,14 +206,13 @@ public class SimpleStorageResource extends AbstractResource implements WritableR
 
     private class SimpleStorageOutputStream extends OutputStream {
 
-        // The minimum size for a multi part is 5 MB, hence the buffer size of 5 MB
+        // The minimum size for a multipart is 5 MB, hence the buffer size of 5 MB
         private static final int BUFFER_SIZE = 1024 * 1024 * 5;
 
         private final Object monitor = new Object();
 
         private final CompletionService<CompletedPart> completionService;
 
-        @SuppressWarnings("FieldMayBeFinal")
         private FastByteArrayOutputStream currentOutputStream = new FastByteArrayOutputStream();
 
         private int partNumberCounter = 1;
@@ -377,7 +353,7 @@ public class SimpleStorageResource extends AbstractResource implements WritableR
             return result;
         }
 
-        private final class UploadPartResultCallable implements Callable<CompletedPart> {
+        private static final class UploadPartResultCallable implements Callable<CompletedPart> {
 
             private final S3Client amazonS3;
 
@@ -391,7 +367,6 @@ public class SimpleStorageResource extends AbstractResource implements WritableR
 
             private final String uploadId;
 
-            @SuppressWarnings("FieldMayBeFinal")
             private byte[] content;
 
             private UploadPartResultCallable(S3Client amazon, byte[] content,
@@ -407,7 +382,7 @@ public class SimpleStorageResource extends AbstractResource implements WritableR
             }
 
             @Override
-            public CompletedPart call() throws Exception {
+            public CompletedPart call() {
                 try {
                     final UploadPartResponse uploadPartResponse = this.amazonS3
                         .uploadPart(

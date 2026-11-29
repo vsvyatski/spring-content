@@ -1,5 +1,7 @@
 package internal.org.springframework.content.s3.io;
 
+import org.jspecify.annotations.NullMarked;
+import org.jspecify.annotations.Nullable;
 import org.springframework.content.commons.io.DeletableResource;
 import org.springframework.content.commons.io.RangeableResource;
 import org.springframework.core.io.Resource;
@@ -15,11 +17,12 @@ import java.io.OutputStream;
 import java.net.URI;
 import java.net.URL;
 
+@NullMarked
 public class S3StoreResource implements WritableResource, DeletableResource, RangeableResource {
 
-    private S3Client client;
-    private Resource delegate;
-    private String bucket;
+    private final S3Client client;
+    private final Resource delegate;
+    private final String bucket;
 
     public S3StoreResource(S3Client client, String bucket, Resource delegate) {
         Assert.notNull(client, "client must be specified");
@@ -80,7 +83,7 @@ public class S3StoreResource implements WritableResource, DeletableResource, Ran
     }
 
     @Override
-    public String getFilename() {
+    public @Nullable String getFilename() {
         return delegate.getFilename();
     }
 
@@ -98,8 +101,7 @@ public class S3StoreResource implements WritableResource, DeletableResource, Ran
     public void delete() {
         if (delegate.exists()) {
             DeleteObjectRequest deleteObjectRequest = DeleteObjectRequest.builder()
-                .bucket(bucket)
-                .key(delegate.getFilename())
+                .bucket(bucket).key(delegate.getFilename())
                 .build();
 
             client.deleteObject(deleteObjectRequest);
@@ -130,18 +132,5 @@ public class S3StoreResource implements WritableResource, DeletableResource, Ran
         if (delegate instanceof SimpleStorageResource) {
             ((SimpleStorageResource) delegate).setContentType(contentType);
         }
-    }
-
-    /**
-     * Determine the Content-Type value of the resource as saved in object storage.
-     *
-     * @return Content-Type value of the resource
-     * @throws IOException
-     */
-    public String contentType() throws IOException {
-        if (delegate instanceof SimpleStorageResource) {
-            return ((SimpleStorageResource) delegate).contentType();
-        }
-        return null;
     }
 }

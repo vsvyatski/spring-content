@@ -51,6 +51,12 @@ public class EnableS3StoresTest {
     }
 
     @Configuration
+    @EnableS3Stores(basePackageClasses = SingleContentS3Store.class)
+    @Import(InfrastructureConfig.class)
+    public static class BasePackageClassesConfig {
+    }
+
+    @Configuration
     @EnableS3Stores(basePackages = TestSupportPackages.S3)
     @Import(InfrastructureConfig.class)
     public static class ConverterConfig {
@@ -184,6 +190,21 @@ public class EnableS3StoresTest {
                 assertThat(r).isInstanceOf(S3StoreResource.class);
                 assertThat(((S3StoreResource) r).getClient()).isEqualTo(client);
             }
+        }
+    }
+
+    @Nested
+    @DisplayName("Enable S3 Stores annotation attributes")
+    class EnableS3StoresAnnotation {
+        @Test
+        void shouldExposeBasePackageClassesAndStoreFactoryBeanClass() {
+            EnableS3Stores byClass = BasePackageClassesConfig.class.getAnnotation(EnableS3Stores.class);
+            assertThat(byClass.basePackageClasses()).containsExactly(SingleContentS3Store.class);
+            assertThat(byClass.storeFactoryBeanClass()).isEqualTo(S3StoreFactoryBean.class);
+
+            EnableS3Stores byPackage = TestConfig.class.getAnnotation(EnableS3Stores.class);
+            assertThat(byPackage.basePackageClasses()).isEmpty();
+            assertThat(byPackage.storeFactoryBeanClass()).isEqualTo(S3StoreFactoryBean.class);
         }
     }
 }

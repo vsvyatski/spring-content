@@ -95,9 +95,9 @@ public class DefaultReactiveS3StoreImpl<S, SID extends Serializable> implements 
         S3ObjectId s3ObjectId = getS3ObjectId(entity, path, property);
 
         PutObjectRequest.Builder requestBuilder = PutObjectRequest.builder()
-            .bucket(s3ObjectId.getBucket())
+            .bucket(s3ObjectId.bucket())
             .contentLength(contentLen)
-            .key(s3ObjectId.getKey());
+            .key(s3ObjectId.key());
 
         Object mimeType = property.getMimeType(entity);
         if (mimeType != null) {
@@ -112,9 +112,9 @@ public class DefaultReactiveS3StoreImpl<S, SID extends Serializable> implements 
         return Mono.fromFuture(future)
             .map((response) -> {
                 try {
-                    property.setContentId(entity, s3ObjectId.getKey(), null);
+                    property.setContentId(entity, s3ObjectId.key(), null);
                 } catch (Exception e) {
-                    logger.error("Error setting content id " + s3ObjectId.getKey(), e);
+                    logger.error("Error setting content id " + s3ObjectId.key(), e);
                     throw e;
                 }
                 try {
@@ -143,8 +143,8 @@ public class DefaultReactiveS3StoreImpl<S, SID extends Serializable> implements 
 
         S3ObjectId s3ObjectId = getS3ObjectId(entity, path, property);
         GetObjectRequest request = GetObjectRequest.builder()
-            .bucket(s3ObjectId.getBucket())
-            .key(s3ObjectId.getKey())
+            .bucket(s3ObjectId.bucket())
+            .key(s3ObjectId.key())
             .build();
 
         CompletableFuture<ResponsePublisher<GetObjectResponse>> responseFuture =
@@ -172,8 +172,8 @@ public class DefaultReactiveS3StoreImpl<S, SID extends Serializable> implements 
         S3ObjectId s3ObjectId = getS3ObjectId(entity, propertyPath, property);
 
         DeleteObjectRequest deleteRequest = DeleteObjectRequest.builder()
-            .bucket(s3ObjectId.getBucket())
-            .key(s3ObjectId.getKey())
+            .bucket(s3ObjectId.bucket())
+            .key(s3ObjectId.key())
             .build();
 
         CompletableFuture<DeleteObjectResponse> future = asyncClient.deleteObject(deleteRequest);

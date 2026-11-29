@@ -71,7 +71,6 @@ public class S3StoreFactoryBean extends AbstractStoreFactoryBean {
     @Override
     protected Object getContentStoreImpl() {
         SimpleStorageProtocolResolver s3Protocol = new SimpleStorageProtocolResolver(client);
-        s3Protocol.afterPropertiesSet();
 
         DefaultResourceLoader loader = new DefaultResourceLoader();
         loader.addProtocolResolver(s3Protocol);

@@ -61,7 +61,6 @@ public class DefaultS3StoreImplTest {
     private InputStream result;
     private Exception e;
 
-    @SuppressWarnings("DataFlowIssue")
     private static S3ObjectId objectIdWithNullBucket(String key) {
         return new S3ObjectId(null, key);
     }
@@ -144,7 +143,6 @@ public class DefaultS3StoreImplTest {
                         placementService.addConverter(String.class, String.class, source -> "/some/object/id");
 
                         SimpleStorageProtocolResolver s3Protocol = new SimpleStorageProtocolResolver(client);
-                        s3Protocol.afterPropertiesSet();
                         loader = new DefaultResourceLoader();
                         ((DefaultResourceLoader) loader).addProtocolResolver(s3Protocol);
 
@@ -198,7 +196,6 @@ public class DefaultS3StoreImplTest {
                                         entity -> new S3ObjectId(entity.customer(), entity.objectId()));
 
                                     SimpleStorageProtocolResolver s3Protocol = new SimpleStorageProtocolResolver(client);
-                                    s3Protocol.afterPropertiesSet();
                                     loader = new DefaultResourceLoader();
                                     ((DefaultResourceLoader) loader).addProtocolResolver(s3Protocol);
 
@@ -345,10 +342,9 @@ public class DefaultS3StoreImplTest {
                                 placementService = new PlacementServiceImpl();
                                 S3StoreConfiguration.addDefaultS3ObjectIdConverters(placementService, defaultBucket);
                                 placementService.addConverter(S3ObjectId.class, String.class,
-                                    source -> "/" + source.getKey().replace("-", "/"));
+                                    source -> "/" + source.key().replace("-", "/"));
 
                                 SimpleStorageProtocolResolver s3Protocol = new SimpleStorageProtocolResolver(client);
-                                s3Protocol.afterPropertiesSet();
                                 loader = new DefaultResourceLoader();
                                 ((DefaultResourceLoader) loader).addProtocolResolver(s3Protocol);
 
@@ -395,7 +391,6 @@ public class DefaultS3StoreImplTest {
                                 S3StoreConfiguration.addDefaultS3ObjectIdConverters(placementService, defaultBucket);
 
                                 SimpleStorageProtocolResolver s3Protocol = new SimpleStorageProtocolResolver(client);
-                                s3Protocol.afterPropertiesSet();
                                 loader = new DefaultResourceLoader();
                                 ((DefaultResourceLoader) loader).addProtocolResolver(s3Protocol);
 
@@ -486,7 +481,6 @@ public class DefaultS3StoreImplTest {
                                     source -> new S3ObjectId("custom-bucket", "custom-object-id"));
 
                                 SimpleStorageProtocolResolver s3Protocol = new SimpleStorageProtocolResolver(client);
-                                s3Protocol.afterPropertiesSet();
                                 loader = new DefaultResourceLoader();
                                 ((DefaultResourceLoader) loader).addProtocolResolver(s3Protocol);
 
@@ -590,10 +584,9 @@ public class DefaultS3StoreImplTest {
                                 placementService = new PlacementServiceImpl();
                                 S3StoreConfiguration.addDefaultS3ObjectIdConverters(placementService, defaultBucket);
                                 placementService.addConverter(S3ObjectId.class, String.class,
-                                    source -> "/" + source.getKey().replace("-", "/"));
+                                    source -> "/" + source.key().replace("-", "/"));
 
                                 SimpleStorageProtocolResolver s3Protocol = new SimpleStorageProtocolResolver(client);
-                                s3Protocol.afterPropertiesSet();
                                 loader = new DefaultResourceLoader();
                                 ((DefaultResourceLoader) loader).addProtocolResolver(s3Protocol);
 
@@ -640,7 +633,6 @@ public class DefaultS3StoreImplTest {
                                 S3StoreConfiguration.addDefaultS3ObjectIdConverters(placementService, defaultBucket);
 
                                 SimpleStorageProtocolResolver s3Protocol = new SimpleStorageProtocolResolver(client);
-                                s3Protocol.afterPropertiesSet();
                                 loader = new DefaultResourceLoader();
                                 ((DefaultResourceLoader) loader).addProtocolResolver(s3Protocol);
 
@@ -738,7 +730,6 @@ public class DefaultS3StoreImplTest {
                                 placementService.addConverter(new NonMatchingBucketEntityContentPropertyInfoConverter());
 
                                 SimpleStorageProtocolResolver s3Protocol = new SimpleStorageProtocolResolver(client);
-                                s3Protocol.afterPropertiesSet();
                                 loader = new DefaultResourceLoader();
                                 ((DefaultResourceLoader) loader).addProtocolResolver(s3Protocol);
 

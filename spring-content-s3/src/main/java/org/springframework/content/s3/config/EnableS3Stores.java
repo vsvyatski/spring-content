@@ -45,7 +45,7 @@ public @interface EnableS3Stores {
 
     /**
      * Returns the {@link FactoryBean} class to be used for each store instance.
-     * Defaults to {@link S3StoreFactoryBean}.
+     * Defaults to {@link S3StoreFactoryBean}. Consumed by the S3 store registrar at context bootstrap.
      *
      * @return s3 store factory bean
      */
