@@ -33,6 +33,7 @@ import java.io.IOException;
 import java.io.InputStream;
 import java.io.OutputStream;
 import java.nio.charset.StandardCharsets;
+import java.util.Objects;
 
 import static org.assertj.core.api.Assertions.assertThat;
 
@@ -161,7 +162,7 @@ public class MongoStoreIT {
                         assertThat(genericResource.exists()).isTrue();
 
                         try (InputStream expected = TestSupportData.sampleTextStream()) {
-                            try (InputStream actual = genericResource.getInputStream()) {
+                            try (InputStream actual = Objects.requireNonNull(genericResource).getInputStream()) {
                                 boolean matches = IOUtils.contentEquals(expected, actual);
                                 assertThat(matches).isTrue();
                             }
@@ -212,7 +213,7 @@ public class MongoStoreIT {
                         assertThat(genericResource.exists()).isTrue();
 
                         try (InputStream expected = TestSupportData.sampleUpdatedTextStream()) {
-                            try (InputStream actual = genericResource.getInputStream()) {
+                            try (InputStream actual = Objects.requireNonNull(genericResource).getInputStream()) {
                                 assertThat(IOUtils.contentEquals(expected, actual)).isTrue();
                             }
                         }
@@ -381,7 +382,8 @@ public class MongoStoreIT {
                         @Test
                         void shouldNotHonorByteRanges() throws IOException {
                             // relies on REST-layer to serve byte range
-                            Resource r = store.getResource(entity, PropertyPath.from("content"), new GetResourceParams("5-10"));
+                            Resource r = Objects.requireNonNull(store.getResource(entity, PropertyPath.from("content"),
+                                new GetResourceParams("5-10")));
                             try (InputStream is = r.getInputStream()) {
                                 assertThat(IOUtils.toString(is, StandardCharsets.UTF_8)).isEqualTo("Hello Client-side World!");
                             }
@@ -587,13 +589,14 @@ public class MongoStoreIT {
             @Test
             void shouldBeAbleToStoreNewContent() {
                 // content
-                try (InputStream content = store.getContent(entity)) {
+                try (InputStream content = Objects.requireNonNull(store.getContent(entity))) {
                     assertThat(IOUtils.contentEquals(TestSupportData.sampleTextStream(), content)).isTrue();
                 } catch (IOException ignored) {
                 }
 
                 //rendition
-                try (InputStream content = store.getContent(entity, PropertyPath.from("rendition"))) {
+                try (InputStream content = Objects.requireNonNull(
+                    store.getContent(entity, PropertyPath.from("rendition")))) {
                     assertThat(IOUtils.contentEquals(TestSupportData.sampleTextStream(), content)).isTrue();
                 } catch (IOException ignored) {
                 }
@@ -650,13 +653,14 @@ public class MongoStoreIT {
             @Test
             void shouldHaveUpdatedContent() throws IOException {
                 //content
-                try (InputStream content = store.getContent(entity)) {
+                try (InputStream content = Objects.requireNonNull(store.getContent(entity))) {
                     boolean matches = IOUtils.contentEquals(TestSupportData.sampleUpdatedTextStream(), content);
                     assertThat(matches).isTrue();
                 }
 
                 //rendition
-                try (InputStream content = store.getContent(entity, PropertyPath.from("rendition"))) {
+                try (InputStream content = Objects.requireNonNull(
+                    store.getContent(entity, PropertyPath.from("rendition")))) {
                     boolean matches = IOUtils.contentEquals(TestSupportData.sampleUpdatedTextStream(), content);
                     assertThat(matches).isTrue();
                 }
@@ -698,13 +702,14 @@ public class MongoStoreIT {
             @Test
             void shouldStoreOnlyNewContent() throws IOException {
                 //content
-                try (InputStream content = store.getContent(entity)) {
+                try (InputStream content = Objects.requireNonNull(store.getContent(entity))) {
                     boolean matches = IOUtils.contentEquals(TestSupportData.samplePartialUpdateStream(), content);
                     assertThat(matches).isTrue();
                 }
 
                 //rendition
-                try (InputStream content = store.getContent(entity, PropertyPath.from("rendition"))) {
+                try (InputStream content = Objects.requireNonNull(
+                    store.getContent(entity, PropertyPath.from("rendition")))) {
                     boolean matches = IOUtils.contentEquals(TestSupportData.samplePartialUpdateStream(), content);
                     assertThat(matches).isTrue();
                 }
@@ -748,7 +753,7 @@ public class MongoStoreIT {
                 store.setContent(entity, PropertyPath.from("content"), TestSupportData.sampleUpdatedTextStream(), new SetContentParams(-1, true, SetContentParams.ContentDisposition.CreateNew));
                 entity = repo.save(entity);
 
-                try (InputStream content = store.getContent(entity)) {
+                try (InputStream content = Objects.requireNonNull(store.getContent(entity))) {
                     boolean matches = IOUtils.contentEquals(TestSupportData.sampleUpdatedTextStream(), content);
                     assertThat(matches).isTrue();
                 }
@@ -801,9 +806,7 @@ public class MongoStoreIT {
             @Test
             void shouldHaveNoContent() throws IOException {
                 //content
-                try (InputStream content = store.getContent(entity)) {
-                    NullableAssertions.assertNull(content);
-                }
+                NullableAssertions.assertNull(store.getContent(entity));
 
                 assertThat(entity.getContentId()).isNull();
                 assertThat(entity.getContentLen()).isNull();
@@ -811,9 +814,7 @@ public class MongoStoreIT {
                 assertThat(gridFsTemplate.getResource(resourceLocation).exists()).isFalse();
 
                 //rendition
-                try (InputStream content = store.getContent(entity, PropertyPath.from("rendition"))) {
-                    NullableAssertions.assertNull(content);
-                }
+                NullableAssertions.assertNull(store.getContent(entity, PropertyPath.from("rendition")));
 
                 assertThat(entity.getRenditionId()).isNull();
                 assertThat(entity.getRenditionLen()).isNull();
@@ -857,9 +858,7 @@ public class MongoStoreIT {
             @Test
             void shouldHaveNoContent() throws IOException {
                 //content
-                try (InputStream content = store.getContent(entity)) {
-                    NullableAssertions.assertNull(content);
-                }
+                NullableAssertions.assertNull(store.getContent(entity));
 
                 assertThat(entity.getContentId()).isNull();
                 assertThat(entity.getContentLen()).isNull();
