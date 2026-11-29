@@ -51,7 +51,7 @@ public class JpaVersioningServiceImpl implements VersioningService {
         return candidate;
     }
 
-    protected Object getId(Object entity) {
+    private Object getId(Object entity) {
         Object id = BeanUtils.getAnnotatedValue(entity, Id.class);
         if (id == null) {
             id = BeanUtils.getAnnotatedValue(entity, org.springframework.data.annotation.Id.class);

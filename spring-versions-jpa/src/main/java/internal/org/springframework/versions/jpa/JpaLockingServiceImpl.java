@@ -1,8 +1,6 @@
 package internal.org.springframework.versions.jpa;
 
 import internal.org.springframework.versions.LockingService;
-import org.apache.commons.logging.Log;
-import org.apache.commons.logging.LogFactory;
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.dao.DuplicateKeyException;
 import org.springframework.dao.IncorrectResultSizeDataAccessException;
@@ -13,13 +11,12 @@ import org.springframework.stereotype.Service;
 import javax.security.auth.Subject;
 import java.security.Principal;
 import java.util.List;
+import java.util.Objects;
 
 @Service
 public class JpaLockingServiceImpl implements LockingService {
 
-    private static Log logger = LogFactory.getLog(JpaLockingServiceImpl.class);
-
-    private JdbcTemplate template;
+    private final JdbcTemplate template;
 
     @Autowired
     public JpaLockingServiceImpl(JdbcTemplate template) {
@@ -33,15 +30,15 @@ public class JpaLockingServiceImpl implements LockingService {
         }
 
         String sql = "SELECT count(lock_owner) from locks where entity_id = ?  and lock_owner = ?";
-        Integer rc = template.queryForObject(sql, Integer.class, entityId.toString(), principal.getName());
-        if (rc == 1) {
+        Integer existing = template.queryForObject(sql, Integer.class, entityId.toString(), principal.getName());
+        if (Objects.equals(existing, 1)) {
             return true;
         }
 
         try {
             sql = "INSERT INTO locks (entity_id, lock_owner) VALUES (?,?)";
-            rc = template.update(sql, entityId.toString(), principal.getName());
-            return (rc == 1);
+            int inserted = template.update(sql, entityId.toString(), principal.getName());
+            return inserted == 1;
         } catch (DuplicateKeyException e) {
             return false;
         }

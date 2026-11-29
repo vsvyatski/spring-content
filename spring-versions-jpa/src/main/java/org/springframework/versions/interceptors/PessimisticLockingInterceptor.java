@@ -16,8 +16,8 @@ public class PessimisticLockingInterceptor implements MethodInterceptor {
 
     private static final ReflectionUtils.AnnotationFieldFilter ID_FILTER = new ReflectionUtils.AnnotationFieldFilter(Id.class);
     private static final ReflectionUtils.AnnotationFieldFilter DATA_ID_FILTER = new ReflectionUtils.AnnotationFieldFilter(org.springframework.data.annotation.Id.class);
-    private LockingService locker;
-    private AuthenticationFacade auth;
+    private final LockingService locker;
+    private final AuthenticationFacade auth;
 
     public PessimisticLockingInterceptor(LockingService locker, AuthenticationFacade auth) {
         Assert.notNull(locker, "locker cannot be null");
@@ -31,14 +31,18 @@ public class PessimisticLockingInterceptor implements MethodInterceptor {
 
         LockParticipant participant = invocation.getMethod().getAnnotation(LockParticipant.class);
         if (participant != null) {
-            return invokeWithIntecept(invocation);
+            return invokeWithIntercept(invocation);
         }
 
         return invocation.proceed();
     }
 
-    private Object invokeWithIntecept(MethodInvocation invocation) throws Throwable {
-        Object entity = invocation.getArguments()[0];
+    private Object invokeWithIntercept(MethodInvocation invocation) throws Throwable {
+        Object[] arguments = invocation.getArguments();
+        if (arguments.length == 0 || arguments[0] == null) {
+            return invocation.proceed();
+        }
+        Object entity = arguments[0];
         Field idField = ReflectionUtils.findField(entity.getClass(), ID_FILTER);
         if (idField == null) {
             idField = ReflectionUtils.findField(entity.getClass(), DATA_ID_FILTER);

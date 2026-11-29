@@ -5,7 +5,7 @@ import org.springframework.data.jpa.repository.support.JpaEntityInformationSuppo
 import org.springframework.data.repository.core.EntityInformation;
 
 public class EntityInformationFacade {
-    public EntityInformation getEntityInformation(Class<?> entityClass, EntityManager em) {
+    public <T> EntityInformation<T, ?> getEntityInformation(Class<T> entityClass, EntityManager em) {
         return JpaEntityInformationSupport.getEntityInformation(entityClass, em);
     }
 }

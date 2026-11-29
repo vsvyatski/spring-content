@@ -395,14 +395,14 @@ public class LockingAndVersioningRepositoryImpl<T> implements LockingAndVersioni
         q.executeUpdate();
     }
 
-    protected <E> boolean isNotHead(E entity) {
+    private <E> boolean isNotHead(E entity) {
         if (!BeanUtils.hasAnnotatedField(entity, SuccessorId.class)) {
             return true;
         }
         return BeanUtils.getAnnotatedValue(entity, SuccessorId.class) != null;
     }
 
-    protected <E extends T> boolean isAncestralRoot(E entity) {
+    private <E extends T> boolean isAncestralRoot(E entity) {
         if (BeanUtils.hasAnnotatedField(entity, AncestorRootId.class)) {
             return BeanUtils.getAnnotatedValue(entity, AncestorRootId.class) == null;
         }
@@ -426,18 +426,14 @@ public class LockingAndVersioningRepositoryImpl<T> implements LockingAndVersioni
 
     @Override
     public <S extends T> S findWorkingCopy(S entity) {
-
         String sql = "select f1 FROM ${entityClass} f1 inner join ${entityClass} f2 on f1.${ancestorId} = f2.${id} and f2.${successorId} IS NULL where f1.${ancestorRootId} = :id";
-
-        Map<String, String> attributes = getAttributeMap(entity.getClass());
-        StringSubstitutor sub = new StringSubstitutor(attributes);
-        sql = sub.replace(sql);
-
         @SuppressWarnings("unchecked")
         Class<S> entityType = (Class<S>) entity.getClass();
-        TypedQuery<S> q = em.createQuery(sql, entityType);
 
-        q.setParameter("id", getAncestralRootId(entity));
+        StringSubstitutor sub = new StringSubstitutor(getAttributeMap(entityType));
+        sql = sub.replace(sql);
+
+        TypedQuery<S> q = em.createQuery(sql, entityType).setParameter("id", getAncestralRootId(entity));
 
         try {
             return q.getSingleResult();
@@ -491,15 +487,15 @@ public class LockingAndVersioningRepositoryImpl<T> implements LockingAndVersioni
         return ancestorRootIdField.getName();
     }
 
-    protected <E> Object getAncestralRootId(E entity) {
+    private <E> Object getAncestralRootId(E entity) {
         return BeanUtils.getAnnotatedValue(entity, AncestorRootId.class);
     }
 
-    protected <E> Object getAncestorId(E entity) {
+    private <E> Object getAncestorId(E entity) {
         return BeanUtils.getAnnotatedValue(entity, AncestorId.class);
     }
 
-    protected <E> Object getId(E entity) {
+    private <E> Object getId(E entity) {
         Object id = BeanUtils.getAnnotatedValue(entity, Id.class);
         if (id == null) {
             id = BeanUtils.getAnnotatedValue(entity, org.springframework.data.annotation.Id.class);
@@ -547,7 +543,7 @@ public class LockingAndVersioningRepositoryImpl<T> implements LockingAndVersioni
     }
 
     @SuppressWarnings("unchecked")
-    protected EntityInformation<T, ?> getEntityInformation(Class<?> entityClass) {
+    private EntityInformation<T, ?> getEntityInformation(Class<?> entityClass) {
         EntityInformation<T, ?> entityInformation = this.entityInformationMap.get(entityClass);
         if (entityInformation == null) {
             entityInformation = (EntityInformation<T, ?>) this.entityInfo.getEntityInformation(entityClass, em);

@@ -5,5 +5,6 @@ public interface VersioningService {
 
     Object establishAncestor(Object entity, Object successor);
 
-    Object establishSuccessor(Object successorCandidate, String versionNo, String versionLabel, Object ancestralRoot, Object ancestor);
+    Object establishSuccessor(Object successorCandidate, String versionNo, String versionLabel,
+                              Object ancestralRoot, Object ancestor);
 }
