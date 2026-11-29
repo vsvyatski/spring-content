@@ -1,6 +1,7 @@
 package it.rest.jpa.versioning.mongo.storage;
 
 import com.mongodb.client.MongoClient;
+import internal.org.springframework.content.mongo.it.support.MongoTestContainer;
 import it.rest.versioning.VersioningRestSecurityConfiguration;
 import org.jspecify.annotations.NonNull;
 import org.springframework.beans.factory.annotation.Value;

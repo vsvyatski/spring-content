@@ -1,6 +1,7 @@
 package internal.org.springframework.content.mongo.it;
 
 import com.mongodb.client.MongoClient;
+import internal.org.springframework.content.mongo.it.support.MongoTestContainer;
 import org.apache.commons.io.IOUtils;
 import org.jspecify.annotations.NonNull;
 import org.junit.jupiter.api.*;

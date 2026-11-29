@@ -1,16 +1,21 @@
-package it.rest.jpa.versioning.mongo.storage;
+package internal.org.springframework.content.mongo.it.support;
 
 import com.mongodb.client.MongoClient;
 import com.mongodb.client.MongoClients;
 import org.apache.commons.lang3.StringUtils;
-import org.testcontainers.containers.MongoDBContainer;
+import org.testcontainers.mongodb.MongoDBContainer;
 
+/**
+ * Shared Testcontainers MongoDB replica set for mongo store ITs and dependent modules.
+ *
+ * @author Vladimir Svyatski
+ */
 public class MongoTestContainer extends MongoDBContainer {
 
-    private static final String DOCKER_IMAGE_NAME = "mongo:4.0.10";
+    public static final String DOCKER_IMAGE = "mongo:7.0.48";
 
     private MongoTestContainer() {
-        super(DOCKER_IMAGE_NAME);
+        super(DOCKER_IMAGE);
         start();
     }
 

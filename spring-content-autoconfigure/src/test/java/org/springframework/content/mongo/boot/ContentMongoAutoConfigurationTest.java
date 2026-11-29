@@ -1,6 +1,7 @@
 package org.springframework.content.mongo.boot;
 
 import com.mongodb.client.MongoClient;
+import internal.org.springframework.content.mongo.it.support.MongoTestContainer;
 import internal.org.springframework.content.mongo.boot.autoconfigure.MongoContentAutoConfiguration;
 import internal.org.springframework.content.s3.boot.autoconfigure.S3ContentAutoConfiguration;
 import internal.org.springframework.content.solr.boot.autoconfigure.SolrAutoConfiguration;
