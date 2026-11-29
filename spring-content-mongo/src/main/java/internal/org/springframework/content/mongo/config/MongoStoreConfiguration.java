@@ -1,6 +1,7 @@
 package internal.org.springframework.content.mongo.config;
 
 import org.springframework.beans.factory.annotation.Autowired;
+import org.springframework.content.commons.convert.UriToStringConverter;
 import org.springframework.content.commons.utils.PlacementService;
 import org.springframework.content.commons.utils.PlacementServiceImpl;
 import org.springframework.content.mongo.config.MongoStoreConverter;
@@ -8,7 +9,6 @@ import org.springframework.context.annotation.Bean;
 import org.springframework.context.annotation.Configuration;
 import org.springframework.core.convert.converter.Converter;
 
-import java.net.URI;
 import java.util.List;
 
 @Configuration
@@ -27,7 +27,7 @@ public class MongoStoreConfiguration {
             }
         }
 
-        conversion.addConverter((Converter<URI, String>) URI::toString);
+        conversion.addConverter(new UriToStringConverter());
 
         return conversion;
     }

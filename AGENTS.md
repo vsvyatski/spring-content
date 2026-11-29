@@ -122,8 +122,9 @@ Storage type selection uses `spring.content.storage.type.default` (FS is the def
 
 ## Build and test
 
-JDK 17. Maven 3.9.0+ if not using the wrapper (the wrapper ships 3.9.x). On Windows with another JDK on `PATH`, source
-`scripts/wsl-java17-env.sh` in AlmaLinux WSL before `./mvnw`.
+Artifacts are **Java 17–compatible** bytecode (`release` 17 in the parent POM — Spring baseline). Use JDK 17+ to run
+Maven 3.9.0+ (or the wrapper). On Windows with another JDK on `PATH`, source `scripts/wsl-java17-env.sh` in AlmaLinux WSL
+before `./mvnw` (Alma ships JDK 21 as the toolchain only; output stays 17).
 
 ```text
 ./mvnw clean install                    # default: unit tests only (*Test.java)
