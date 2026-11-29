@@ -9,6 +9,7 @@ import org.junit.jupiter.api.Nested;
 import org.junit.jupiter.api.Test;
 import org.springframework.beans.BeanWrapperImpl;
 import org.springframework.content.commons.store.ContentStore;
+import org.springframework.data.jpa.repository.JpaRepository;
 import org.springframework.data.repository.CrudRepository;
 import org.springframework.http.MediaType;
 import org.springframework.mock.web.MockHttpServletResponse;
@@ -75,6 +76,12 @@ public class VersionTests {
         this.entity = entity;
     }
 
+    private void flushVersionedEntityRepository() {
+        if (repo instanceof JpaRepository<?, ?> jpaRepository) {
+            jpaRepository.flush();
+        }
+    }
+
     @Nested
     @RestControllerIntegrationTest
     @DisplayName("If-Match evaluated after content deletion")
@@ -103,6 +110,7 @@ public class VersionTests {
                     .content("Hello world!"))
                 .andExpect(status().is2xxSuccessful());
 
+            flushVersionedEntityRepository();
             ContentEntity managed = repo.findById(entityId).orElseThrow();
             Long versionAfterPut = (Long) new BeanWrapperImpl(managed).getPropertyValue("version");
             assertThat(versionAfterPut).isNotNull();
@@ -111,14 +119,13 @@ public class VersionTests {
             mvc.perform(delete(contentHref).header("If-Match", etagAfterPut))
                 .andExpect(status().is2xxSuccessful());  // User A
 
+            flushVersionedEntityRepository();
             ContentEntity afterDelete = repo.findById(entityId).orElseThrow();
             Long versionAfterDelete = (Long) new BeanWrapperImpl(afterDelete).getPropertyValue("version");
             assertThat(versionAfterDelete).isNotNull();
             String staleEtag;
-            if (!versionAfterDelete.equals(versionAfterPut)) {
-                staleEtag = etagAfterPut;
-            } else if (versionAfterPut > versionAtCreation) {
-                staleEtag = etagAtCreation;
+            if (versionAfterPut > versionAtCreation) {
+                staleEtag = versionAfterDelete.equals(versionAfterPut) ? etagAtCreation : etagAfterPut;
             } else {
                 staleEtag = format("\"%s\"", versionAfterDelete + 1);
             }

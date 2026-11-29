@@ -3,7 +3,6 @@ package it.internal.org.springframework.content.rest.controllers;
 import internal.org.springframework.content.rest.support.*;
 import internal.org.springframework.content.rest.support.EventListenerConfig.TestEventListener;
 import it.internal.org.springframework.content.rest.controllers.support.*;
-import jakarta.servlet.ServletException;
 import org.apache.commons.io.IOUtils;
 import org.apache.commons.lang3.StringUtils;
 import org.junit.jupiter.api.BeforeEach;
@@ -36,7 +35,6 @@ import java.util.Optional;
 
 import static java.lang.String.format;
 import static org.assertj.core.api.Assertions.assertThat;
-import static org.junit.jupiter.api.Assertions.assertThrows;
 import static org.springframework.test.web.servlet.request.MockMvcRequestBuilders.*;
 import static org.springframework.test.web.servlet.result.MockMvcResultMatchers.header;
 import static org.springframework.test.web.servlet.result.MockMvcResultMatchers.status;
@@ -518,25 +516,21 @@ public class ContentEntityRestEndpointsIT {
             }
 
             @Test
-            void shouldPersistEntityWithoutContentWhenMultipartPartNameIsUnknown() {
+            void shouldReturnBadRequestAndNotPersistEntityWhenMultipartPartNameIsUnknown() throws Exception {
                 MockMultipartFile file = new MockMultipartFile("oopsDoesntExist", "filename.txt", MediaType.TEXT_PLAIN_VALUE,
                     "foo".getBytes());
 
                 var before = repo3.count();
 
-                assertThrows(ServletException.class, () -> mvc.perform(multipart(RestControllerItPaths.DATA_REST + "/jsonMappedContentEntities")
+                mvc.perform(multipart(RestControllerItPaths.DATA_REST + "/jsonMappedContentEntities")
                         .file(file)
                         .param("name", "foo foo")
                         .param("hidden", "bar bar")
                         .param("ying", "yang")
-                        .param("things", "one", "two")));
+                        .param("things", "one", "two"))
+                    .andExpect(status().isBadRequest());
 
-                assertThat(repo3.count()).isEqualTo(before + 1);
-                JsonMappedContentEntity created = repo3.findAll().stream()
-                    .filter(e -> "foo foo".equals(e.getName()))
-                    .findFirst()
-                    .orElseThrow();
-                assertThat(created.getContentId()).isNull();
+                assertThat(repo3.count()).isEqualTo(before);
             }
         }
 

@@ -1,6 +1,7 @@
 package org.springframework.data.rest.extensions.entitycontent;
 
 import internal.org.springframework.content.rest.contentservice.ContentStoreContentService;
+import internal.org.springframework.content.rest.controllers.BadRequestException;
 import internal.org.springframework.content.rest.controllers.MethodNotAllowedException;
 import internal.org.springframework.content.rest.controllers.resolvers.AssociativeStoreResourceResolver;
 import internal.org.springframework.content.rest.mappingcontext.ContentPropertyToExportedContext;
@@ -94,6 +95,12 @@ public class RepositoryEntityMultipartController {
 
         Class<?> domainType = repoInfo.getDomainType();
 
+        StoreInfo info = this.stores.getStore(Store.class, StoreUtils.withStorePath(repository));
+        MultiValueMap<String, MultipartFile> files = req.getMultiFileMap();
+        if (info != null && !files.isEmpty()) {
+            validateMultipartContentParts(domainType, files);
+        }
+
         Object savedEntity = payload.getContent();
 
         BeforeCreateEvent beforeCreate = new BeforeCreateEvent(savedEntity);
@@ -104,10 +111,8 @@ public class RepositoryEntityMultipartController {
         AfterCreateEvent afterCreate = new AfterCreateEvent(savedEntity);
         publisher.publishEvent(afterCreate);
 
-        StoreInfo info = this.stores.getStore(Store.class, StoreUtils.withStorePath(repository));
-        if (info != null) {
+        if (info != null && !files.isEmpty()) {
             ContentStoreContentService service = new ContentStoreContentService(restConfig, repoInvokerFactory.getInvokerFor(domainType), mappingContext, exportedMappingContext, byteRangeRestRequestHandler);
-            MultiValueMap<String, MultipartFile> files = req.getMultiFileMap();
             for (String path : files.keySet()) {
                 MultipartFile file = files.get(path).get(0);
 
@@ -135,6 +140,17 @@ public class RepositoryEntityMultipartController {
         String selfLink = selfLinkProvider.createSelfLinkFor(savedEntity).withSelfRel().expand(ArrayUtils.EMPTY_OBJECT_ARRAY).getHref();
         respHeaders.setLocation(UriTemplate.of(selfLink).expand());
         return ControllerUtils.toResponseEntity(HttpStatus.CREATED, respHeaders, resource);
+    }
+
+    private void validateMultipartContentParts(Class<?> domainType, MultiValueMap<String, MultipartFile> files) {
+        for (String partName : files.keySet()) {
+            MultipartFile file = files.get(partName).get(0);
+            String requestPart = file.getName();
+            String propertyPath = requestMappingContext.resolveContentPropertyPath(domainType, requestPart);
+            if (mappingContext.getContentProperty(domainType, propertyPath) == null) {
+                throw new BadRequestException(String.format("Unknown content property in multipart request: %s", partName));
+            }
+        }
     }
 
     @NullMarked
