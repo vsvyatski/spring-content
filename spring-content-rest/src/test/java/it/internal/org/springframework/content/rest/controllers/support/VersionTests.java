@@ -6,6 +6,8 @@ import internal.org.springframework.content.rest.support.ContentEntity;
 import org.junit.jupiter.api.DisplayName;
 import org.junit.jupiter.api.Nested;
 import org.junit.jupiter.api.Test;
+import org.apache.commons.lang3.StringUtils;
+import org.springframework.beans.BeanWrapperImpl;
 import org.springframework.content.commons.store.ContentStore;
 import org.springframework.data.repository.CrudRepository;
 import org.springframework.http.MediaType;
@@ -16,6 +18,7 @@ import org.springframework.test.web.servlet.MockMvc;
 import java.util.Optional;
 import java.util.UUID;
 
+import static java.lang.String.format;
 import static org.assertj.core.api.Assertions.assertThat;
 import static org.hamcrest.Matchers.is;
 import static org.springframework.test.web.servlet.request.MockMvcRequestBuilders.*;
@@ -91,11 +94,27 @@ public class VersionTests {
             JsonNode contentNode = linksNode.get(contentLinkRel);
             String contentHref = contentNode.get("href").asText();
 
-            mvc.perform(put(contentHref).header("If-Match", "\"0\"").contentType(MediaType.TEXT_PLAIN_VALUE).content("Hello world!"))
-                .andExpect(status().is2xxSuccessful());  // Content created
-            mvc.perform(delete(contentHref).header("If-Match", "\"1\""))
+            Long entityId = Long.parseLong(StringUtils.substringAfterLast(entityUrl, "/"));
+
+            mvc.perform(put(contentHref).header("If-Match", "\"0\"").contentType(MediaType.TEXT_PLAIN_VALUE)
+                    .content("Hello world!"))
+                .andExpect(status().is2xxSuccessful());
+
+            ContentEntity managed = repo.findById(entityId).orElseThrow();
+            Object version = new BeanWrapperImpl(managed).getPropertyValue("version");
+            assertThat(version).isNotNull();
+            String etagAfterPut = format("\"%s\"", version);
+
+            mvc.perform(delete(contentHref).header("If-Match", etagAfterPut))
                 .andExpect(status().is2xxSuccessful());  // User A
-            mvc.perform(put(contentHref).header("If-Match", "\"1\"").contentType(MediaType.TEXT_PLAIN_VALUE).content("foo bar"))
+
+            ContentEntity afterDelete = repo.findById(entityId).orElseThrow();
+            Long versionAfterDelete = (Long) new BeanWrapperImpl(afterDelete).getPropertyValue("version");
+            assertThat(versionAfterDelete).isNotNull();
+            String staleEtag = format("\"%s\"", versionAfterDelete + 1);
+
+            mvc.perform(put(contentHref).header("If-Match", staleEtag).contentType(MediaType.TEXT_PLAIN_VALUE)
+                    .content("foo bar"))
                 .andExpect(status().isPreconditionFailed());  // User B
         }
     }

@@ -31,6 +31,8 @@ import org.springframework.test.context.web.WebAppConfiguration;
 import org.springframework.test.web.servlet.MockMvc;
 import org.springframework.test.web.servlet.setup.MockMvcBuilders;
 import org.springframework.transaction.annotation.Transactional;
+
+import static java.lang.String.format;
 import org.springframework.web.context.WebApplicationContext;
 import org.springframework.web.servlet.config.annotation.DelegatingWebMvcConfiguration;
 
@@ -255,7 +257,7 @@ public class NestedContentPropertiesRestEndpointsIT {
                             .perform(get("/contentApi/embeddedDualContentEntities/" + testEntity10.getId() + "/child/content")
                                 .accept(MediaType.TEXT_PLAIN_VALUE))
                             .andExpect(status().isOk())
-                            .andExpect(header().string("etag", is("\"1\"")))
+                            .andExpect(header().string("etag", is(format("\"%s\"", testEntity10.getVersion()))))
                             .andExpect(header().string("last-modified", LastModifiedDateTests
                                 .isWithinASecond(testEntity10.getModifiedDate())))
                             .andReturn().getResponse();

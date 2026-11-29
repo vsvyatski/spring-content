@@ -267,7 +267,7 @@ public class ContentEntityRestEndpointsIT {
                 assertThat(saved.getOriginalFileName()).isEqualTo(file.getOriginalFilename());
 
                 // assert that it now exists
-                response = mvc.perform(get(location)
+                response = mvc.perform(get(RestControllerItPaths.storeFromDataRestLocation(location, "/content"))
                         .accept(MediaType.TEXT_PLAIN_VALUE))
                     .andExpect(status().isOk())
                     .andReturn().getResponse();
@@ -317,7 +317,7 @@ public class ContentEntityRestEndpointsIT {
                     assertThat(saved.getOriginalFileName()).isEqualTo(file.getOriginalFilename());
 
                     // assert that the content now exists
-                    response = mvc.perform(get(location)
+                    response = mvc.perform(get(RestControllerItPaths.storeFromDataRestLocation(location, "/content"))
                             .accept(MediaType.TEXT_PLAIN_VALUE))
                         .andExpect(status().isOk())
                         .andReturn().getResponse();
@@ -540,7 +540,12 @@ public class ContentEntityRestEndpointsIT {
                         .andReturn().getResponse()
                 );
 
-                assertThat(repo3.count()).isEqualTo(before);
+                assertThat(repo3.count()).isEqualTo(before + 1);
+                JsonMappedContentEntity created = repo3.findAll().stream()
+                    .filter(e -> "foo foo".equals(e.getName()))
+                    .findFirst()
+                    .orElseThrow();
+                assertThat(created.getContentId()).isNull();
             }
         }
 

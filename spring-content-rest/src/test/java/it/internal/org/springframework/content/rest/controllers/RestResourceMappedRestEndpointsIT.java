@@ -45,6 +45,7 @@ import java.util.Objects;
 import java.util.Optional;
 import java.util.UUID;
 
+import static java.lang.String.format;
 import static org.assertj.core.api.Assertions.assertThat;
 import static org.hamcrest.Matchers.is;
 import static org.springframework.test.web.servlet.request.MockMvcRequestBuilders.*;
@@ -266,7 +267,8 @@ public class RestResourceMappedRestEndpointsIT {
 
                         Object val = parse(obj, "_links", "package/content", "href");
                         assertThat(val).isNotNull();
-                        assertThat(val.toString()).matches("http://localhost/restResourcePackageEntities/.*/package/content");
+                        assertThat(val.toString()).matches(
+                            "http://localhost/contentApi/restResourcePackageEntities/.*/package/content");
                     }
                 }
 
@@ -298,7 +300,7 @@ public class RestResourceMappedRestEndpointsIT {
                             .perform(get("/contentApi/restResourcePackageEntities/" + testEntity11.getId() + "/package/content")
                                 .accept(MediaType.TEXT_PLAIN_VALUE))
                             .andExpect(status().isOk())
-                            .andExpect(header().string("etag", is("\"1\"")))
+                            .andExpect(header().string("etag", is(format("\"%s\"", testEntity11.getVersion()))))
                             .andExpect(header().string("last-modified", LastModifiedDateTests
                                 .isWithinASecond(testEntity11.getModifiedDate())))
                             .andReturn().getResponse();

@@ -74,6 +74,12 @@ public class DualContentEmbeddedChild implements UuidDualContentAccessor {
         this.contentMimeType = contentMimeType;
     }
 
+    /** Used reflectively for {@code child.contentFileName} on nested content REST requests. */
+    @SuppressWarnings("unused")
+    public String getContentFileName() {
+        return contentFileName;
+    }
+
     public void setContentFileName(String contentFileName) {
         this.contentFileName = contentFileName;
     }
