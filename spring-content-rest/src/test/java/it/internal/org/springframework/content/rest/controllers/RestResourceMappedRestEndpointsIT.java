@@ -2,6 +2,7 @@ package it.internal.org.springframework.content.rest.controllers;
 
 import org.springframework.http.MediaType;
 import it.internal.org.springframework.content.rest.controllers.support.RestControllerIntegrationTest;
+import it.internal.org.springframework.content.rest.controllers.support.RestControllerItPropertySource;
 import internal.org.springframework.content.rest.support.RestTestMediaTypes;
 import com.fasterxml.jackson.core.type.TypeReference;
 import com.fasterxml.jackson.databind.ObjectMapper;
@@ -57,6 +58,7 @@ import static org.springframework.test.web.servlet.result.MockMvcResultMatchers.
 })
 @Transactional
 @ActiveProfiles("store")
+@RestControllerItPropertySource
 @ExtendWith(SpringExtension.class)
 @RestControllerIntegrationTest
 public class RestResourceMappedRestEndpointsIT {

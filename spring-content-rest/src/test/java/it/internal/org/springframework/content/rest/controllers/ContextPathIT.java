@@ -6,6 +6,7 @@ import internal.org.springframework.content.rest.support.JsonMappedContentEntity
 import internal.org.springframework.content.rest.support.JsonMappedContentEntityStore;
 import internal.org.springframework.content.rest.support.StoreConfig;
 import it.internal.org.springframework.content.rest.controllers.support.ContentTests;
+import it.internal.org.springframework.content.rest.controllers.support.RestControllerItPropertySource;
 import org.junit.jupiter.api.BeforeEach;
 import org.junit.jupiter.api.DisplayName;
 import org.junit.jupiter.api.Nested;
@@ -31,6 +32,7 @@ import org.springframework.web.servlet.config.annotation.DelegatingWebMvcConfigu
 })
 @Transactional
 @ActiveProfiles("store")
+@RestControllerItPropertySource
 @ExtendWith(SpringExtension.class)
 @RestControllerIntegrationTest
 public class ContextPathIT {

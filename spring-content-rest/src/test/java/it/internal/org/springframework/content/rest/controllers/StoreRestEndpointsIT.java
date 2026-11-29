@@ -3,6 +3,8 @@ package it.internal.org.springframework.content.rest.controllers;
 import internal.org.springframework.content.rest.support.StoreConfig;
 import internal.org.springframework.content.rest.support.TestStore;
 import it.internal.org.springframework.content.rest.controllers.support.RestControllerIntegrationTest;
+import it.internal.org.springframework.content.rest.controllers.support.RestControllerItPaths;
+import it.internal.org.springframework.content.rest.controllers.support.RestControllerItPropertySource;
 import org.apache.commons.io.IOUtils;
 import org.junit.jupiter.api.BeforeEach;
 import org.junit.jupiter.api.DisplayName;
@@ -43,6 +45,7 @@ import static org.springframework.test.web.servlet.result.MockMvcResultMatchers.
 })
 @Transactional
 @ActiveProfiles("store")
+@RestControllerItPropertySource
 @ExtendWith(SpringExtension.class)
 @RestControllerIntegrationTest
 public class StoreRestEndpointsIT {
@@ -71,7 +74,7 @@ public class StoreRestEndpointsIT {
                     mvc = MockMvcBuilders.webAppContextSetup(context).build();
 
                     path = "/" + UUID.randomUUID() + ".txt";
-                    request = "/testStore" + path;
+                    request = RestControllerItPaths.CONTENT_API + "/testStore" + path;
                 }
 
                 @Test
@@ -89,7 +92,7 @@ public class StoreRestEndpointsIT {
                     mvc = MockMvcBuilders.webAppContextSetup(context).build();
 
                     path = "/" + UUID.randomUUID() + ".txt";
-                    request = "/testStore" + path;
+                    request = RestControllerItPaths.CONTENT_API + "/testStore" + path;
                 }
 
                 @Test
@@ -117,7 +120,7 @@ public class StoreRestEndpointsIT {
                     mvc = MockMvcBuilders.webAppContextSetup(context).build();
 
                     path = "/" + UUID.randomUUID() + ".txt";
-                    request = "/testStore" + path;
+                    request = RestControllerItPaths.CONTENT_API + "/testStore" + path;
                 }
 
                 @Test
@@ -136,7 +139,7 @@ public class StoreRestEndpointsIT {
                 mvc = MockMvcBuilders.webAppContextSetup(context).build();
 
                 path = "/" + UUID.randomUUID() + ".txt";
-                request = "/testStore" + path;
+                request = RestControllerItPaths.CONTENT_API + "/testStore" + path;
                 Resource r = Objects.requireNonNull(store.getResource(path));
                 if (r instanceof WritableResource) {
                     IOUtils.copy(
@@ -193,7 +196,7 @@ public class StoreRestEndpointsIT {
                     mvc = MockMvcBuilders.webAppContextSetup(context).build();
 
                     path = "/" + UUID.randomUUID() + ".txt";
-                    request = "/testStore" + path;
+                    request = RestControllerItPaths.CONTENT_API + "/testStore" + path;
                     Resource r = Objects.requireNonNull(store.getResource(path));
                     if (r instanceof WritableResource) {
                         IOUtils.copy(
@@ -229,7 +232,7 @@ public class StoreRestEndpointsIT {
                 mvc = MockMvcBuilders.webAppContextSetup(context).build();
 
                 path = "/a/b/" + UUID.randomUUID() + ".txt";
-                request = "/testStore" + path;
+                request = RestControllerItPaths.CONTENT_API + "/testStore" + path;
                 Resource r = Objects.requireNonNull(store.getResource(path));
                 if (r instanceof WritableResource) {
                     IOUtils.copy(
@@ -286,7 +289,7 @@ public class StoreRestEndpointsIT {
                     mvc = MockMvcBuilders.webAppContextSetup(context).build();
 
                     path = "/a/b/" + UUID.randomUUID() + ".txt";
-                    request = "/testStore" + path;
+                    request = RestControllerItPaths.CONTENT_API + "/testStore" + path;
                     Resource r = Objects.requireNonNull(store.getResource(path));
                     if (r instanceof WritableResource) {
                         IOUtils.copy(
@@ -317,7 +320,7 @@ public class StoreRestEndpointsIT {
                     mvc = MockMvcBuilders.webAppContextSetup(context).build();
 
                     path = "/a/b/" + UUID.randomUUID() + ".txt";
-                    request = "/testStore" + path;
+                    request = RestControllerItPaths.CONTENT_API + "/testStore" + path;
                     Resource r = Objects.requireNonNull(store.getResource(path));
                     if (r instanceof WritableResource) {
                         IOUtils.copy(new ByteArrayInputStream("Existing content".getBytes()),

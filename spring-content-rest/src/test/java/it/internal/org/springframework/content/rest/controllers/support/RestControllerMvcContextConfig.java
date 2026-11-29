@@ -8,7 +8,6 @@ import org.springframework.data.rest.webmvc.config.RepositoryRestMvcConfiguratio
 import org.springframework.test.context.ActiveProfiles;
 import org.springframework.test.context.ContextConfiguration;
 import org.springframework.test.context.NestedTestConfiguration;
-import org.springframework.test.context.TestPropertySource;
 import org.springframework.test.context.web.WebAppConfiguration;
 import org.springframework.web.servlet.config.annotation.DelegatingWebMvcConfiguration;
 
@@ -30,9 +29,6 @@ import java.lang.annotation.*;
     RepositoryRestMvcConfiguration.class, RestConfiguration.class, HypermediaConfiguration.class
 })
 @NestedTestConfiguration(NestedTestConfiguration.EnclosingConfiguration.INHERIT)
-@TestPropertySource(properties = {
-    RestControllerItPaths.CONTENT_BASE_URI,
-    RestControllerItPaths.DATA_REST_BASE_PATH
-})
+@RestControllerItPropertySource
 public @interface RestControllerMvcContextConfig {
 }

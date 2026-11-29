@@ -7,6 +7,7 @@ import internal.org.springframework.content.rest.support.StoreConfig;
 import it.internal.org.springframework.content.rest.controllers.support.LastModifiedDateTests;
 import it.internal.org.springframework.content.rest.controllers.support.RestControllerIntegrationTest;
 import it.internal.org.springframework.content.rest.controllers.support.RestControllerItPaths;
+import it.internal.org.springframework.content.rest.controllers.support.RestControllerItPropertySource;
 import org.apache.commons.io.IOUtils;
 import org.junit.jupiter.api.BeforeEach;
 import org.junit.jupiter.api.DisplayName;
@@ -54,6 +55,7 @@ import static org.springframework.test.web.servlet.result.MockMvcResultMatchers.
 })
 @Transactional
 @ActiveProfiles("store")
+@RestControllerItPropertySource
 @ExtendWith(SpringExtension.class)
 @RestControllerIntegrationTest
 public class NestedContentPropertiesRestEndpointsIT {

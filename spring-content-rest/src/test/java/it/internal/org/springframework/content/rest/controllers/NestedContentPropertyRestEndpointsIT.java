@@ -2,6 +2,7 @@ package it.internal.org.springframework.content.rest.controllers;
 
 import it.internal.org.springframework.content.rest.controllers.support.RestControllerIntegrationTest;
 import it.internal.org.springframework.content.rest.controllers.support.RestControllerItPaths;
+import it.internal.org.springframework.content.rest.controllers.support.RestControllerItPropertySource;
 import internal.org.springframework.content.rest.support.EmbeddedChildContentEntity;
 import internal.org.springframework.content.rest.support.EmbeddedChildContentEntityRepository;
 import internal.org.springframework.content.rest.support.EmbeddedChildContentEntityStore;
@@ -54,6 +55,7 @@ import static org.springframework.test.web.servlet.result.MockMvcResultMatchers.
 })
 @Transactional
 @ActiveProfiles("store")
+@RestControllerItPropertySource
 @ExtendWith(SpringExtension.class)
 @RestControllerIntegrationTest
 public class NestedContentPropertyRestEndpointsIT {

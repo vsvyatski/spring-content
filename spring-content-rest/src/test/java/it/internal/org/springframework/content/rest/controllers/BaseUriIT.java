@@ -33,6 +33,7 @@ import static java.lang.String.format;
 })
 @Transactional
 @ActiveProfiles("store")
+@RestControllerItPropertySource
 @ExtendWith(SpringExtension.class)
 @RestControllerIntegrationTest
 public class BaseUriIT {

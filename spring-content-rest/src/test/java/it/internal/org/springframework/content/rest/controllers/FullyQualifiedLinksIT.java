@@ -1,6 +1,7 @@
 package it.internal.org.springframework.content.rest.controllers;
 
 import it.internal.org.springframework.content.rest.controllers.support.RestControllerIntegrationTest;
+import it.internal.org.springframework.content.rest.controllers.support.RestControllerItPropertySource;
 import internal.org.springframework.content.rest.support.FullyQualifiedLinksSliceConfig;
 import internal.org.springframework.content.rest.support.StoreConfig;
 import internal.org.springframework.content.rest.support.UuidSingleContentEntity;
@@ -32,6 +33,7 @@ import org.springframework.web.servlet.config.annotation.DelegatingWebMvcConfigu
 })
 @ActiveProfiles("store")
 @Transactional
+@RestControllerItPropertySource
 @ExtendWith(SpringExtension.class)
 @RestControllerIntegrationTest
 public class FullyQualifiedLinksIT {

@@ -5,6 +5,7 @@ import internal.org.springframework.content.rest.support.EventListenerConfig.Tes
 import it.internal.org.springframework.content.rest.controllers.support.BaseUriLastModifiedDateTests;
 import it.internal.org.springframework.content.rest.controllers.support.BaseUriVersionTests;
 import it.internal.org.springframework.content.rest.controllers.support.RestControllerIntegrationTest;
+import it.internal.org.springframework.content.rest.controllers.support.RestControllerItPropertySource;
 import it.internal.org.springframework.content.rest.controllers.support.RestControllerItPaths;
 import jakarta.servlet.ServletException;
 import org.apache.commons.io.IOUtils;
@@ -51,6 +52,7 @@ import static org.springframework.test.web.servlet.result.MockMvcResultMatchers.
 })
 @Transactional
 @ActiveProfiles("store")
+@RestControllerItPropertySource
 @ExtendWith(SpringExtension.class)
 @RestControllerIntegrationTest
 public class ContentEntityRestEndpointsIT {
