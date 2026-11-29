@@ -42,7 +42,7 @@ As it is usual to use several Spring Content libraries together importing the bo
 [source, java]
 ----
 @Configuration
-@Import(org.springframework.content.renditions.config.RenditionsConfiguration.class) <1>
+@Import(org.springframework.content.renditions.config.RenditionsBootstrapConfiguration.class) <1>
 @Import(org.springframework.content.docx4j.config.Docx4jConfiguration.class)         <2>
 public static class ApplicationConfig {
 }
