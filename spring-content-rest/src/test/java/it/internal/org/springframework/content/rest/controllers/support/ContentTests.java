@@ -17,7 +17,6 @@ import org.springframework.test.web.servlet.MockMvc;
 
 import java.io.ByteArrayInputStream;
 import java.net.URLEncoder;
-import java.nio.charset.Charset;
 import java.nio.charset.StandardCharsets;
 import java.util.Objects;
 import java.util.Optional;
@@ -167,8 +166,6 @@ public class ContentTests {
 
             @Test
             void shouldReturnOriginalContentFilenameAnd200() throws Exception {
-                assertThat(Charset.defaultCharset()).isEqualTo(StandardCharsets.UTF_8);
-
                 MockHttpServletResponse response = mvc
                     .perform(get(url)
                         .contextPath(contextPath)

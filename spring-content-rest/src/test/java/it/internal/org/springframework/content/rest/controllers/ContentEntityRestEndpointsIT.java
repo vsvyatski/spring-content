@@ -207,7 +207,7 @@ public class ContentEntityRestEndpointsIT {
 
                 @Test
                 void shouldReturn404WhenNoContentIsSet() throws Exception {
-                    mvc.perform(get("/sharedUuidContentIdEntities/" + testEntity6.getId())
+                    mvc.perform(get("/sharedUuidContentIdEntities/" + testEntity6.getId() + "/content")
                             .accept(MediaType.TEXT_PLAIN_VALUE))
                         .andExpect(status().isNotFound());
                 }
