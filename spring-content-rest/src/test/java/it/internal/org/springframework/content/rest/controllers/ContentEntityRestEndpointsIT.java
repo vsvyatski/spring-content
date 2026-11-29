@@ -97,12 +97,16 @@ public class ContentEntityRestEndpointsIT {
     private JsonIgnoredContentEntity testEntity9;
 
     @Nested
+    @RestControllerIntegrationTest
     class ContentEntityRESTEndpoints {
         @Nested
+        @RestControllerIntegrationTest
         class EntityWithSingleUncorrelatedContentProperties {
             @Nested
+            @RestControllerIntegrationTest
             class RepositoryAndStorageAreExportedToSameURI {
                 @Nested
+                @RestControllerIntegrationTest
                 @DisplayName("DELETE to /softDelete custom handler")
                 class DeleteCustomHandler {
                     @BeforeEach
@@ -123,8 +127,10 @@ public class ContentEntityRestEndpointsIT {
             }
 
             @Nested
+            @RestControllerIntegrationTest
             class RepositoryAndStorageAreExportedToDifferentURIs {
                 @Nested
+                @RestControllerIntegrationTest
                 class OptionsFromKnownHost {
                     @BeforeEach
                     void setUp() {
@@ -145,6 +151,7 @@ public class ContentEntityRestEndpointsIT {
             }
 
             @Nested
+            @RestControllerIntegrationTest
             @DisplayName("Given an entity with @Version")
             class EntityWithVersion extends VersionTests {
                 @BeforeEach
@@ -167,6 +174,7 @@ public class ContentEntityRestEndpointsIT {
             }
 
             @Nested
+            @RestControllerIntegrationTest
             @DisplayName("Given an entity with @LastModifiedDate")
             class EntityWithLastModifiedDate extends LastModifiedDateTests {
                 @BeforeEach
@@ -187,6 +195,7 @@ public class ContentEntityRestEndpointsIT {
             }
 
             @Nested
+            @RestControllerIntegrationTest
             class EntityWithSharedIdAndContentIdField {
                 @BeforeEach
                 void setUp() {
@@ -206,6 +215,7 @@ public class ContentEntityRestEndpointsIT {
         }
 
         @Nested
+        @RestControllerIntegrationTest
         class PostMultipartSingleUncorrelatedContentProperty {
             @BeforeEach
             void setUp() {
@@ -260,8 +270,10 @@ public class ContentEntityRestEndpointsIT {
         }
 
         @Nested
+        @RestControllerIntegrationTest
         class PostMultipartNonDefaultInitializedVersionProperty {
             @Nested
+            @RestControllerIntegrationTest
             class WithContent {
                 @BeforeEach
                 void setUp() {
@@ -308,6 +320,7 @@ public class ContentEntityRestEndpointsIT {
             }
 
             @Nested
+            @RestControllerIntegrationTest
             class WithoutContent {
                 @BeforeEach
                 void setUp() {
@@ -341,6 +354,7 @@ public class ContentEntityRestEndpointsIT {
         }
 
         @Nested
+        @RestControllerIntegrationTest
         class EntityWithSingleCorrelatedContentProperty {
             @BeforeEach
             void setUp() {
@@ -380,6 +394,7 @@ public class ContentEntityRestEndpointsIT {
         }
 
         @Nested
+        @RestControllerIntegrationTest
         class PostMultipartSingleCorrelatedContentProperty {
             @BeforeEach
             void setUp() {
@@ -423,6 +438,7 @@ public class ContentEntityRestEndpointsIT {
         }
 
         @Nested
+        @RestControllerIntegrationTest
         class PostMultipartWithoutContentProperty {
             @BeforeEach
             void setUp() {
@@ -463,6 +479,7 @@ public class ContentEntityRestEndpointsIT {
         }
 
         @Nested
+        @RestControllerIntegrationTest
         class PostMultipartWithEventListener {
             @BeforeEach
             void setUp() {
@@ -489,6 +506,7 @@ public class ContentEntityRestEndpointsIT {
         }
 
         @Nested
+        @RestControllerIntegrationTest
         class PostMultipartWithWrongContentPropertyName {
             @BeforeEach
             void setUp() {
@@ -520,6 +538,7 @@ public class ContentEntityRestEndpointsIT {
         }
 
         @Nested
+        @RestControllerIntegrationTest
         class PostMultipartMappedContentProperty {
             @BeforeEach
             void setUp() {

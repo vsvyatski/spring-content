@@ -1,6 +1,5 @@
 package it.internal.org.springframework.content.rest.controllers.support;
 
-import org.springframework.http.MediaType;
 import internal.org.springframework.content.rest.support.ContentEntity;
 import org.apache.commons.io.IOUtils;
 import org.junit.jupiter.api.BeforeEach;
@@ -11,6 +10,7 @@ import org.springframework.content.commons.store.ContentStore;
 import org.springframework.content.test.support.TestSupportData;
 import org.springframework.data.repository.CrudRepository;
 import org.springframework.http.HttpMethod;
+import org.springframework.http.MediaType;
 import org.springframework.mock.web.MockHttpServletResponse;
 import org.springframework.mock.web.MockMultipartFile;
 import org.springframework.test.web.servlet.MockMvc;
@@ -19,6 +19,7 @@ import java.io.ByteArrayInputStream;
 import java.net.URLEncoder;
 import java.nio.charset.Charset;
 import java.nio.charset.StandardCharsets;
+import java.util.Objects;
 import java.util.Optional;
 import java.util.UUID;
 
@@ -26,6 +27,7 @@ import static org.assertj.core.api.Assertions.assertThat;
 import static org.springframework.test.web.servlet.request.MockMvcRequestBuilders.*;
 import static org.springframework.test.web.servlet.result.MockMvcResultMatchers.status;
 
+@RestControllerMvcContextConfig
 public class ContentTests {
 
     private MockMvc mvc;
@@ -74,6 +76,7 @@ public class ContentTests {
     }
 
     @Nested
+    @RestControllerIntegrationTest
     @DisplayName("GET to {store ID} with Accept */*")
     class GetWithAcceptWildcard {
         @Test
@@ -83,6 +86,7 @@ public class ContentTests {
     }
 
     @Nested
+    @RestControllerIntegrationTest
     @DisplayName("GET to {store ID} accepting a content MIME type")
     class GetAcceptingContentMimeType {
         @Test
@@ -92,6 +96,7 @@ public class ContentTests {
     }
 
     @Nested
+    @RestControllerIntegrationTest
     @DisplayName("PUT to {store ID} with content body")
     class PutWithContentBody {
         @Test
@@ -105,11 +110,13 @@ public class ContentTests {
             assertThat(fetched.get().getContentId()).isNotNull();
             assertThat(fetched.get().getLen()).isEqualTo(31L);
             assertThat(fetched.get().getMimeType()).isEqualTo(MediaType.TEXT_PLAIN_VALUE);
-            assertThat(IOUtils.toString(store.getContent(fetched.get()), StandardCharsets.UTF_8)).isEqualTo(content);
+            assertThat(IOUtils.toString(Objects.requireNonNull(store.getContent(fetched.get())), StandardCharsets.UTF_8))
+                .isEqualTo(content);
         }
     }
 
     @Nested
+    @RestControllerIntegrationTest
     @DisplayName("DELETE to {store ID} with MIME type")
     class DeleteWithMimeType {
         @Test
@@ -119,6 +126,7 @@ public class ContentTests {
     }
 
     @Nested
+    @RestControllerIntegrationTest
     @DisplayName("POST to {store ID} with multipart form data request")
     class PostWithMultipartFormData {
         @Test
@@ -141,9 +149,11 @@ public class ContentTests {
     }
 
     @Nested
+    @RestControllerIntegrationTest
     @DisplayName("Given the entity has text/plain content")
     class EntityHasTextPlainContent {
         @Nested
+        @RestControllerIntegrationTest
         @DisplayName("GET to {store ID}")
         class Get {
             @BeforeEach
@@ -173,6 +183,7 @@ public class ContentTests {
         }
 
         @Nested
+        @RestControllerIntegrationTest
         @DisplayName("GET to {store ID} with no Accept header")
         class GetWithNoAcceptHeader {
             @BeforeEach
@@ -199,6 +210,7 @@ public class ContentTests {
         }
 
         @Nested
+        @RestControllerIntegrationTest
         @DisplayName("GET to {store ID} with a MIME type that matches a renderer")
         class GetWithMimeTypeMatchingRenderer {
             @BeforeEach
@@ -226,6 +238,7 @@ public class ContentTests {
         }
 
         @Nested
+        @RestControllerIntegrationTest
         @DisplayName("GET to {store ID} with a MIME type that matches a renderer and the original content type")
         class GetWithRendererMimeTypeAndOriginalContentType {
             @BeforeEach
@@ -258,6 +271,7 @@ public class ContentTests {
         }
 
         @Nested
+        @RestControllerIntegrationTest
         @DisplayName("GET to {store ID} with multiple MIME types, last matches content")
         class GetWithMultipleMimeTypesLastMatchesContent {
             @BeforeEach
@@ -284,6 +298,7 @@ public class ContentTests {
         }
 
         @Nested
+        @RestControllerIntegrationTest
         @DisplayName("GET to {store ID} with multiple MIME types, middle matches content")
         class GetWithMultipleMimeTypesMiddleMatchesContent {
             @BeforeEach
@@ -310,6 +325,7 @@ public class ContentTests {
         }
 
         @Nested
+        @RestControllerIntegrationTest
         @DisplayName("GET to {store ID} with accept-all MIME type")
         class GetWithAcceptAllMimeType {
             @BeforeEach
@@ -336,6 +352,7 @@ public class ContentTests {
         }
 
         @Nested
+        @RestControllerIntegrationTest
         @DisplayName("GET to {store ID} with MIME type specifying charset")
         class GetWithMimeTypeSpecifyingCharset {
             @BeforeEach
@@ -362,6 +379,7 @@ public class ContentTests {
         }
 
         @Nested
+        @RestControllerIntegrationTest
         @DisplayName("GET to {store ID} when original MIME type has charset")
         class GetWhenOriginalMimeTypeHasCharset {
             @BeforeEach
@@ -391,6 +409,7 @@ public class ContentTests {
         }
 
         @Nested
+        @RestControllerIntegrationTest
         @DisplayName("GET to {store ID} with MIME type that does not match renderer or original content")
         class GetWithMimeTypeNoMatch {
             @BeforeEach
@@ -412,6 +431,7 @@ public class ContentTests {
         }
 
         @Nested
+        @RestControllerIntegrationTest
         @DisplayName("GET to {store ID} with Range header")
         class GetWithRangeHeader {
             @BeforeEach
@@ -439,6 +459,7 @@ public class ContentTests {
         }
 
         @Nested
+        @RestControllerIntegrationTest
         @DisplayName("PUT to {store ID}")
         class Put {
             @BeforeEach
@@ -458,12 +479,13 @@ public class ContentTests {
                         .contentType(MediaType.TEXT_PLAIN_VALUE))
                     .andExpect(status().isOk());
 
-                assertThat(IOUtils.toString(store.getContent(entity), StandardCharsets.UTF_8))
+                assertThat(IOUtils.toString(Objects.requireNonNull(store.getContent(entity)), StandardCharsets.UTF_8))
                     .isEqualTo("Hello Modified Spring Content World!");
             }
         }
 
         @Nested
+        @RestControllerIntegrationTest
         @DisplayName("POST to {store ID} with multipart request")
         class PostWithMultipartRequest {
             @BeforeEach
@@ -497,6 +519,7 @@ public class ContentTests {
         }
 
         @Nested
+        @RestControllerIntegrationTest
         @DisplayName("POST to {store ID} with missing content type")
         class PostWithMissingContentType {
             @BeforeEach
@@ -519,6 +542,7 @@ public class ContentTests {
         }
 
         @Nested
+        @RestControllerIntegrationTest
         @DisplayName("PUT to {store ID} with multipart request")
         class PutWithMultipartRequest {
             @BeforeEach
@@ -552,6 +576,7 @@ public class ContentTests {
         }
 
         @Nested
+        @RestControllerIntegrationTest
         @DisplayName("DELETE to {store ID} with MIME type")
         class DeleteWithMimeType {
             @BeforeEach

@@ -1,12 +1,12 @@
 package it.internal.org.springframework.content.rest.controllers.support;
 
-import org.springframework.http.MediaType;
 import org.hamcrest.Description;
 import org.hamcrest.Matcher;
 import org.hamcrest.TypeSafeMatcher;
 import org.junit.jupiter.api.DisplayName;
 import org.junit.jupiter.api.Nested;
 import org.junit.jupiter.api.Test;
+import org.springframework.http.MediaType;
 import org.springframework.mock.web.MockHttpServletResponse;
 import org.springframework.test.web.servlet.MockMvc;
 
@@ -27,6 +27,7 @@ import static org.springframework.test.web.servlet.request.MockMvcRequestBuilder
 import static org.springframework.test.web.servlet.result.MockMvcResultMatchers.content;
 import static org.springframework.test.web.servlet.result.MockMvcResultMatchers.status;
 
+@RestControllerMvcContextConfig
 public abstract class LastModifiedDateTests {
 
     private MockMvc mvc;
@@ -95,6 +96,7 @@ public abstract class LastModifiedDateTests {
     }
 
     @Nested
+    @RestControllerIntegrationTest
     @DisplayName("GET request to {store ID} with no headers")
     class GetWithNoHeaders {
         @Test
@@ -112,6 +114,7 @@ public abstract class LastModifiedDateTests {
     }
 
     @Nested
+    @RestControllerIntegrationTest
     @DisplayName("GET request to {store ID} with If-Modified-Since before the entity modified date")
     class GetWithIfModifiedSinceBeforeEntityModifiedDate {
         @Test
@@ -137,6 +140,7 @@ public abstract class LastModifiedDateTests {
     }
 
     @Nested
+    @RestControllerIntegrationTest
     @DisplayName("GET request to {store ID} with If-Modified-Since same as entity modified date")
     class GetWithIfModifiedSinceSameAsEntityModifiedDate {
         @Test
@@ -150,6 +154,7 @@ public abstract class LastModifiedDateTests {
     }
 
     @Nested
+    @RestControllerIntegrationTest
     @DisplayName("GET request to {store ID} with If-Unmodified-Since before entity modified date")
     class GetWithIfUnmodifiedSinceBeforeEntityModifiedDate {
         @Test
@@ -163,6 +168,7 @@ public abstract class LastModifiedDateTests {
     }
 
     @Nested
+    @RestControllerIntegrationTest
     @DisplayName("GET request to {store ID} with If-Unmodified-Since same as entity modified date")
     class GetWithIfUnmodifiedSinceSameAsEntityModifiedDate {
         @Test
@@ -176,6 +182,7 @@ public abstract class LastModifiedDateTests {
     }
 
     @Nested
+    @RestControllerIntegrationTest
     @DisplayName("PUT to {store ID} with If-Unmodified-Since before entity modified date")
     class PutWithIfUnmodifiedSinceBeforeEntityModifiedDate {
         @Test
@@ -189,6 +196,7 @@ public abstract class LastModifiedDateTests {
     }
 
     @Nested
+    @RestControllerIntegrationTest
     @DisplayName("PUT to {store ID} with If-Unmodified-Since same as entity modified date")
     class PutWithIfUnmodifiedSinceSameAsEntityModifiedDate {
         @Test
@@ -202,6 +210,7 @@ public abstract class LastModifiedDateTests {
     }
 
     @Nested
+    @RestControllerIntegrationTest
     @DisplayName("PUT to {store ID} with matching If-Unmodified-Since and If-None-Match headers")
     class PutWithMatchingIfUnmodifiedSinceAndIfNoneMatchHeaders {
         @Test
@@ -218,6 +227,7 @@ public abstract class LastModifiedDateTests {
     }
 
     @Nested
+    @RestControllerIntegrationTest
     @DisplayName("DELETE to {store ID} with If-Unmodified-Since before entity modified date")
     class DeleteWithIfUnmodifiedSinceBeforeEntityModifiedDate {
         @Test
@@ -229,6 +239,7 @@ public abstract class LastModifiedDateTests {
     }
 
     @Nested
+    @RestControllerIntegrationTest
     @DisplayName("DELETE to {store ID} with If-Unmodified-Since same as entity modified date")
     class DeleteWithIfUnmodifiedSinceSameAsEntityModifiedDate {
         @Test

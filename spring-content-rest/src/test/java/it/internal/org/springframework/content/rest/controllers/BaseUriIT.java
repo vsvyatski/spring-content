@@ -1,4 +1,5 @@
 package it.internal.org.springframework.content.rest.controllers;
+import it.internal.org.springframework.content.rest.controllers.support.RestControllerIntegrationTest;
 
 import internal.org.springframework.content.rest.support.*;
 import it.internal.org.springframework.content.rest.controllers.support.*;
@@ -28,7 +29,7 @@ import static java.lang.String.format;
 
 @WebAppConfiguration
 @ContextConfiguration(classes = {
-    BaseUriConfig.class, EntityConfig.class, DelegatingWebMvcConfiguration.class,
+    StoreConfig.class, BaseUriSliceConfig.class, EntityConfig.class, DelegatingWebMvcConfiguration.class,
     RepositoryRestMvcConfiguration.class, RestConfiguration.class, HypermediaConfiguration.class
 })
 @Transactional
@@ -65,11 +66,14 @@ public class BaseUriIT {
     private OneToOneLinkedContentEntity testEntity4;
 
     @Nested
+    @RestControllerIntegrationTest
     class BaseUriContentTests {
         @Nested
+        @RestControllerIntegrationTest
         @DisplayName("Given an entity is the subject of a repository and storage")
         class EntityIsSubjectOfRepositoryAndStorage {
             @Nested
+            @RestControllerIntegrationTest
             @DisplayName("Given the repository and storage are exported to the same URI")
             class RepositoryAndStorageAreExportedToSameURIEntity extends EntityTests {
                 @BeforeEach
@@ -87,6 +91,7 @@ public class BaseUriIT {
             }
 
             @Nested
+            @RestControllerIntegrationTest
             @DisplayName("Given the repository and storage are exported to the same URI")
             class RepositoryAndStorageAreExportedToSameURIContent extends ContentTests {
                 @BeforeEach
@@ -104,6 +109,7 @@ public class BaseUriIT {
             }
 
             @Nested
+            @RestControllerIntegrationTest
             @DisplayName("Given the repository and storage are exported to different URIs")
             class RepositoryAndStorageAreExportedToDifferentURIsContent extends ContentTests {
                 @BeforeEach
@@ -119,6 +125,7 @@ public class BaseUriIT {
             }
 
             @Nested
+            @RestControllerIntegrationTest
             @DisplayName("Given the repository and storage are exported to different URIs")
             class RepositoryAndStorageAreExportedToDifferentURIsCors extends CorsTests {
                 @BeforeEach
@@ -131,6 +138,7 @@ public class BaseUriIT {
             }
 
             @Nested
+            @RestControllerIntegrationTest
             @DisplayName("Given an entity with @Version")
             class EntityWithVersion extends VersionTests {
                 @BeforeEach
@@ -153,6 +161,7 @@ public class BaseUriIT {
             }
 
             @Nested
+            @RestControllerIntegrationTest
             @DisplayName("Given an entity with @LastModifiedDate")
             class EntityWithLastModifiedDate extends LastModifiedDateTests {
                 @BeforeEach

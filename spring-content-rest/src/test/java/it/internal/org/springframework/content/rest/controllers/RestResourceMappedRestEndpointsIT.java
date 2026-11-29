@@ -90,11 +90,14 @@ public class RestResourceMappedRestEndpointsIT {
     }
 
     @Nested
+    @RestControllerIntegrationTest
     class RestResourceMappedRESTEndpoints {
         @Nested
+        @RestControllerIntegrationTest
         @DisplayName("Given an entity with a simple content property")
         class EntityWithSimpleContentProperty {
             @Nested
+            @RestControllerIntegrationTest
             @DisplayName("Given a request to a non-existent entity")
             class NonExistentEntity {
                 @BeforeEach
@@ -113,6 +116,7 @@ public class RestResourceMappedRestEndpointsIT {
             }
 
             @Nested
+            @RestControllerIntegrationTest
             @DisplayName("Given a request to a non-existent content property")
             class NonExistentContentProperty {
                 @BeforeEach
@@ -131,9 +135,11 @@ public class RestResourceMappedRestEndpointsIT {
             }
 
             @Nested
+            @RestControllerIntegrationTest
             @DisplayName("Given that it has no content")
             class HasNoContent {
                 @Nested
+                @RestControllerIntegrationTest
                 @DisplayName("GET to {repository ID}/package/content")
                 class GetContentProperty {
                     @BeforeEach
@@ -152,6 +158,7 @@ public class RestResourceMappedRestEndpointsIT {
                 }
 
                 @Nested
+                @RestControllerIntegrationTest
                 @DisplayName("PUT to {repository ID}/package/content")
                 class PutContentProperty {
                     @BeforeEach
@@ -183,6 +190,7 @@ public class RestResourceMappedRestEndpointsIT {
                 }
 
                 @Nested
+                @RestControllerIntegrationTest
                 @DisplayName("PUT to {repository ID}/package/content with JSON content")
                 class PutPackageContentWithJsonContent {
                     @BeforeEach
@@ -216,9 +224,11 @@ public class RestResourceMappedRestEndpointsIT {
             }
 
             @Nested
+            @RestControllerIntegrationTest
             @DisplayName("Given that it has content")
             class HasContent {
                 @Nested
+                @RestControllerIntegrationTest
                 @DisplayName("GET to {repository ID} accepting HAL JSON")
                 class GetAcceptingHalJson {
                     @BeforeEach
@@ -259,6 +269,7 @@ public class RestResourceMappedRestEndpointsIT {
                 }
 
                 @Nested
+                @RestControllerIntegrationTest
                 @DisplayName("GET to {repository ID}/package/content")
                 class GetContentProperty {
                     @BeforeEach
@@ -296,6 +307,7 @@ public class RestResourceMappedRestEndpointsIT {
                 }
 
                 @Nested
+                @RestControllerIntegrationTest
                 @DisplayName("GET to {repository ID}/package/content with a MIME type that matches a renderer")
                 class GetContentPropertyWithMimeTypeThatMatchesRenderer {
                     @BeforeEach
@@ -331,6 +343,7 @@ public class RestResourceMappedRestEndpointsIT {
                 }
 
                 @Nested
+                @RestControllerIntegrationTest
                 @DisplayName("GET to {repository ID}/package/content with multiple MIME types the last of which matches content")
                 class GetWhenLastAcceptedMimeTypeMatches {
                     @BeforeEach
@@ -366,6 +379,7 @@ public class RestResourceMappedRestEndpointsIT {
                 }
 
                 @Nested
+                @RestControllerIntegrationTest
                 @DisplayName("PUT to {repository ID}/package/content")
                 class PutContentProperty {
                     @BeforeEach
@@ -403,6 +417,7 @@ public class RestResourceMappedRestEndpointsIT {
                 }
 
                 @Nested
+                @RestControllerIntegrationTest
                 @DisplayName("DELETE to {repository ID}/package/content")
                 class DeleteContentProperty {
                     @BeforeEach

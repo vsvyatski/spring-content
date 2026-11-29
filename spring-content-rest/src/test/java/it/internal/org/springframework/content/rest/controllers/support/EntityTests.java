@@ -20,6 +20,7 @@ import static org.assertj.core.api.Assertions.assertThat;
 import static org.springframework.test.web.servlet.request.MockMvcRequestBuilders.*;
 import static org.springframework.test.web.servlet.result.MockMvcResultMatchers.status;
 
+@RestControllerMvcContextConfig
 public class EntityTests {
 
     private MockMvc mvc;
@@ -62,6 +63,7 @@ public class EntityTests {
     }
 
     @Nested
+    @RestControllerIntegrationTest
     @DisplayName("GET to {store ID} accepting HAL JSON")
     class GetAcceptingHalJson {
         @Test
@@ -83,6 +85,7 @@ public class EntityTests {
     }
 
     @Nested
+    @RestControllerIntegrationTest
     @DisplayName("PUT to {store ID} with a JSON body")
     class PutWithJsonBody {
         @Test
@@ -102,6 +105,7 @@ public class EntityTests {
     }
 
     @Nested
+    @RestControllerIntegrationTest
     @DisplayName("PATCH to {store ID} with a JSON body")
     class PatchWithJsonBody {
         @Test
@@ -121,6 +125,7 @@ public class EntityTests {
     }
 
     @Nested
+    @RestControllerIntegrationTest
     @DisplayName("HEAD to {store ID} with a JSON body")
     class HeadWithJsonBody {
         @Test

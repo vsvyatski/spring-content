@@ -56,11 +56,14 @@ public class StoreRestEndpointsIT {
     private String request;
 
     @Nested
+    @RestControllerIntegrationTest
     class StoreRestEndpoints {
         @Nested
+        @RestControllerIntegrationTest
         @DisplayName("Given a root resource path")
         class RootResourcePath {
             @Nested
+            @RestControllerIntegrationTest
             @DisplayName("Given a GET request to that path")
             class GetThatPath {
                 @BeforeEach
@@ -78,6 +81,7 @@ public class StoreRestEndpointsIT {
             }
 
             @Nested
+            @RestControllerIntegrationTest
             @DisplayName("Given a POST to that path with content")
             class PostThatPathWithContent {
                 @BeforeEach
@@ -105,6 +109,7 @@ public class StoreRestEndpointsIT {
             }
 
             @Nested
+            @RestControllerIntegrationTest
             @DisplayName("Given a DELETE request to that path")
             class DeleteThatPath {
                 @BeforeEach
@@ -123,6 +128,7 @@ public class StoreRestEndpointsIT {
         }
 
         @Nested
+        @RestControllerIntegrationTest
         @DisplayName("Given a root resource")
         class RootResource {
             @BeforeEach
@@ -179,6 +185,7 @@ public class StoreRestEndpointsIT {
             }
 
             @Nested
+            @RestControllerIntegrationTest
             @DisplayName("POST to store path with multipart form data")
             class PostStorePathWithMultiPartFormData {
                 @BeforeEach
@@ -214,6 +221,7 @@ public class StoreRestEndpointsIT {
         }
 
         @Nested
+        @RestControllerIntegrationTest
         @DisplayName("Given a nested resource")
         class NestedResource {
             @BeforeEach
@@ -270,6 +278,7 @@ public class StoreRestEndpointsIT {
             }
 
             @Nested
+            @RestControllerIntegrationTest
             @DisplayName("Given a typical browser request")
             class TypicalBrowserRequest {
                 @BeforeEach
@@ -300,6 +309,7 @@ public class StoreRestEndpointsIT {
             }
 
             @Nested
+            @RestControllerIntegrationTest
             @DisplayName("POST to store path with multipart form data")
             class PostStorePathWithMultiPartFormData {
                 @BeforeEach

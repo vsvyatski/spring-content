@@ -70,11 +70,14 @@ public class NestedContentPropertiesRestEndpointsIT {
     private MockMvc mvc;
 
     @Nested
+    @RestControllerIntegrationTest
     class NestedContentPropertiesRESTEndpoints {
         @Nested
+        @RestControllerIntegrationTest
         @DisplayName("Given an entity with a simple content property")
         class EntityWithSimpleContentProperty {
             @Nested
+            @RestControllerIntegrationTest
             @DisplayName("Given a request to a non-existent entity")
             class NonExistentEntity {
                 @BeforeEach
@@ -93,6 +96,7 @@ public class NestedContentPropertiesRestEndpointsIT {
             }
 
             @Nested
+            @RestControllerIntegrationTest
             @DisplayName("Given a request to a non-existent content property")
             class NonExistentContentProperty {
                 @BeforeEach
@@ -111,9 +115,11 @@ public class NestedContentPropertiesRestEndpointsIT {
             }
 
             @Nested
+            @RestControllerIntegrationTest
             @DisplayName("Given that it has no content")
             class HasNoContent {
                 @Nested
+                @RestControllerIntegrationTest
                 @DisplayName("GET to {repository ID}/child")
                 class GetContentProperty {
                     @BeforeEach
@@ -132,6 +138,7 @@ public class NestedContentPropertiesRestEndpointsIT {
                 }
 
                 @Nested
+                @RestControllerIntegrationTest
                 @DisplayName("PUT to {repository ID}/child/content")
                 class PutChildContent {
                     @BeforeEach
@@ -180,6 +187,7 @@ public class NestedContentPropertiesRestEndpointsIT {
                 }
 
                 @Nested
+                @RestControllerIntegrationTest
                 @DisplayName("PUT to {repository ID}/child/content with JSON content")
                 class PutChildContentWithJsonContent {
                     @BeforeEach
@@ -213,9 +221,11 @@ public class NestedContentPropertiesRestEndpointsIT {
             }
 
             @Nested
+            @RestControllerIntegrationTest
             @DisplayName("Given that it has content")
             class HasContent {
                 @Nested
+                @RestControllerIntegrationTest
                 @DisplayName("GET to {repository ID}/child/content")
                 class GetContentProperty {
                     @BeforeEach
@@ -253,6 +263,7 @@ public class NestedContentPropertiesRestEndpointsIT {
                 }
 
                 @Nested
+                @RestControllerIntegrationTest
                 @DisplayName("GET to {repository ID}/child/content with a MIME type that matches a renderer")
                 class GetContentPropertyWithMimeTypeThatMatchesRenderer {
                     @BeforeEach
@@ -289,6 +300,7 @@ public class NestedContentPropertiesRestEndpointsIT {
                 }
 
                 @Nested
+                @RestControllerIntegrationTest
                 @DisplayName("GET to {repository ID}/child/content with multiple MIME types the last of which matches content")
                 class GetWhenLastAcceptedMimeTypeMatches {
                     @BeforeEach
@@ -326,6 +338,7 @@ public class NestedContentPropertiesRestEndpointsIT {
                 }
 
                 @Nested
+                @RestControllerIntegrationTest
                 @DisplayName("PUT to {repository ID}/child/content")
                 class PutContentProperty {
                     @BeforeEach
@@ -364,6 +377,7 @@ public class NestedContentPropertiesRestEndpointsIT {
                 }
 
                 @Nested
+                @RestControllerIntegrationTest
                 @DisplayName("DELETE to {repository ID}/child/content")
                 class DeleteContentProperty {
                     @BeforeEach
@@ -401,6 +415,7 @@ public class NestedContentPropertiesRestEndpointsIT {
         }
 
         @Nested
+        @RestControllerIntegrationTest
         @DisplayName("Given a POST to the entity endpoint with a multipart form request")
         class PostEntityEndpointWithMultipartFormRequest {
             @BeforeEach

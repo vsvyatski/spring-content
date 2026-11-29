@@ -1,7 +1,8 @@
 package it.internal.org.springframework.content.rest.controllers;
 
 import it.internal.org.springframework.content.rest.controllers.support.RestControllerIntegrationTest;
-import internal.org.springframework.content.rest.support.FullyQualifiedLinksConfig;
+import internal.org.springframework.content.rest.support.FullyQualifiedLinksSliceConfig;
+import internal.org.springframework.content.rest.support.StoreConfig;
 import internal.org.springframework.content.rest.support.UuidSingleContentEntity;
 import internal.org.springframework.content.rest.support.UuidSingleContentEntityRepository;
 import internal.org.springframework.content.rest.support.UuidSingleContentEntityStore;
@@ -11,8 +12,10 @@ import org.junit.jupiter.api.DisplayName;
 import org.junit.jupiter.api.Nested;
 import org.junit.jupiter.api.extension.ExtendWith;
 import org.springframework.beans.factory.annotation.Autowired;
+import org.springframework.content.rest.config.HypermediaConfiguration;
 import org.springframework.content.rest.config.RestConfiguration;
 import org.springframework.data.rest.webmvc.config.RepositoryRestMvcConfiguration;
+import org.springframework.test.context.ActiveProfiles;
 import org.springframework.test.context.ContextConfiguration;
 import org.springframework.test.context.junit.jupiter.SpringExtension;
 import org.springframework.test.context.web.WebAppConfiguration;
@@ -24,9 +27,10 @@ import org.springframework.web.servlet.config.annotation.DelegatingWebMvcConfigu
 
 @WebAppConfiguration
 @ContextConfiguration(classes = {
-    FullyQualifiedLinksConfig.class, DelegatingWebMvcConfiguration.class,
-    RepositoryRestMvcConfiguration.class, RestConfiguration.class
+    StoreConfig.class, FullyQualifiedLinksSliceConfig.class, DelegatingWebMvcConfiguration.class,
+    RepositoryRestMvcConfiguration.class, RestConfiguration.class, HypermediaConfiguration.class
 })
+@ActiveProfiles("store")
 @Transactional
 @ExtendWith(SpringExtension.class)
 @RestControllerIntegrationTest
@@ -42,8 +46,10 @@ public class FullyQualifiedLinksIT {
     private WebApplicationContext context;
 
     @Nested
+    @RestControllerIntegrationTest
     class ContextPathContentTests {
         @Nested
+        @RestControllerIntegrationTest
         @DisplayName("Given an entity is the subject of a repository and storage")
         class EntityIsSubjectOfRepositoryAndStorageContent extends ContentTests {
             @BeforeEach

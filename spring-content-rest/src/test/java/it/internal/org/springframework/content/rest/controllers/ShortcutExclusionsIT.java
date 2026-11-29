@@ -90,8 +90,10 @@ public class ShortcutExclusionsIT {
     }
 
     @Nested
+    @RestControllerIntegrationTest
     class ExcludedShortcutLinkTests {
         @Nested
+        @RestControllerIntegrationTest
         @DisplayName("When GET shortcuts for all content properties are excluded and a non-JSON request is made")
         class GetShortcutsForAllContentPropertiesAreExcludedAndNonJsonRequestIsMade {
             @BeforeEach

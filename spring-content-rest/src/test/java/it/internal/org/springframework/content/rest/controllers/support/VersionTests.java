@@ -22,6 +22,7 @@ import static org.springframework.test.web.servlet.request.MockMvcRequestBuilder
 import static org.springframework.test.web.servlet.result.MockMvcResultMatchers.header;
 import static org.springframework.test.web.servlet.result.MockMvcResultMatchers.status;
 
+@RestControllerMvcContextConfig
 public class VersionTests {
 
     private MockMvc mvc;
@@ -72,6 +73,7 @@ public class VersionTests {
     }
 
     @Nested
+    @RestControllerIntegrationTest
     @DisplayName("If-Match evaluated after content deletion")
     class IfMatchAfterContentDeletion {
         @Test
@@ -99,6 +101,7 @@ public class VersionTests {
     }
 
     @Nested
+    @RestControllerIntegrationTest
     @DisplayName("GET request to {store ID}")
     class Get {
         @Test
@@ -116,6 +119,7 @@ public class VersionTests {
     }
 
     @Nested
+    @RestControllerIntegrationTest
     @DisplayName("GET request to {store ID} with a matching If-None-Match header")
     class GetWithMatchingIfNoneMatchHeader {
         @Test
@@ -128,6 +132,7 @@ public class VersionTests {
     }
 
     @Nested
+    @RestControllerIntegrationTest
     @DisplayName("GET request to {store ID} with a non-matching If-None-Match header")
     class GetWithNonMatchingIfNoneMatchHeader {
         @Test
@@ -146,6 +151,7 @@ public class VersionTests {
     }
 
     @Nested
+    @RestControllerIntegrationTest
     @DisplayName("PUT to {store ID} with a matching If-Match header")
     class PutWithMatchingIfMatchHeader {
         @Test
@@ -177,6 +183,7 @@ public class VersionTests {
     }
 
     @Nested
+    @RestControllerIntegrationTest
     @DisplayName("DELETE to {store ID} with a matching If-Match header")
     class DeleteWithMatchingIfMatchHeader {
         @Test
@@ -197,6 +204,7 @@ public class VersionTests {
     }
 
     @Nested
+    @RestControllerIntegrationTest
     @DisplayName("PUT to {store ID} with a non-matching If-Match header")
     class PutWithNonMatchingIfMatchHeader {
         @Test
@@ -210,6 +218,7 @@ public class VersionTests {
     }
 
     @Nested
+    @RestControllerIntegrationTest
     @DisplayName("PUT to {store ID} with a matching If-None-Match header")
     class PutWithMatchingIfNoneMatchHeader {
         @Test
@@ -223,6 +232,7 @@ public class VersionTests {
     }
 
     @Nested
+    @RestControllerIntegrationTest
     @DisplayName("PUT to {store ID} with a non-matching If-None-Match header")
     class PutWithNonMatchingIfNoneMatchHeader {
         @Test
@@ -236,6 +246,7 @@ public class VersionTests {
     }
 
     @Nested
+    @RestControllerIntegrationTest
     @DisplayName("PUT to {store ID} with matching If-Match and If-None-Match headers")
     class PutWithMatchingIfMatchAndIfNoneMatchHeaders {
         @Test
@@ -250,6 +261,7 @@ public class VersionTests {
     }
 
     @Nested
+    @RestControllerIntegrationTest
     @DisplayName("POST to {store ID} with a non-matching If-Match header")
     class PostWithNonMatchingIfMatchHeader {
         @Test
@@ -263,6 +275,7 @@ public class VersionTests {
     }
 
     @Nested
+    @RestControllerIntegrationTest
     @DisplayName("DELETE to {store ID} with a non-matching If-Match header")
     class DeleteWithNonMatchingIfMatchHeader {
         @Test

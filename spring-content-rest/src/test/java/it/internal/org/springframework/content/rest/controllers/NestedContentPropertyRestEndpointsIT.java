@@ -70,11 +70,14 @@ public class NestedContentPropertyRestEndpointsIT {
     private MockMvc mvc;
 
     @Nested
+    @RestControllerIntegrationTest
     class NestedContentPropertyRESTEndpoints {
         @Nested
+        @RestControllerIntegrationTest
         @DisplayName("Given an entity with a simple content property")
         class EntityWithSimpleContentProperty {
             @Nested
+            @RestControllerIntegrationTest
             @DisplayName("Given a request to a non-existent entity")
             class NonExistentEntity {
                 @BeforeEach
@@ -91,6 +94,7 @@ public class NestedContentPropertyRestEndpointsIT {
             }
 
             @Nested
+            @RestControllerIntegrationTest
             @DisplayName("Given a POST to the entity endpoint with a multipart form request")
             class PostEntityEndpointWithMultipartFormRequest {
                 @BeforeEach
@@ -126,6 +130,7 @@ public class NestedContentPropertyRestEndpointsIT {
             }
 
             @Nested
+            @RestControllerIntegrationTest
             @DisplayName("Given a request to a non-existent content property")
             class NonExistentContentProperty {
                 @BeforeEach
@@ -142,9 +147,11 @@ public class NestedContentPropertyRestEndpointsIT {
             }
 
             @Nested
+            @RestControllerIntegrationTest
             @DisplayName("Given that it has no content")
             class HasNoContent {
                 @Nested
+                @RestControllerIntegrationTest
                 @DisplayName("GET to {repository ID}/child")
                 class GetContentProperty {
                     @BeforeEach
@@ -162,6 +169,7 @@ public class NestedContentPropertyRestEndpointsIT {
                 }
 
                 @Nested
+                @RestControllerIntegrationTest
                 @DisplayName("PUT to {repository ID}/child")
                 class PutContentProperty {
                     @BeforeEach
@@ -192,6 +200,7 @@ public class NestedContentPropertyRestEndpointsIT {
                 }
 
                 @Nested
+                @RestControllerIntegrationTest
                 @DisplayName("PUT to {repository ID}/child with JSON content")
                 class PutChildWithJsonContent {
                     @BeforeEach
@@ -224,9 +233,11 @@ public class NestedContentPropertyRestEndpointsIT {
             }
 
             @Nested
+            @RestControllerIntegrationTest
             @DisplayName("Given that it has content")
             class HasContent {
                 @Nested
+                @RestControllerIntegrationTest
                 @DisplayName("GET to {repository ID}/child")
                 class GetContentProperty {
                     @BeforeEach
@@ -263,6 +274,7 @@ public class NestedContentPropertyRestEndpointsIT {
                 }
 
                 @Nested
+                @RestControllerIntegrationTest
                 @DisplayName("GET to {repository ID}/child with a MIME type that matches a renderer")
                 class GetContentPropertyWithMimeTypeThatMatchesRenderer {
                     @BeforeEach
@@ -296,6 +308,7 @@ public class NestedContentPropertyRestEndpointsIT {
                 }
 
                 @Nested
+                @RestControllerIntegrationTest
                 @DisplayName("GET to {repository ID}/child with multiple MIME types the last of which matches content")
                 class GetWhenLastAcceptedMimeTypeMatches {
                     @BeforeEach
@@ -333,6 +346,7 @@ public class NestedContentPropertyRestEndpointsIT {
                 }
 
                 @Nested
+                @RestControllerIntegrationTest
                 @DisplayName("PUT to {repository ID}/child")
                 class PutContentProperty {
                     @BeforeEach
@@ -369,6 +383,7 @@ public class NestedContentPropertyRestEndpointsIT {
                 }
 
                 @Nested
+                @RestControllerIntegrationTest
                 @DisplayName("DELETE to {repository ID}/child")
                 class DeleteContentProperty {
                     @BeforeEach

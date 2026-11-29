@@ -31,6 +31,7 @@ public class CorsTests {
     }
 
     @Nested
+    @RestControllerIntegrationTest
     @DisplayName("An OPTIONS request from a known host")
     class OptionsFromKnownHost {
         @Test
@@ -44,6 +45,7 @@ public class CorsTests {
     }
 
     @Nested
+    @RestControllerIntegrationTest
     @DisplayName("An OPTIONS request from an unknown host")
     class OptionsFromUnknownHost {
         @Test
