@@ -1,11 +1,11 @@
 package it.internal.org.springframework.content.rest.controllers;
 
-import org.springframework.http.MediaType;
 import internal.org.springframework.content.rest.support.*;
 import internal.org.springframework.content.rest.support.EventListenerConfig.TestEventListener;
-import it.internal.org.springframework.content.rest.controllers.support.LastModifiedDateTests;
+import it.internal.org.springframework.content.rest.controllers.support.BaseUriContentApiProperties;
+import it.internal.org.springframework.content.rest.controllers.support.BaseUriLastModifiedDateTests;
+import it.internal.org.springframework.content.rest.controllers.support.BaseUriVersionTests;
 import it.internal.org.springframework.content.rest.controllers.support.RestControllerIntegrationTest;
-import it.internal.org.springframework.content.rest.controllers.support.VersionTests;
 import jakarta.servlet.ServletException;
 import org.apache.commons.io.IOUtils;
 import org.apache.commons.lang3.StringUtils;
@@ -19,10 +19,12 @@ import org.springframework.content.rest.config.HypermediaConfiguration;
 import org.springframework.content.rest.config.RestConfiguration;
 import org.springframework.content.test.support.TestSupportData;
 import org.springframework.data.rest.webmvc.config.RepositoryRestMvcConfiguration;
+import org.springframework.http.MediaType;
 import org.springframework.mock.web.MockHttpServletResponse;
 import org.springframework.mock.web.MockMultipartFile;
 import org.springframework.test.context.ActiveProfiles;
 import org.springframework.test.context.ContextConfiguration;
+import org.springframework.test.context.TestPropertySource;
 import org.springframework.test.context.junit.jupiter.SpringExtension;
 import org.springframework.test.context.web.WebAppConfiguration;
 import org.springframework.test.web.servlet.MockMvc;
@@ -152,12 +154,14 @@ public class ContentEntityRestEndpointsIT {
 
             @Nested
             @RestControllerIntegrationTest
-            @ContextConfiguration(classes = BaseUriSliceConfig.class)
+            @TestPropertySource(properties = {
+                BaseUriContentApiProperties.CONTENT_BASE_URI, BaseUriContentApiProperties.DATA_REST_BASE_PATH
+            })
             class ContentApiStorePaths {
                 @Nested
                 @RestControllerIntegrationTest
                 @DisplayName("Given an entity with @Version")
-                class EntityWithVersion extends VersionTests {
+                class EntityWithVersion extends BaseUriVersionTests {
                     @BeforeEach
                     void setUp() {
                         mvc = MockMvcBuilders.webAppContextSetup(context).build();
@@ -180,7 +184,7 @@ public class ContentEntityRestEndpointsIT {
                 @Nested
                 @RestControllerIntegrationTest
                 @DisplayName("Given an entity with @LastModifiedDate")
-                class EntityWithLastModifiedDate extends LastModifiedDateTests {
+                class EntityWithLastModifiedDate extends BaseUriLastModifiedDateTests {
                     @BeforeEach
                     void setUp() {
                         mvc = MockMvcBuilders.webAppContextSetup(context).build();

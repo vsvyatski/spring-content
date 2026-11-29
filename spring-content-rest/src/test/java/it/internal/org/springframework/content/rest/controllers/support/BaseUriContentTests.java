@@ -1,8 +1,7 @@
 package it.internal.org.springframework.content.rest.controllers.support;
 
 /**
- * Marker subclass of {@link ContentTests} for integration tests that use {@code /contentApi} store paths; the enclosing
- * IT or nested group must declare {@link internal.org.springframework.content.rest.support.BaseUriSliceConfig}.
+ * {@link ContentTests} scenarios for {@code /contentApi} paths; scenario nests add {@link RestControllerBaseUriMvcContextConfig}.
  *
  * @author Vladimir Svyatski
  */

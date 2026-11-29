@@ -1,8 +1,7 @@
 package it.internal.org.springframework.content.rest.controllers.support;
 
 /**
- * Marker subclass of {@link EntityTests} for base-uri ITs; enclosing IT must declare
- * {@link internal.org.springframework.content.rest.support.BaseUriSliceConfig}.
+ * {@link EntityTests} scenarios for {@code /contentApi} and {@code /api} paths.
  *
  * @author Vladimir Svyatski
  */

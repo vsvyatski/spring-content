@@ -1,8 +1,7 @@
 package it.internal.org.springframework.content.rest.controllers.support;
 
 /**
- * Marker subclass of {@link LastModifiedDateTests} for base-uri ITs; enclosing IT must declare
- * {@link internal.org.springframework.content.rest.support.BaseUriSliceConfig}.
+ * {@link LastModifiedDateTests} scenarios for {@code /contentApi} paths.
  *
  * @author Vladimir Svyatski
  */

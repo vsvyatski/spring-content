@@ -14,10 +14,8 @@ import org.springframework.web.servlet.config.annotation.DelegatingWebMvcConfigu
 import java.lang.annotation.*;
 
 /**
- * Default harness MVC slice (no {@link internal.org.springframework.content.rest.support.BaseUriSliceConfig}). Scenario
- * types carry this meta-annotation; enclosing ITs add {@code BaseUriSliceConfig} in their own {@link ContextConfiguration}
- * when scenarios target {@code /contentApi}. Do not put {@link RestControllerBaseUriMvcContextConfig} on scenario
- * subclasses inside those ITs — that replaces the IT context and breaks {@code @Autowired} on the outer class.
+ * Default harness MVC slice (no {@code /contentApi}) on {@link ContentTests}, {@link EntityTests}, and siblings. For
+ * {@code /contentApi} paths use {@link BaseUriContentTests} (scenario nests may add {@link RestControllerBaseUriMvcContextConfig}).
  *
  * @author Vladimir Svyatski
  */
