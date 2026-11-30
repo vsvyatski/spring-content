@@ -7,7 +7,7 @@ import jakarta.persistence.Access;
 import jakarta.persistence.AccessType;
 import jakarta.persistence.Entity;
 import jakarta.persistence.Table;
-import org.springframework.content.commons.config.ContentPropertyInfo;
+import org.springframework.content.commons.utils.PlacementService;
 import org.springframework.content.gcs.Bucket;
 import org.springframework.content.gcs.config.EnableGCPStorage;
 import org.springframework.content.gcs.config.GCPStorageConfigurer;
@@ -19,7 +19,6 @@ import org.springframework.content.test.support.jpa.DualContentJpaLongIdMimeEnti
 import org.springframework.context.annotation.Bean;
 import org.springframework.context.annotation.Configuration;
 import org.springframework.context.annotation.Import;
-import org.springframework.core.convert.converter.Converter;
 import org.springframework.data.jpa.repository.config.EnableJpaRepositories;
 import org.springframework.jdbc.datasource.embedded.EmbeddedDatabaseType;
 import org.springframework.orm.jpa.LocalContainerEntityManagerFactoryBean;
@@ -86,10 +85,13 @@ public class GCPStorageWithEntityConverterIT extends AbstractEntityConverterBuck
         @Bean
         public GCPStorageConfigurer configurer() {
             return registry -> {
-                registry.addConverter((Converter<ContentPropertyInfo<TestEntity, Serializable>, BlobId>) info -> BlobId.of(CUSTOM_BUCKET, info.contentId().toString()));
-                registry.addConverter((Converter<ContentPropertyInfo<FakeEntity, Serializable>, BlobId>) info -> {
-                    throw new IllegalStateException("wrong converter called");
-                });
+                PlacementService placement = (PlacementService) registry;
+                placement.addContentPropertyInfoConverter(TestEntity.class, Serializable.class, BlobId.class,
+                    info -> BlobId.of(CUSTOM_BUCKET, info.contentId().toString()));
+                placement.addContentPropertyInfoConverter(FakeEntity.class, Serializable.class, BlobId.class,
+                    info -> {
+                        throw new IllegalStateException("wrong converter called");
+                    });
             };
         }
     }
@@ -124,6 +126,6 @@ public class GCPStorageWithEntityConverterIT extends AbstractEntityConverterBuck
 
         @Bucket
         @SuppressWarnings("unused") // read by GCS entity-level @Bucket mapping
-        private final String bucket = DEFAULT_BUCKET;
+        public String bucket = DEFAULT_BUCKET;
     }
 }

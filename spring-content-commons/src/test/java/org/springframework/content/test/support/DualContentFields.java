@@ -1,5 +1,6 @@
 package org.springframework.content.test.support;
 
+import jakarta.persistence.MappedSuperclass;
 import org.springframework.content.commons.annotations.ContentId;
 import org.springframework.content.commons.annotations.ContentLength;
 
@@ -9,6 +10,7 @@ import org.springframework.content.commons.annotations.ContentLength;
  *
  * @author Vladimir Svyatski
  */
+@MappedSuperclass
 public class DualContentFields extends SingleContentFields implements DualContentAccessor {
 
     @ContentId
