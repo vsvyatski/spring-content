@@ -97,22 +97,22 @@ public class Application {
 	public CommandLineRunner demo(UserRepository repo, PictureStore store) {
 		return (args) -> {
 			// create a new user
-			User jbauer = new User("jbauer");
+			User jBauer = new User("JBauer");
 
 			// store a picture
 			WritableResource r = (WritableResource)store.getResource("/some/picture.jpeg");
 
-			try (InputStream is = new FileInputStream("/tmp/jbauer.jpg")) {
+			try (InputStream is = new FileInputStream("/tmp/JBauer.jpg")) {
 				try (OutputStream os = ((WritableResource)r).getOutputStream()) {
 					IOUtils.copyLarge(is, os);
 				}
 			}
 
 			// associate the Resource with the Entity
-			store.associate(jbauer, PropertyPath.from("profilePicture"), "/some/picture.jpeg");
+			store.associate(jBauer, PropertyPath.from("profilePicture"), "/some/picture.jpeg");
 
 			// save the user
-			repository.save(jbauer);
+			repository.save(jBauer);
 		};
 	}
 }
@@ -178,13 +178,13 @@ public class Application {
 	public CommandLineRunner demo(UserRepository repository, ProfilePictureStore store) {
 		return (args) -> {
 			// create a new user
-			User jbauer = new User("jbauer");
+			User jBauer = new User("JBauer");
 
 			// store profile picture
-			store.setContent(jbauer, PropertyPath.from("profilePicture"), new FileInputStream("/tmp/jbauer.jpg"));
+			store.setContent(jBauer, PropertyPath.from("profilePicture"), new FileInputStream("/tmp/JBauer.jpg"));
 
 			// save the user
-			repository.save(jbauer);
+			repository.save(jBauer);
 		};
 	}
 }
@@ -251,18 +251,18 @@ public class Application {
     public CommandLineRunner demo(UserRepository repository, ProfilePictureStore store) {
         return (args) -> {
             // create a new user
-            User jbauer = new User("jbauer");
+            User jBauer = new User("JBauer");
 
             // store profile picture
-            FileInputStream fis = new FileInputStream("/tmp/jbauer.jpg");
+            FileInputStream fis = new FileInputStream("/tmp/JBauer.jpg");
             int len = fis.available();
             ByteBuffer byteBuffer = ByteBuffer.allocate(len);
             Channels.newChannel(fis).read(byteBuffer);
 
-            store.setContent(jbauer, PropertyPath.from("profilePicture"), len, Flux.just(byteBuffer)))
-                .doOnSuccess(updatedJbauer -> {
+            store.setContent(jBauer, PropertyPath.from("profilePicture"), len, Flux.just(byteBuffer)))
+                .doOnSuccess(updatedJBauer -> {
                     // save the user
-                    repository.save(updatedJbauer).block(Duration.ofSeconds(10));
+                    repository.save(updatedJBauer).block(Duration.ofSeconds(10));
                 }).block(Duration.ofSeconds(10));
         };
     }

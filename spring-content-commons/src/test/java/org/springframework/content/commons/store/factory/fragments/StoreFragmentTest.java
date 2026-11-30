@@ -39,6 +39,7 @@ public class StoreFragmentTest {
 
         static final String GREETING_DEPENDENCY = "Spring Content";
 
+        @SuppressWarnings("SameReturnValue")
         @Bean
         String greetingDependency() {
             return GREETING_DEPENDENCY;

@@ -10,17 +10,13 @@ When enabled the Solr integration will forward all content to Solr for fulltext 
 Add the solrj to the classpath.
 
 ====
-[source, java]
+[source, xml]
 ----
 	<dependency>
 		<groupId>org.apache.solr</groupId>
 		<artifactId>solr-solrj</artifactId>
-		<version>5.5.3</version>			<1>
+		<version>10.1.0</version>			<!--1-->
 		<exclusions>
-			<exclusion>
-				<groupId>org.codehaus.woodstox</groupId>
-				<artifactId>wstx-asl</artifactId>
-			</exclusion>
 			<exclusion>
 				<artifactId>log4j</artifactId>
 				<groupId>log4j</groupId>

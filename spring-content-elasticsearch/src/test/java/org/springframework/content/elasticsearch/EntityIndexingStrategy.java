@@ -13,7 +13,7 @@ public class EntityIndexingStrategy implements IndexingStrategy, ApplicationList
     private static final String INDEX_NAME = FulltextJpaUuidDocumentEntity.class.getName().toLowerCase();
 
     @Override
-    public void setup() throws Exception {
+    public void setup() {
     }
 
     public String indexName() {
