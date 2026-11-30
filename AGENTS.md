@@ -123,7 +123,7 @@ Storage type selection uses `spring.content.storage.type.default` (FS is the def
 ## Build and test
 
 Artifacts are **Java 17–compatible** bytecode (`release` 17 in the parent POM — Spring baseline). Use JDK 17+ to run
-Maven 3.9.0+ (or the wrapper). `.mvn/jvm.config` passes `--enable-native-access=ALL-UNNAMED` with
+Maven 3.10.0+ (or the wrapper). `.mvn/jvm.config` passes `--enable-native-access=ALL-UNNAMED` with
 `-XX:+IgnoreUnrecognizedVMOptions` so JDK 17/21 ignore it; JDK 22+ applies it (quiet Jansi/JNA on newer runtimes). The
 `jdk-enable-test-native-access` profile adds the same Surefire fork flag when Maven runs on JDK 22+. On Windows with another
 JDK on `PATH`, source `scripts/wsl-java17-env.sh` in AlmaLinux WSL before `./mvnw` (Alma ships JDK 21 as the toolchain only;
@@ -166,7 +166,7 @@ pwsh ./scripts/Set-Revision.ps1 NEW_VERSION
 Pass `-BackupPoms` to keep Maven `versions:set-property` backup POMs (omitted by default). Tag releases in CI override
 with `-Drevision=${TAG}`.
 
-Check dependency, property, and plugin updates with `./mvnw` so the run matches the enforcer floor (`[3.9.0,)` on
+Check dependency, property, and plugin updates with `./mvnw` so the run matches the enforcer floor (`[3.10.0,)` on
 `maven-enforcer-plugin`):
 
 ```text
