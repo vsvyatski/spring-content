@@ -5,6 +5,7 @@ import internal.org.springframework.content.gcs.config.GCPStorageFactoryBean;
 import internal.org.springframework.content.gcs.config.GCPStorageRegistrar;
 import org.springframework.beans.factory.FactoryBean;
 import org.springframework.context.annotation.Import;
+import org.springframework.core.annotation.AliasFor;
 
 import java.lang.annotation.*;
 
@@ -22,6 +23,7 @@ public @interface EnableGCPStorage {
      *
      * @return base packages
      */
+    @AliasFor("basePackages")
     String[] value() default {};
 
     /**
@@ -31,6 +33,7 @@ public @interface EnableGCPStorage {
      *
      * @return base packages
      */
+    @AliasFor("value")
     String[] basePackages() default {};
 
     /**

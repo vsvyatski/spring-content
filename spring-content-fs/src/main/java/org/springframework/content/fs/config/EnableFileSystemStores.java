@@ -5,6 +5,7 @@ import internal.org.springframework.content.fs.config.FileSystemStoreFactoryBean
 import internal.org.springframework.content.fs.config.FileSystemStoreRegistrar;
 import org.springframework.beans.factory.FactoryBean;
 import org.springframework.context.annotation.Import;
+import org.springframework.core.annotation.AliasFor;
 
 import java.lang.annotation.*;
 
@@ -22,6 +23,7 @@ public @interface EnableFileSystemStores {
      *
      * @return the base package names
      */
+    @AliasFor("basePackages")
     String[] value() default {};
 
     /**
@@ -31,6 +33,7 @@ public @interface EnableFileSystemStores {
      *
      * @return the base package names
      */
+    @AliasFor("value")
     String[] basePackages() default {};
 
     /**
