@@ -135,13 +135,7 @@ public class StoreMethodInterceptorTest {
         }
     }
 
-    public static class ContentObject {
-        @MimeType
-        public String mimeType;
-
-        public ContentObject(String mimeType) {
-            this.mimeType = mimeType;
-        }
+    public record ContentObject(@MimeType String mimeType) {
     }
 
     @Nested

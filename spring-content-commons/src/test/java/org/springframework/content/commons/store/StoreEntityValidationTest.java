@@ -1,6 +1,5 @@
 package org.springframework.content.commons.store;
 
-import org.jspecify.annotations.Nullable;
 import org.junit.jupiter.api.DisplayName;
 import org.junit.jupiter.api.Test;
 import org.springframework.content.commons.property.PropertyPath;
@@ -97,13 +96,9 @@ class StoreEntityValidationTest {
     }
 
     private static <T> void assertRejectsNullArg(ValidationCall<T> call, String expectedMessage) {
-        T value = nullReference();
-        assertThatThrownBy(() -> call.validate(value))
-            .isInstanceOf(IllegalArgumentException.class).hasMessage(expectedMessage);
-    }
-
-    private static <T> @Nullable T nullReference() {
-        return null;
+        assertThatThrownBy(() -> call.validate(null))
+            .isInstanceOf(IllegalArgumentException.class)
+            .hasMessage(expectedMessage);
     }
 
     @FunctionalInterface

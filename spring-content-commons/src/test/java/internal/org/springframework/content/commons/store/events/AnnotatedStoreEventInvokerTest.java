@@ -74,7 +74,7 @@ public class AnnotatedStoreEventInvokerTest {
         return new HandlerInvocationCase(handlerMethodName, handlerParameterType, eventFactory, event -> event);
     }
 
-    @SuppressWarnings("unused") // handler methods registered via reflection
+    @SuppressWarnings({"unused", "EmptyMethod"})
     @StoreEventHandler
     public static class CustomEventHandler {
 
@@ -175,7 +175,7 @@ public class AnnotatedStoreEventInvokerTest {
         }
     }
 
-    @SuppressWarnings("unused") // handler methods registered via reflection
+    @SuppressWarnings({"unused", "EmptyMethod"})
     @StoreEventHandler
     public static class HighestPriorityCustomEventHandler {
 
