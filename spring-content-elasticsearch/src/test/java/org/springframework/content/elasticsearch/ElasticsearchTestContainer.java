@@ -8,8 +8,11 @@ import org.apache.hc.client5.http.auth.AuthScope;
 import org.apache.hc.client5.http.auth.UsernamePasswordCredentials;
 import org.apache.hc.client5.http.impl.auth.BasicCredentialsProvider;
 import org.apache.hc.core5.http.HttpHost;
+import org.awaitility.Awaitility;
 import org.testcontainers.elasticsearch.ElasticsearchContainer;
 import org.testcontainers.utility.DockerImageName;
+
+import java.time.Duration;
 
 /**
  * Elasticsearch {@link ElasticsearchIT} fixture aligned with Boot's {@code elasticsearch-java} client (9.x).
@@ -46,26 +49,53 @@ public class ElasticsearchTestContainer extends ElasticsearchContainer {
                 + "exec /bin/tini -s -- /usr/local/bin/docker-entrypoint.sh "
                 + ELASTICSEARCH_IMAGE_ENTRYPOINT);
         start();
+        awaitAuthenticatedPing();
     }
 
     public static ElasticsearchClient client() {
-        ElasticsearchTestContainer instance = Singleton.INSTANCE;
-        String host = instance.getHost();
-        int port = instance.getMappedPort(9200);
+        return Singleton.INSTANCE.newElasticsearchClient();
+    }
+
+    private Rest5Client newRestClient() {
+        String host = getHost();
+        int port = getMappedPort(9200);
         BasicCredentialsProvider credentials = new BasicCredentialsProvider();
         credentials.setCredentials(
             new AuthScope(host, port),
             new UsernamePasswordCredentials("elastic", ELASTICSEARCH_DEFAULT_PASSWORD.toCharArray()));
-        Rest5Client restClient = Rest5Client.builder(new HttpHost("https", host, port))
-            .setSSLContext(instance.createSslContextFromCa())
+        return Rest5Client.builder(new HttpHost("https", host, port))
+            .setSSLContext(createSslContextFromCa())
             .setHttpClientConfigCallback(http -> http.setDefaultCredentialsProvider(credentials))
             .build();
+    }
+
+    private ElasticsearchClient newElasticsearchClient() {
+        Rest5Client restClient = newRestClient();
         return new ElasticsearchClient(new Rest5ClientTransport(restClient, new JacksonJsonpMapper()));
     }
 
+    private boolean authenticatedPing() {
+        try (Rest5Client restClient = newRestClient()) {
+            ElasticsearchClient client = new ElasticsearchClient(new Rest5ClientTransport(restClient, new JacksonJsonpMapper()));
+            return client.ping().value();
+        } catch (Exception e) {
+            return false;
+        }
+    }
+
+    private void awaitAuthenticatedPing() {
+        Awaitility.await()
+            .atMost(Duration.ofMinutes(2))
+            .pollInterval(Duration.ofMillis(500))
+            .until(this::authenticatedPing);
+    }
+
     public static String getUrl() {
-        ElasticsearchTestContainer instance = Singleton.INSTANCE;
-        return formatHttpsUrl(instance.getHost(), instance.getMappedPort(9200));
+        return Singleton.INSTANCE.formatUrl();
+    }
+
+    private String formatUrl() {
+        return formatHttpsUrl(getHost(), getMappedPort(9200));
     }
 
     private static String formatHttpsUrl(String host, int port) {
