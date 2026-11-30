@@ -68,7 +68,6 @@ public class EnableS3StoresTest {
 
     @Configuration
     @EnableS3Stores(basePackages = TestSupportPackages.S3)
-    @Import(InfrastructureConfig.class)
     public static class MultiTenantConfig {
         @Bean("multiTenantClient")
         public S3Client multiTenantClient() {

@@ -1,12 +1,11 @@
-package internal.org.springframework.content.s3.it;
+package internal.org.springframework.content.s3.converterit;
 
 import jakarta.persistence.Access;
 import jakarta.persistence.AccessType;
 import jakarta.persistence.Entity;
 import jakarta.persistence.Table;
-import org.jspecify.annotations.NonNull;
 import org.mockito.ArgumentCaptor;
-import org.springframework.content.commons.config.ContentPropertyInfo;
+import org.springframework.content.commons.utils.PlacementService;
 import org.springframework.content.s3.Bucket;
 import org.springframework.content.s3.S3ObjectId;
 import org.springframework.content.s3.config.EnableS3Stores;
@@ -27,7 +26,13 @@ import org.springframework.orm.jpa.vendor.Database;
 import org.springframework.transaction.PlatformTransactionManager;
 import software.amazon.awssdk.core.sync.RequestBody;
 import software.amazon.awssdk.services.s3.S3Client;
-import software.amazon.awssdk.services.s3.model.*;
+import software.amazon.awssdk.services.s3.model.CreateBucketRequest;
+import software.amazon.awssdk.services.s3.model.DeleteObjectRequest;
+import software.amazon.awssdk.services.s3.model.HeadBucketRequest;
+import software.amazon.awssdk.services.s3.model.HeadObjectRequest;
+import software.amazon.awssdk.services.s3.model.NoSuchBucketException;
+import software.amazon.awssdk.services.s3.model.NoSuchKeyException;
+import software.amazon.awssdk.services.s3.model.PutObjectRequest;
 
 import javax.sql.DataSource;
 import java.io.Serializable;
@@ -39,6 +44,9 @@ import static org.mockito.ArgumentMatchers.any;
 import static org.mockito.Mockito.spy;
 import static org.mockito.Mockito.verify;
 
+/**
+ * @author Vladimir Svyatski
+ */
 public class S3StoreWithEntityConverterIT extends AbstractEntityConverterBucketIT {
 
     private static S3Client s3ClientSpy;
@@ -50,7 +58,7 @@ public class S3StoreWithEntityConverterIT extends AbstractEntityConverterBucketI
     private S3Client client;
 
     static Stream<Case> converterConfigs() {
-        return Stream.of(cases(TestConfig.class, CustomConverterConfig.class));
+        return Stream.of(cases(S3EntityConverterStoreConfig.class, CustomConverterConfig.class));
     }
 
     @Override
@@ -96,11 +104,10 @@ public class S3StoreWithEntityConverterIT extends AbstractEntityConverterBucketI
     }
 
     @Configuration
-    @EnableJpaRepositories(basePackages = {TestSupportPackages.JPA, "internal.org.springframework.content.s3.it"},
-        considerNestedRepositories = true)
-    @EnableS3Stores(basePackages = {TestSupportPackages.JPA, "internal.org.springframework.content.s3.it"})
+    @EnableJpaRepositories(basePackages = TestSupportPackages.JPA, considerNestedRepositories = true)
+    @EnableS3Stores(basePackages = TestSupportPackages.JPA)
     @Import(InfrastructureConfig.class)
-    public static class TestConfig {
+    public static class S3EntityConverterStoreConfig {
 
         @Bean
         public S3Client client() {
@@ -115,11 +122,11 @@ public class S3StoreWithEntityConverterIT extends AbstractEntityConverterBucketI
         @Bean
         public S3StoreConfigurer configurer() {
             return registry -> {
-                registry.addConverter(
-                    (@NonNull ContentPropertyInfo<TestEntity, Serializable> info) ->
-                        new S3ObjectId(CUSTOM_BUCKET, String.valueOf(info.contentId())));
-                registry.addConverter(
-                    (@NonNull ContentPropertyInfo<FakeEntity, Serializable> info) -> {
+                PlacementService placement = (PlacementService) registry;
+                placement.addContentPropertyInfoConverter(TestEntity.class, Serializable.class, S3ObjectId.class,
+                    info -> new S3ObjectId(CUSTOM_BUCKET, String.valueOf(info.contentId())));
+                placement.addContentPropertyInfoConverter(FakeEntity.class, Serializable.class, S3ObjectId.class,
+                    info -> {
                         throw new IllegalStateException("wrong converter called");
                     });
             };
@@ -137,7 +144,7 @@ public class S3StoreWithEntityConverterIT extends AbstractEntityConverterBucketI
         @Bean
         public LocalContainerEntityManagerFactoryBean entityManagerFactory() {
             return EmbeddedJpa.entityManagerFactory(
-                dataSource(), Database.H2, "internal.org.springframework.content.s3.it", TestSupportPackages.JPA);
+                dataSource(), Database.H2, "internal.org.springframework.content.s3.converterit", TestSupportPackages.JPA);
         }
 
         @Bean
@@ -156,6 +163,6 @@ public class S3StoreWithEntityConverterIT extends AbstractEntityConverterBucketI
 
         @Bucket
         @SuppressWarnings("unused") // read by S3 entity-level @Bucket mapping
-        private final String bucket = DEFAULT_BUCKET;
+        public String bucket = DEFAULT_BUCKET;
     }
 }
