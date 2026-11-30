@@ -41,7 +41,8 @@ public class LockingAndVersioningRestIT {
 
     private VersionedJpaContentDocumentEntity doc;
 
-    @RepositoryRestResource(path = "versionedDocuments")
+    @RepositoryRestResource(path = "versionedDocuments", collectionResourceRel = "versionedDocuments",
+        itemResourceRel = "versionedDocument")
     public interface VersionedDocumentAndVersioningRepository extends
         JpaRepository<VersionedJpaContentDocumentEntity, Long>,
         LockingAndVersioningRepository<VersionedJpaContentDocumentEntity> {

@@ -70,17 +70,18 @@ public final class ControllerUtils {
             return CollectionModel.of(content, getDefaultSelfLink());
         }
 
-        List<EntityModel<?>> resources = new ArrayList<>();
+        if (assembler != null) {
+            @SuppressWarnings("unchecked")
+            Iterable<Object> objects = (Iterable<Object>) entities;
+            return assembler.toCollectionModel(objects).add(getDefaultSelfLink());
+        }
 
+        List<EntityModel<?>> resources = new ArrayList<>();
         for (Object obj : entities) {
             if (obj == null) {
                 continue;
             }
-            if (assembler != null) {
-                resources.add(assembler.toModel(obj));
-            } else {
-                resources.add(EntityModel.of(obj));
-            }
+            resources.add(EntityModel.of(obj));
         }
 
         return CollectionModel.of(resources, getDefaultSelfLink());
