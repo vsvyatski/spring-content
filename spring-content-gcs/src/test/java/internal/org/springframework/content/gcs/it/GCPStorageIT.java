@@ -178,7 +178,7 @@ public class GCPStorageIT {
                         assertThat(genericResource.exists()).isTrue();
 
                         try (InputStream expected = TestSupportData.sampleTextStream()) {
-                            try (InputStream actual = genericResource.getInputStream()) {
+                            try (InputStream actual = Objects.requireNonNull(genericResource).getInputStream()) {
                                 boolean matches = IOUtils.contentEquals(expected, actual);
                                 assertThat(matches).isTrue();
                             }
@@ -236,7 +236,7 @@ public class GCPStorageIT {
                         assertThat(genericResource.exists()).isTrue();
 
                         try (InputStream expected = TestSupportData.sampleUpdatedTextStream()) {
-                            try (InputStream actual = genericResource.getInputStream()) {
+                            try (InputStream actual = Objects.requireNonNull(genericResource).getInputStream()) {
                                 assertThat(IOUtils.contentEquals(expected, actual)).isTrue();
                             }
                         }
@@ -413,7 +413,7 @@ public class GCPStorageIT {
                         void shouldNotHonorByteRanges() throws IOException {
                             // relies on REST-layer to serve byte range
                             Resource r = store.getResource(entity, PropertyPath.from("content"), new GetResourceParams("5-10"));
-                            try (InputStream is = r.getInputStream()) {
+                            try (InputStream is = Objects.requireNonNull(r).getInputStream()) {
                                 assertThat(IOUtils.toString(is, Charset.defaultCharset())).isEqualTo("Hello Client-side World!");
                             }
                         }
@@ -619,13 +619,14 @@ public class GCPStorageIT {
             @Test
             void shouldBeAbleToStoreNewContent() {
                 // content
-                try (InputStream content = store.getContent(entity)) {
+                try (InputStream content = Objects.requireNonNull(store.getContent(entity))) {
                     assertThat(IOUtils.contentEquals(TestSupportData.sampleTextStream(), content)).isTrue();
                 } catch (IOException ignored) {
                 }
 
                 //rendition
-                try (InputStream content = store.getContent(entity, PropertyPath.from("rendition"))) {
+                try (InputStream content = Objects.requireNonNull(
+                    store.getContent(entity, PropertyPath.from("rendition")))) {
                     assertThat(IOUtils.contentEquals(TestSupportData.sampleHtmlRenditionStream(), content)).isTrue();
                 } catch (IOException ignored) {
                 }
@@ -681,13 +682,14 @@ public class GCPStorageIT {
             @Test
             void shouldHaveUpdatedContent() throws IOException {
                 //content
-                try (InputStream content = store.getContent(entity)) {
+                try (InputStream content = Objects.requireNonNull(store.getContent(entity))) {
                     boolean matches = IOUtils.contentEquals(TestSupportData.sampleUpdatedTextStream(), content);
                     assertThat(matches).isTrue();
                 }
 
                 //rendition
-                try (InputStream content = store.getContent(entity, PropertyPath.from("rendition"))) {
+                try (InputStream content = Objects.requireNonNull(
+                    store.getContent(entity, PropertyPath.from("rendition")))) {
                     boolean matches = IOUtils.contentEquals(TestSupportData.sampleUpdatedHtmlRenditionStream(), content);
                     assertThat(matches).isTrue();
                 }
@@ -730,13 +732,14 @@ public class GCPStorageIT {
             @Test
             void shouldStoreOnlyNewContent() throws IOException {
                 //content
-                try (InputStream content = store.getContent(entity)) {
+                try (InputStream content = Objects.requireNonNull(store.getContent(entity))) {
                     boolean matches = IOUtils.contentEquals(TestSupportData.samplePartialUpdateStream(), content);
                     assertThat(matches).isTrue();
                 }
 
                 //rendition
-                try (InputStream content = store.getContent(entity, PropertyPath.from("rendition"))) {
+                try (InputStream content = Objects.requireNonNull(
+                    store.getContent(entity, PropertyPath.from("rendition")))) {
                     boolean matches = IOUtils.contentEquals(TestSupportData.samplePartialUpdateHtmlRenditionStream(), content);
                     assertThat(matches).isTrue();
                 }
@@ -781,7 +784,7 @@ public class GCPStorageIT {
                 store.setContent(entity, PropertyPath.from("content"), TestSupportData.sampleUpdatedTextStream(), new SetContentParams(-1, true, SetContentParams.ContentDisposition.CreateNew));
                 entity = repo.save(entity);
 
-                try (InputStream content = store.getContent(entity)) {
+                try (InputStream content = Objects.requireNonNull(store.getContent(entity))) {
                     boolean matches = IOUtils.contentEquals(TestSupportData.sampleUpdatedTextStream(), content);
                     assertThat(matches).isTrue();
                 }
@@ -1089,7 +1092,8 @@ public class GCPStorageIT {
                     EmbeddedContentJpaStringIdStore embeddedStore = context.getBean(EmbeddedContentJpaStringIdStore.class);
                     EmbeddedContentJpaStringIdEntity embedded = embeddedRepo.save(new EmbeddedContentJpaStringIdEntity());
                     embeddedStore.setContent(embedded, PropertyPath.from("content"), TestSupportData.sampleTextStream());
-                    try (InputStream is = embeddedStore.getContent(embedded, PropertyPath.from("content"))) {
+                    try (InputStream is = Objects.requireNonNull(
+                        embeddedStore.getContent(embedded, PropertyPath.from("content")))) {
                         assertThat(IOUtils.contentEquals(is, TestSupportData.sampleTextStream())).isTrue();
                     }
                 }

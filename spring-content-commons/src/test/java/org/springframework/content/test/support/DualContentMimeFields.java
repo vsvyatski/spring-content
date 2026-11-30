@@ -1,5 +1,6 @@
 package org.springframework.content.test.support;
 
+import jakarta.persistence.MappedSuperclass;
 import org.jspecify.annotations.Nullable;
 import org.springframework.content.commons.annotations.MimeType;
 
@@ -8,6 +9,7 @@ import org.springframework.content.commons.annotations.MimeType;
  *
  * @author Vladimir Svyatski
  */
+@MappedSuperclass
 public class DualContentMimeFields extends DualContentFields {
 
     @MimeType

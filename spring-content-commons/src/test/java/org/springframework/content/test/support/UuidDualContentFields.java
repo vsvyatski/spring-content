@@ -1,5 +1,6 @@
 package org.springframework.content.test.support;
 
+import jakarta.persistence.MappedSuperclass;
 import org.springframework.content.commons.annotations.ContentId;
 import org.springframework.content.commons.annotations.ContentLength;
 
@@ -10,6 +11,7 @@ import java.util.UUID;
  *
  * @author Vladimir Svyatski
  */
+@MappedSuperclass
 public class UuidDualContentFields extends UuidSingleContentFields implements UuidDualContentAccessor {
 
     @ContentId
