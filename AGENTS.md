@@ -123,8 +123,11 @@ Storage type selection uses `spring.content.storage.type.default` (FS is the def
 ## Build and test
 
 Artifacts are **Java 17–compatible** bytecode (`release` 17 in the parent POM — Spring baseline). Use JDK 17+ to run
-Maven 3.9.0+ (or the wrapper). On Windows with another JDK on `PATH`, source `scripts/wsl-java17-env.sh` in AlmaLinux WSL
-before `./mvnw` (Alma ships JDK 21 as the toolchain only; output stays 17).
+Maven 3.9.0+ (or the wrapper). `.mvn/jvm.config` passes `--enable-native-access=ALL-UNNAMED` with
+`-XX:+IgnoreUnrecognizedVMOptions` so JDK 17/21 ignore it; JDK 22+ applies it (quiet Jansi/JNA on newer runtimes). The
+`jdk-enable-test-native-access` profile adds the same Surefire fork flag when Maven runs on JDK 22+. On Windows with another
+JDK on `PATH`, source `scripts/wsl-java17-env.sh` in AlmaLinux WSL before `./mvnw` (Alma ships JDK 21 as the toolchain only;
+output stays 17).
 
 ```text
 ./mvnw clean install                    # default: unit tests only (*Test.java)
@@ -133,6 +136,15 @@ before `./mvnw` (Alma ships JDK 21 as the toolchain only; output stays 17).
 ```
 
 S3-related tests expect `AWS_REGION` (CI uses `us-west-1`). Set it locally when running those modules.
+
+When JVM or Surefire behavior is unclear (native-access flags, JDK 22+ vs CI’s 17), re-run the same Maven command with a
+JDK **17** runtime if `JAVA17_HOME` is set: assign `JAVA_HOME` to that directory (wrapper honors `JAVA_HOME`; not
+machine-wide). Example on Windows with **pwsh**:
+
+```text
+$env:JAVA_HOME = $env:JAVA17_HOME
+.\mvnw.cmd -pl <module> -P tests verify
+```
 
 Profiles:
 

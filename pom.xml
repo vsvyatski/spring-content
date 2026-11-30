@@ -79,6 +79,9 @@
 
     <!--suppress UnresolvedMavenProperty -->
     <docs.output.dir>../target/generated-docs/refs/${env.BUILD_TYPE}/</docs.output.dir>
+
+    <!-- Surefire fork JVM; jdk-enable-test-native-access profile on JDK 22+. -->
+    <test.jvm.enableNativeAccessArg></test.jvm.enableNativeAccessArg>
   </properties>
 
   <dependencyManagement>
@@ -229,7 +232,7 @@
         <artifactId>maven-surefire-plugin</artifactId>
         <version>3.6.1</version>
         <configuration>
-          <argLine>-javaagent:@{org.mockito:mockito-core:jar} -Xshare:off</argLine>
+          <argLine>-javaagent:@{org.mockito:mockito-core:jar} -Xshare:off ${test.jvm.enableNativeAccessArg}</argLine>
         </configuration>
       </plugin>
       <plugin>
@@ -245,6 +248,15 @@
   </build>
 
   <profiles>
+    <profile>
+      <id>jdk-enable-test-native-access</id>
+      <activation>
+        <jdk>[22,)</jdk>
+      </activation>
+      <properties>
+        <test.jvm.enableNativeAccessArg>--enable-native-access=ALL-UNNAMED</test.jvm.enableNativeAccessArg>
+      </properties>
+    </profile>
     <profile>
       <id>dev</id>
       <activation>
@@ -299,7 +311,7 @@
             <version>3.6.1</version>
             <configuration>
               <!--suppress UnresolvedMavenProperty -->
-              <argLine>${surefireArgLine} -javaagent:@{org.mockito:mockito-core:jar} -Xshare:off</argLine>
+              <argLine>${surefireArgLine} -javaagent:@{org.mockito:mockito-core:jar} -Xshare:off ${test.jvm.enableNativeAccessArg}</argLine>
               <skipTests>true</skipTests>
             </configuration>
             <executions>
