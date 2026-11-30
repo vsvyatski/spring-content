@@ -35,7 +35,7 @@ public class StoreFragmentsFactoryBean implements FactoryBean<StoreFragments>, B
     }
 
     @Override
-    public StoreFragments getObject() throws Exception {
+    public StoreFragments getObject() {
         return storeFragments;
     }
 

@@ -251,7 +251,7 @@ public class AbstractIndexServiceStoreEventListenerTest {
                     contentEntity = sampleContentEntity();
 
                     try {
-                        beforeSetEvent = new BeforeSetContentEvent(contentEntity, store, (InputStream) null);
+                        beforeSetEvent = new BeforeSetContentEvent(contentEntity, store, null);
                         listener.beforeSetContent(beforeSetEvent);
                     } catch (Throwable e) {
                         AbstractIndexServiceStoreEventListenerTest.this.e = e;
@@ -277,7 +277,7 @@ public class AbstractIndexServiceStoreEventListenerTest {
 
                     contentEntity = new SingleContentFields();
                     try {
-                        beforeSetEvent = new BeforeSetContentEvent(contentEntity, store, (InputStream) null);
+                        beforeSetEvent = new BeforeSetContentEvent(contentEntity, store, null);
                         listener.beforeSetContent(beforeSetEvent);
                     } catch (Throwable e) {
                         AbstractIndexServiceStoreEventListenerTest.this.e = e;

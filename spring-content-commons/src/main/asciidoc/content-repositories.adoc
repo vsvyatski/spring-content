@@ -31,7 +31,7 @@ public interface Store<SID extends Serializable> {
 	Resource getResource(SID id);		<1>
 }
 ----
-<1> Returns a Resource handle for the specified `id` 
+<1> Returns a Resource handle for the specified `id`
 ====
 
 For example, given a `PictureStore` that extends `Store` it is possible to store (retrieve and delete) pictures.
@@ -40,7 +40,7 @@ For example, given a `PictureStore` that extends `Store` it is possible to store
 
 `AssociativeStore` extends from `Store` allowing Spring Resource's to be associated with JPA Entities.
 
-[[content-repositories.associativestore]]
+[[content-repositories.associativeStore]]
 .AssociativeStore interface
 ====
 [source, java]
@@ -53,9 +53,9 @@ public interface AssociativeStore<SID extends Serializable> {
 	Resource getResource(S entity, PropertyPath path);			<4>
 }
 ----
-<1> Returns a Resource handle for the specified `id` 
+<1> Returns a Resource handle for the specified `id`
 <2> Associates the Resource `id` with the Entity `entity` at the PropertyPath `path`
-<3> Unassociates the Resource at the PropertyPath `path` from the entity  
+<3> Unassociates the Resource at the PropertyPath `path` from the entity
 <4> Returns a handle for the associated Resource at PropertyPath `path`
 ====
 
@@ -94,7 +94,7 @@ public class Application {
 	}
 
 	@Bean
-	public CommandLineRunner demo(UserRespository repo, PictureStore store) {
+	public CommandLineRunner demo(UserRepository repo, PictureStore store) {
 		return (args) -> {
 			// create a new user
 			User jbauer = new User("jbauer");
@@ -123,7 +123,7 @@ public class Application {
 
 `ContentStore` extends AssociativeStore and provides a more convenient API for managing associated content based on java `Stream`, rather than `Resource`.
 
-[[content-repositories.contentstore]]
+[[content-repositories.contentStore]]
 .ContentStore interface
 ====
 [source, java]
@@ -193,10 +193,10 @@ public class Application {
 
 == ReactiveContentStore
 
-`ReactiveContentStore` is an experimental Store that provides a reactive API for managing associated content based on 
+`ReactiveContentStore` is an experimental Store that provides a reactive API for managing associated content based on
 Mono and Flux reactive API.
 
-[[content-repositories.reactivecontentstore]]
+[[content-repositories.reactiveContentStore]]
 .ReactiveContentStore interface
 ====
 [source, java]
@@ -258,7 +258,7 @@ public class Application {
             int len = fis.available();
             ByteBuffer byteBuffer = ByteBuffer.allocate(len);
             Channels.newChannel(fis).read(byteBuffer);
-            
+
             store.setContent(jbauer, PropertyPath.from("profilePicture"), len, Flux.just(byteBuffer)))
                 .doOnSuccess(updatedJbauer -> {
                     // save the user
@@ -270,15 +270,15 @@ public class Application {
 ----
 ====
 
-Currently, S3 is the only storage module that supports this experimental API. 
+Currently, S3 is the only storage module that supports this experimental API.
 
 == Content Properties
 
-As we can see above content is "associated" by adding additional metadata about the content to the Entity.  This additional metadata is annotated with Spring Content annotations.  There are several.  The only mandatory annotation is `@ContentId`.  Other optional annotations include `@ContentLength`, `@MimeType` and `@OriginalFileName`.  These may be added to your entities when you need to capture this additional infomation about your associated content. 
+As we can see above content is "associated" by adding additional metadata about the content to the Entity.  This additional metadata is annotated with Spring Content annotations.  There are several.  The only mandatory annotation is `@ContentId`.  Other optional annotations include `@ContentLength`, `@MimeType` and `@OriginalFileName`.  These may be added to your entities when you need to capture this additional information about your associated content.
 
 When adding these optional annotations it is highly recommended that you correlate the field's name creating a "content property".  This allows for multiple pieces of content to be associated with the same entity, as shown in the following example.  When associating a single piece of content this is not necessary but still recommended.
 
-[[content-repositories.contentproperty]]
+[[content-repositories.contentProperty]]
 .Content Property
 ====
 [source, java]
@@ -333,7 +333,7 @@ store.setContent(user, PropertyPath.from("avatar"), avatarStream);
 
 If desired content properties can also be nested, as the following JPA example shows:
 
-[[content-repositories.nestedcontentproperty]]
+[[content-repositories.nestedContentProperty]]
 .Nested Content Properties
 ====
 [source, java]
@@ -391,8 +391,8 @@ store.setContent(user, PropertyPath.from("images/avatar"), avatarStream);
 [[content-repositories.multimodule]]
 == Using Stores with Multiple Spring Content Storage Modules
 
-Using a single Spring Content storage module in your application keeps things simple because all Storage beans 
-will use to that one Spring Content storage module as their implementation.  Sometimes, applications require 
+Using a single Spring Content storage module in your application keeps things simple because all Storage beans
+will use to that one Spring Content storage module as their implementation.  Sometimes, applications require
 more than one Spring Content storage module.  In such cases, a store definition must distinguish between storage
  technologies by extending one of the module-specific signature Store interfaces.
 
@@ -400,9 +400,9 @@ See <<signature_types,Signature Types>> for the signature types for the storage 
 
 === Manual Storage Override
 
-Because Spring Content provides an abstraction over storage it is also common to use one storage module for testing but another 
-for production.  For these cases it is possible to again include multiple Spring Content storage modules, 
-but use generic Store interfaces, rather than signature types, and instead specify the `spring.content.storage.type.default=<storage_module_id>` 
+Because Spring Content provides an abstraction over storage it is also common to use one storage module for testing but another
+for production.  For these cases it is possible to again include multiple Spring Content storage modules,
+but use generic Store interfaces, rather than signature types, and instead specify the `spring.content.storage.type.default=<storage_module_id>`
 property to manually set the storage implementation to be injected into your Storage beans.
 
 [[content-repositories.events]]
@@ -551,8 +551,8 @@ declare an instance of your annotated bean in your ApplicationContext.
 public class ContentStoreConfiguration {
 
 	@Bean
-	ExampeAnnotatedEventHandler exampleEventHandler() {
-		return new ExampeAnnotatedEventHandler();
+	ExampleAnnotatedEventHandler exampleEventHandler() {
+		return new ExampleAnnotatedEventHandler();
 	}
 }
 ----

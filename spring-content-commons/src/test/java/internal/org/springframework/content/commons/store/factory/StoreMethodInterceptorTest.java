@@ -40,7 +40,6 @@ import java.nio.file.Paths;
 import java.util.Collections;
 
 import static org.assertj.core.api.Assertions.assertThat;
-import static org.mockito.ArgumentMatchers.*;
 import static org.mockito.Mockito.*;
 
 public class StoreMethodInterceptorTest {
@@ -90,7 +89,6 @@ public class StoreMethodInterceptorTest {
             UuidSingleContentStore.class, new StoreImpl(contentStore, eventPublisher, CONTENT_COPY_ROOT));
     }
 
-    @SuppressWarnings("OverlyBroadCatchBlock")
     private void invokeInterceptor() {
         e = null;
         try {

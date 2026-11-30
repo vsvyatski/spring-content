@@ -11,7 +11,6 @@ import org.springframework.content.commons.store.events.*;
 import org.springframework.content.test.support.CommonsTestStores;
 import org.springframework.content.test.support.events.StoreEventSource;
 
-import java.io.InputStream;
 import java.io.Serializable;
 import java.util.function.BiConsumer;
 import java.util.function.BiFunction;
@@ -104,7 +103,7 @@ public class AbstractStoreEventListenerTest {
                 },
                 (consumer, source) -> verify(consumer).onAfterGetContent(eq(source))),
             caseForEvent("BeforeSetContent",
-                (source, contentStore) -> new BeforeSetContentEvent(source, contentStore, (InputStream) null),
+                (source, contentStore) -> new BeforeSetContentEvent(source, contentStore, null),
                 BeforeSetContentEvent.class,
                 (consumer, ev) -> {
                     ArgumentCaptor<BeforeSetContentEvent> captor = ArgumentCaptor.forClass(BeforeSetContentEvent.class);
