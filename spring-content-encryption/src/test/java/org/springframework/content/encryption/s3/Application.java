@@ -6,6 +6,7 @@ import org.apache.commons.lang3.ArrayUtils;
 import org.jspecify.annotations.NonNull;
 import org.springframework.boot.SpringApplication;
 import org.springframework.boot.autoconfigure.ImportAutoConfiguration;
+import org.springframework.boot.persistence.autoconfigure.EntityScan;
 import org.springframework.boot.autoconfigure.SpringBootApplication;
 import org.springframework.content.test.support.s3.LocalStack;
 import org.springframework.content.encryption.VaultContainerSupport;
@@ -30,6 +31,7 @@ import java.util.List;
 
 @SpringBootApplication(exclude = {FileSystemContentAutoConfiguration.class})
 @ImportAutoConfiguration(ContentRestAutoConfiguration.class)
+@EntityScan(basePackages = TestSupportPackages.ENCRYPTION)
 @EnableJpaRepositories(basePackages = TestSupportPackages.ENCRYPTION, considerNestedRepositories = true)
 @EnableS3Stores(basePackages = "org.springframework.content.encryption.s3")
 public class Application {

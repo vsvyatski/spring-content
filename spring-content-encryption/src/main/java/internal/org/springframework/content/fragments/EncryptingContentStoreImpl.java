@@ -2,6 +2,7 @@ package internal.org.springframework.content.fragments;
 
 import org.jspecify.annotations.NullMarked;
 import org.jspecify.annotations.Nullable;
+import org.springframework.beans.factory.ListableBeanFactory;
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.content.commons.fragments.ContentStoreAware;
 import org.springframework.content.commons.mappingcontext.ContentProperty;
@@ -9,33 +10,32 @@ import org.springframework.content.commons.mappingcontext.MappingContext;
 import org.springframework.content.commons.property.PropertyPath;
 import org.springframework.content.commons.store.*;
 import org.springframework.content.encryption.config.EncryptingContentStoreConfigurer;
+import org.springframework.core.ResolvableType;
 import org.springframework.core.io.InputStreamResource;
 import org.springframework.core.io.Resource;
 
 import java.io.IOException;
 import java.io.InputStream;
 import java.io.Serializable;
-import java.lang.reflect.ParameterizedType;
-import java.lang.reflect.Type;
-import java.util.Arrays;
-import java.util.List;
-import java.util.Optional;
 
+/**
+ * @author Vladimir Svyatski
+ */
 @NullMarked
 public class EncryptingContentStoreImpl<S, SID extends Serializable>
     implements ContentStore<S, SID>, ContentStoreAware {
 
     private final MappingContext mappingContext;
-    private final List<EncryptingContentStoreConfigurer<?>> configurers;
+    private final ListableBeanFactory beanFactory;
     private @Nullable ContentCryptoService<S, ?> cryptoService;
     private @Nullable ContentStore<S, SID> storeDelegate;
 
     @Autowired
     public EncryptingContentStoreImpl(
         @Autowired(required = false) @Nullable MappingContext mappingContext,
-        @Autowired(required = false) @Nullable List<EncryptingContentStoreConfigurer<?>> configurers) {
+        ListableBeanFactory beanFactory) {
         this.mappingContext = mappingContext != null ? mappingContext : new MappingContext("/", ".");
-        this.configurers = configurers != null ? configurers : List.of();
+        this.beanFactory = beanFactory;
     }
 
     @Override
@@ -197,30 +197,16 @@ public class EncryptingContentStoreImpl<S, SID extends Serializable>
      *
      * @see org.springframework.content.commons.config.AbstractStoreBeanDefinitionRegistrar#STORE_INTERFACE_CLASS_PROPERTY
      */
-    @SuppressWarnings("unused")
-    public void setStoreInterfaceClass(Class<? extends Store<?>> storeInterfaceClass) {
-        configure(storeInterfaceClass);
-    }
-
-    private void configure(Class<? extends Store<?>> storeInterfaceClass) {
+    @SuppressWarnings({"unused", "unchecked"}) // BeanWrapper property from AbstractStoreBeanDefinitionRegistrar
+    public void setStoreInterfaceClass(Class<?> storeInterfaceClass) {
+        Class<? extends Store<?>> storeType = (Class<? extends Store<?>>) storeInterfaceClass;
         EncryptingContentStoreConfigurationImpl<S> config = new EncryptingContentStoreConfigurationImpl<>();
-        for (EncryptingContentStoreConfigurer<?> configurer : configurers) {
-            Optional<Type> storeConfigurerType = Arrays.stream(configurer.getClass().getGenericInterfaces()).findFirst();
-            if (storeConfigurerType.isEmpty()) {
-                continue;
-            }
-
-            Type[] genericArguments = ((ParameterizedType) storeConfigurerType.get()).getActualTypeArguments();
-            if (genericArguments.length < 1) {
-                continue;
-            }
-
-            if (genericArguments[0].equals(storeInterfaceClass)) {
-                applyConfigurer(configurer, config);
-            }
+        ResolvableType configurerType = ResolvableType.forClassWithGenerics(
+            EncryptingContentStoreConfigurer.class, storeType);
+        for (String name : beanFactory.getBeanNamesForType(configurerType)) {
+            applyConfigurer(beanFactory.getBean(name, EncryptingContentStoreConfigurer.class), config);
         }
-
-        cryptoService = config.initializeCryptoService(mappingContext, storeInterfaceClass);
+        cryptoService = config.initializeCryptoService(mappingContext, storeType);
     }
 
     @SuppressWarnings("unchecked")

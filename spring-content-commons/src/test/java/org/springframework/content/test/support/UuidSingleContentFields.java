@@ -1,5 +1,7 @@
 package org.springframework.content.test.support;
 
+import jakarta.persistence.MappedSuperclass;
+
 import java.util.UUID;
 
 /**
@@ -7,6 +9,7 @@ import java.util.UUID;
  *
  * @author Vladimir Svyatski
  */
+@MappedSuperclass
 public class UuidSingleContentFields extends ContentFields<UUID> {
 
     public UuidSingleContentFields() {

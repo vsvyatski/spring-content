@@ -19,7 +19,8 @@ public final class LocalStack {
     }
 
     private static LocalStackContainer startLocalStack() {
-        LocalStackContainer container = new LocalStackContainer("localstack/localstack").withServices("s3");
+        // 4.14.0 is the last image that starts without LOCALSTACK_AUTH_TOKEN
+        LocalStackContainer container = new LocalStackContainer("localstack/localstack:4.14.0").withServices("s3");
         container.start();
         Runtime.getRuntime().addShutdownHook(new Thread(() -> {
             if (container.isRunning()) {

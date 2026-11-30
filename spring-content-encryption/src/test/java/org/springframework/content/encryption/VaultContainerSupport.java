@@ -9,13 +9,13 @@ import org.testcontainers.vault.VaultContainer;
  */
 public final class VaultContainerSupport {
 
-    private static volatile VaultContainer vaultContainer;
+    private static volatile VaultContainer<?> vaultContainer;
 
     private VaultContainerSupport() {
     }
 
-    public static VaultContainer getVaultContainer() {
-        VaultContainer existing = vaultContainer;
+    public static VaultContainer<?> getVaultContainer() {
+        VaultContainer<?> existing = vaultContainer;
         if (existing != null) {
             return existing;
         }
@@ -27,9 +27,9 @@ public final class VaultContainerSupport {
         }
     }
 
-    @SuppressWarnings("resource")
-    private static VaultContainer startVault() {
-        VaultContainer container = new VaultContainer("hashicorp/vault:1.1.3")
+    @SuppressWarnings("resource") // singleton; closed by the shutdown hook
+    private static VaultContainer<?> startVault() {
+        VaultContainer<?> container = new VaultContainer<>("hashicorp/vault:1.18.5")
             .withVaultToken("my-root-token")
             .withInitCommand("secrets enable transit");
         container.start();

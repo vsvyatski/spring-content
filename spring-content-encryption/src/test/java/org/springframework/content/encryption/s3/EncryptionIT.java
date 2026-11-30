@@ -135,7 +135,7 @@ public class EncryptionIT {
 
                 r = given()
                     .header("accept", "text/plain")
-                    .header("range", "bytes=19-27")
+                        .header("range", "bytes=18-27")
                     .get("/files/" + f.getId() + "/content")
                     .then()
                     .statusCode(HttpStatus.SC_PARTIAL_CONTENT)
