@@ -11,8 +11,11 @@ import org.springframework.content.test.support.fs.SingleContentFsStore;
 import org.springframework.context.annotation.AnnotationConfigApplicationContext;
 import org.springframework.context.annotation.Bean;
 import org.springframework.context.annotation.Configuration;
-import org.springframework.context.annotation.PropertySource;
+import org.springframework.core.env.MapPropertySource;
 
+import java.io.IOException;
+import java.nio.file.Files;
+import java.util.Map;
 import java.util.UUID;
 
 import static org.assertj.core.api.Assertions.assertThat;
@@ -22,21 +25,32 @@ import static org.mockito.Mockito.verify;
 
 public class EnableFileSystemStoresTest {
 
+    private static final String FILE_SYSTEM_ROOT_PROPERTY = "spring.content.fs.file-system-root";
+
     private FileSystemStoreConfigurer configurer;
     private AnnotationConfigApplicationContext context;
 
+    private static void addTestFilesystemRoot(AnnotationConfigApplicationContext context) {
+        String root;
+        try {
+            root = Files.createTempDirectory("sc-enable-fs-stores-").toAbsolutePath().toString();
+        } catch (IOException e) {
+            throw new IllegalStateException("Failed to create filesystem root for test", e);
+        }
+        context.getEnvironment().getPropertySources().addFirst(new MapPropertySource(
+            "enableFileSystemStoresTest", Map.of(FILE_SYSTEM_ROOT_PROPERTY, root)));
+    }
+
     @Configuration
     @EnableFileSystemStores(basePackages = "contains.no.fs.repositories")
-    @PropertySource("classpath:/test.properties")
     public static class EmptyConfig {
     }
 
     @Configuration
     @EnableFileSystemStores(basePackages = TestSupportPackages.FS)
-    @PropertySource("classpath:/test.properties")
     public static class TestConfig {
 
-        @Value("${spring.content.fs.filesystemRoot:#{null}}")
+        @Value("${spring.content.fs.file-system-root}")
         private String filesystemRoot;
 
         @Bean
@@ -47,10 +61,9 @@ public class EnableFileSystemStoresTest {
 
     @Configuration
     @EnableFileSystemStores(basePackageClasses = SingleContentFsStore.class)
-    @PropertySource("classpath:/test.properties")
     public static class BasePackageClassesConfig {
 
-        @Value("${spring.content.fs.filesystemRoot:#{null}}")
+        @Value("${spring.content.fs.file-system-root}")
         private String filesystemRoot;
 
         @Bean
@@ -61,10 +74,9 @@ public class EnableFileSystemStoresTest {
 
     @Configuration
     @EnableFileSystemStores(basePackages = TestSupportPackages.FS)
-    @PropertySource("classpath:/test.properties")
     public static class ConverterConfig {
 
-        @Value("${spring.content.fs.filesystemRoot:#{null}}")
+        @Value("${spring.content.fs.file-system-root}")
         private String filesystemRoot;
 
         @Bean
@@ -91,6 +103,7 @@ public class EnableFileSystemStoresTest {
             @BeforeEach
             void setUp() {
                 context = new AnnotationConfigApplicationContext();
+                addTestFilesystemRoot(context);
                 context.register(TestConfig.class);
                 context.refresh();
             }
@@ -122,6 +135,7 @@ public class EnableFileSystemStoresTest {
             @BeforeEach
             void setUp() {
                 context = new AnnotationConfigApplicationContext();
+                addTestFilesystemRoot(context);
                 context.register(ConverterConfig.class);
                 context.refresh();
                 configurer = context.getBean(FileSystemStoreConfigurer.class);
@@ -165,6 +179,7 @@ public class EnableFileSystemStoresTest {
             @BeforeEach
             void setUp() {
                 context = new AnnotationConfigApplicationContext();
+                addTestFilesystemRoot(context);
                 context.register(BasePackageClassesConfig.class);
                 context.refresh();
             }

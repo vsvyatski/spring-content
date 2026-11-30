@@ -25,6 +25,7 @@ import java.io.IOException;
 import java.io.InputStream;
 import java.nio.charset.Charset;
 import java.nio.file.Files;
+import java.util.Objects;
 
 import static org.assertj.core.api.Assertions.assertThat;
 import static org.mockito.Mockito.*;
@@ -65,7 +66,7 @@ public class BeforeSetEventIT {
     }
 
     @Nested
-    @DisplayName("When the content input stream is consumed by a beforesetevent")
+    @DisplayName("When the content input stream is consumed by a beforeSetEvent")
     class ContentInputStreamIsConsumedByBeforeSetEvent {
         @Test
         void shouldStillSetContentInStore() throws IOException {
@@ -73,8 +74,8 @@ public class BeforeSetEventIT {
             ByteArrayInputStream bais = new ByteArrayInputStream("Still here!".getBytes());
             te = store.setContent(te, bais);
             IOUtils.closeQuietly(bais);
-            try (InputStream foo = store.getContent(te)) {
-                assertThat("Still here!").isEqualTo(IOUtils.toString(foo, Charset.defaultCharset()));
+            try (InputStream content = Objects.requireNonNull(store.getContent(te))) {
+                assertThat("Still here!").isEqualTo(IOUtils.toString(content, Charset.defaultCharset()));
             }
 
             verify(ev, times(1)).handleBeforeSetContentEvent(any(BeforeSetContentEvent.class));
