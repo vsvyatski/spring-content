@@ -64,7 +64,7 @@ public class PostgresBlobResource extends AbstractBlobResource {
     }
 
     @Override
-    public @NonNull OutputStream getOutputStream() throws IOException {
+    public @NonNull OutputStream getOutputStream() {
         return new BufferedOutputStream(new PostgresBlobResourceOutputStream(this, getTemplate()), 10);
     }
 

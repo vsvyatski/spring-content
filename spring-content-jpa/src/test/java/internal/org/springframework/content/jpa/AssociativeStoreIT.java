@@ -23,6 +23,7 @@ import java.io.IOException;
 import java.io.InputStream;
 import java.io.OutputStream;
 import java.nio.charset.Charset;
+import java.util.Objects;
 
 import static org.assertj.core.api.Assertions.assertThat;
 
@@ -107,13 +108,14 @@ public class AssociativeStoreIT {
 
                         TransactionStatus status = txn.getTransaction(new DefaultTransactionDefinition());
 
-                        try (OutputStream os = ((WritableResource) resource).getOutputStream()) {
+                        try (OutputStream os = ((WritableResource) Objects.requireNonNull(resource)).getOutputStream()) {
                             os.write("Hello Client-side World!".getBytes());
                         }
 
                         txn.commit(status);
                         // relies on REST-layer to serve byte range
-                        Resource r = store.getResource(document, PropertyPath.from("content"), new GetResourceParams("5-10"));
+                        Resource r = Objects.requireNonNull(
+                            store.getResource(document, PropertyPath.from("content"), new GetResourceParams("5-10")));
                         try (InputStream is = r.getInputStream()) {
                             assertThat(IOUtils.toString(is, Charset.defaultCharset())).isEqualTo("Hello Client-side World!");
                         }

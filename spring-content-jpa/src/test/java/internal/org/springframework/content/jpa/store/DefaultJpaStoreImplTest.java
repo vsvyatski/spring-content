@@ -22,7 +22,6 @@ import java.io.OutputStream;
 import java.util.Random;
 
 import static org.assertj.core.api.Assertions.assertThat;
-import static org.mockito.ArgumentMatchers.*;
 import static org.mockito.Mockito.*;
 
 public class DefaultJpaStoreImplTest {

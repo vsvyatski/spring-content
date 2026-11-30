@@ -32,7 +32,7 @@ Spring Content JPA Stores are enabled with the following Java Config.
 @EnableJpaRepositories
 @EnableJpaStores
 @EnableTransactionManagement
-public static class ApplicationConfig {  
+public static class ApplicationConfig {
 
   @Bean
   public DataSource dataSource() {
@@ -94,10 +94,10 @@ stores using `@EnableJpaStores` (also only required when not using the boot star
 
 Binary content rows are stored in a single JDBC table named `SPRING_CONTENT_BLOBS`
 (`org.springframework.content.jpa.JpaContentBlob#TABLE_NAME` in Java).  The bundled `schema-*.sql` scripts create this
-table; column types for `content` differ by database (for example `oid` on PostgreSQL).
+table; column types for `content` differ by database (for example `oid` on Postgres).
 
 Upgrading from older releases that used a table named `BLOBS`: stop the application, rename the existing table to
-`SPRING_CONTENT_BLOBS` (for example `ALTER TABLE BLOBS RENAME TO SPRING_CONTENT_BLOBS` on PostgreSQL), then deploy.  The
+`SPRING_CONTENT_BLOBS` (for example `ALTER TABLE BLOBS RENAME TO SPRING_CONTENT_BLOBS` on Postgres), then deploy.  The
 shipped `schema-drop-*.sql` scripts drop only `SPRING_CONTENT_BLOBS`; they do not remove a legacy `BLOBS` table.
 
 == Accessing Content
@@ -123,7 +123,7 @@ plain JDBC query.  Use the MariaDB JDBC driver and InnoDB tables as shown in `sc
 
 === Postgresql
 
-The Postgresql implementation uses the OID field type and the Large Object API.  Whilst this provides properly chuncked
+The Postgresql implementation uses the OID field type and the Large Object API.  Whilst this provides properly chunked
 streams it does come with a significant performance disadvantage over bytea fields.
 
 Large Objects *must* be accessed within a transaction.  Therefore, Store API access must also be within a transaction.  For
