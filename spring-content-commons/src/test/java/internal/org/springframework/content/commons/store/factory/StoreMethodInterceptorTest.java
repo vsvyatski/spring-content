@@ -104,12 +104,16 @@ public class StoreMethodInterceptorTest {
             contentStoreFragment(contentStore, eventPublisher))));
     }
 
-    private void onBeforeSetContentPublishEvent(PublishEventAction action) {
-        doAnswer(action::doAction).when(publisher).publishEvent(isA(BeforeSetContentEvent.class));
+    private void onBeforeSetContentPublishEvent(BeforeSetContentEventAction action) {
+        doAnswer(invocation -> {
+            action.run(invocation);
+            return null;
+        }).when(publisher).publishEvent(isA(BeforeSetContentEvent.class));
     }
 
-    public interface PublishEventAction {
-        Object doAction(InvocationOnMock invocationOnMock) throws Exception;
+    @FunctionalInterface
+    private interface BeforeSetContentEventAction {
+        void run(InvocationOnMock invocation) throws Exception;
     }
 
     public static class TestMethodInvocation extends SimpleMethodInvocation {
@@ -256,11 +260,10 @@ public class StoreMethodInterceptorTest {
 
                 invocation = new TestMethodInvocation(store, setContentMethod, new Object(), new ByteArrayInputStream("test".getBytes()));
 
-                onBeforeSetContentPublishEvent((invocationOnMock) -> {
+                onBeforeSetContentPublishEvent(invocationOnMock -> {
                     try (InputStream is = ((BeforeSetContentEvent) invocationOnMock.getArgument(0)).getInputStream()) {
                         assertThat(IOUtils.toString(is, StandardCharsets.UTF_8)).isEqualTo("test");
                     }
-                    return null;
                 });
 
                 attachInterceptor(store, publisher);
@@ -301,11 +304,10 @@ public class StoreMethodInterceptorTest {
 
                 invocation = new TestMethodInvocation(store, setContentMethod, new Object(), new ByteArrayInputStream("test".getBytes()));
 
-                onBeforeSetContentPublishEvent((invocationOnMock) -> {
+                onBeforeSetContentPublishEvent(invocationOnMock -> {
                     InputStream is = ((BeforeSetContentEvent) invocationOnMock.getArgument(0)).getInputStream();
                     assertThat((char) is.read()).isEqualTo('t');
                     assertThat((char) is.read()).isEqualTo('e');
-                    return null;
                 });
 
                 attachInterceptor(store, publisher);
@@ -348,7 +350,8 @@ public class StoreMethodInterceptorTest {
 
                 invocation = new TestMethodInvocation(store, setContentMethod, new Object(), new ByteArrayInputStream("test".getBytes()));
 
-                onBeforeSetContentPublishEvent((invocationOnMock) -> null);
+                onBeforeSetContentPublishEvent(invocationOnMock -> {
+                });
 
                 attachInterceptor(store, publisher);
                 invokeInterceptor();
@@ -390,10 +393,9 @@ public class StoreMethodInterceptorTest {
 
                 invocation = new TestMethodInvocation(store, setContentMethod, new Object(), new ByteArrayInputStream("test".getBytes()));
 
-                onBeforeSetContentPublishEvent((invocationOnMock) -> {
+                onBeforeSetContentPublishEvent(invocationOnMock -> {
                     modifiedStream = new ByteArrayInputStream("encrypted".getBytes());
                     ((BeforeSetContentEvent) invocationOnMock.getArgument(0)).setInputStream(modifiedStream);
-                    return null;
                 });
 
                 attachInterceptor(store, publisher);
