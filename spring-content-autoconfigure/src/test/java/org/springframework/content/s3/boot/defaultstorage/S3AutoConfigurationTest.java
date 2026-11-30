@@ -12,7 +12,17 @@ import software.amazon.awssdk.services.s3.S3Client;
 
 public class S3AutoConfigurationTest {
 
+    private static final String AWS_REGION_PROPERTY = "aws.region";
+
     private ApplicationContextRunner contextRunner;
+
+    private static void useAwsRegion() {
+        System.setProperty(AWS_REGION_PROPERTY, "us-west-1");
+    }
+
+    private static void clearAwsRegion() {
+        System.clearProperty(AWS_REGION_PROPERTY);
+    }
 
     @SpringBootApplication(exclude = {ElasticsearchAutoConfiguration.class})
     @EnableS3Stores(basePackageClasses = S3AutoConfigurationTest.class)
@@ -27,6 +37,7 @@ public class S3AutoConfigurationTest {
         class DefaultStorageTypeOfS3 {
             @BeforeEach
             void setUp() {
+                useAwsRegion();
                 contextRunner = new ApplicationContextRunner()
                     .withConfiguration(AutoConfigurations.of(S3ContentAutoConfiguration.class));
 
@@ -35,6 +46,7 @@ public class S3AutoConfigurationTest {
 
             @AfterEach
             void tearDown() {
+                clearAwsRegion();
                 System.clearProperty("spring.content.storage.type.default");
             }
 
@@ -72,8 +84,14 @@ public class S3AutoConfigurationTest {
         class NoDefaultStorageType {
             @BeforeEach
             void setUp() {
+                useAwsRegion();
                 contextRunner = new ApplicationContextRunner()
                     .withConfiguration(AutoConfigurations.of(S3ContentAutoConfiguration.class));
+            }
+
+            @AfterEach
+            void tearDown() {
+                clearAwsRegion();
             }
 
             @Test

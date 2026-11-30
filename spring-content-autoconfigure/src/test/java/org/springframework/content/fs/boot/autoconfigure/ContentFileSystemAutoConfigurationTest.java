@@ -1,6 +1,7 @@
 package org.springframework.content.fs.boot.autoconfigure;
 
 import internal.org.springframework.content.fs.boot.autoconfigure.FileSystemContentAutoConfiguration;
+import internal.org.springframework.content.mongo.boot.autoconfigure.MongoContentAutoConfiguration;
 import internal.org.springframework.content.s3.boot.autoconfigure.S3ContentAutoConfiguration;
 import internal.org.springframework.content.solr.boot.autoconfigure.SolrAutoConfiguration;
 import internal.org.springframework.content.solr.boot.autoconfigure.SolrExtensionAutoConfiguration;
@@ -25,11 +26,17 @@ public class ContentFileSystemAutoConfigurationTest {
     public interface TestEntityContentStore extends FileSystemContentStore<SingleContentJpaLongIdEntity, String> {
     }
 
-    @SpringBootApplication(exclude = {SolrAutoConfiguration.class, SolrExtensionAutoConfiguration.class, S3ContentAutoConfiguration.class})
+    @SpringBootApplication(exclude = {
+        SolrAutoConfiguration.class, SolrExtensionAutoConfiguration.class, S3ContentAutoConfiguration.class,
+        MongoContentAutoConfiguration.class
+    })
     public static class TestConfig {
     }
 
-    @SpringBootApplication
+    @SpringBootApplication(exclude = {
+        SolrAutoConfiguration.class, SolrExtensionAutoConfiguration.class, S3ContentAutoConfiguration.class,
+        MongoContentAutoConfiguration.class
+    })
     public static class ConfigWithLoaderBean {
 
         @Bean
@@ -38,9 +45,20 @@ public class ContentFileSystemAutoConfigurationTest {
         }
     }
 
-    @SpringBootApplication
+    @SpringBootApplication(exclude = {
+        SolrAutoConfiguration.class, SolrExtensionAutoConfiguration.class, S3ContentAutoConfiguration.class,
+        MongoContentAutoConfiguration.class
+    })
     @EnableFileSystemStores
     public static class ConfigWithExplicitEnableFileSystemStores {
+    }
+
+    private static void useFilesystemDefaultStorage() {
+        System.setProperty("spring.content.storage.type.default", "fs");
+    }
+
+    private static void clearDefaultStorageProperty() {
+        System.clearProperty("spring.content.storage.type.default");
     }
 
     @Nested
@@ -48,8 +66,14 @@ public class ContentFileSystemAutoConfigurationTest {
     class DefaultConfiguration {
         @BeforeEach
         void setUp() {
+            useFilesystemDefaultStorage();
             contextRunner = new ApplicationContextRunner()
                 .withConfiguration(AutoConfigurations.of(FileSystemContentAutoConfiguration.class));
+        }
+
+        @AfterEach
+        void tearDown() {
+            clearDefaultStorageProperty();
         }
 
         @Test
@@ -63,6 +87,7 @@ public class ContentFileSystemAutoConfigurationTest {
     class EnvironmentSpecifyingFilesystemRootUsingSpringPrefix {
         @BeforeEach
         void setUp() {
+            useFilesystemDefaultStorage();
             contextRunner = new ApplicationContextRunner()
                 .withConfiguration(AutoConfigurations.of(FileSystemContentAutoConfiguration.class));
             System.setProperty("spring.content.fs.filesystem-root", "${java.io.tmpdir}/UPPERCASE/NOTATION/");
@@ -70,6 +95,7 @@ public class ContentFileSystemAutoConfigurationTest {
 
         @AfterEach
         void tearDown() {
+            clearDefaultStorageProperty();
             System.clearProperty("spring.content.fs.filesystem-root");
         }
 
@@ -87,8 +113,14 @@ public class ContentFileSystemAutoConfigurationTest {
     class ConfigurationThatContributesLoaderBean {
         @BeforeEach
         void setUp() {
+            useFilesystemDefaultStorage();
             contextRunner = new ApplicationContextRunner()
                 .withConfiguration(AutoConfigurations.of(FileSystemContentAutoConfiguration.class));
+        }
+
+        @AfterEach
+        void tearDown() {
+            clearDefaultStorageProperty();
         }
 
         @Test
@@ -115,8 +147,14 @@ public class ContentFileSystemAutoConfigurationTest {
     class ConfigurationWithExplicitEnableFileSystemStoresAnnotation {
         @BeforeEach
         void setUp() {
+            useFilesystemDefaultStorage();
             contextRunner = new ApplicationContextRunner()
                 .withConfiguration(AutoConfigurations.of(FileSystemContentAutoConfiguration.class));
+        }
+
+        @AfterEach
+        void tearDown() {
+            clearDefaultStorageProperty();
         }
 
         @Test

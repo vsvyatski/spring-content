@@ -41,7 +41,7 @@ public class JpaVersionsDatabaseInitializerTest {
     class InitializationIsEnabled {
         @BeforeEach
         void setUp() {
-            ds = new EmbeddedDatabaseBuilder().setType(EmbeddedDatabaseType.HSQL).build();
+            ds = new EmbeddedDatabaseBuilder().setType(EmbeddedDatabaseType.HSQL).generateUniqueName(true).build();
             props = new JpaVersionsProperties();
             initializer = new JpaVersionsDatabaseInitializer(ds, props);
             initializer.initializeDatabase();
@@ -58,7 +58,7 @@ public class JpaVersionsDatabaseInitializerTest {
     class InitializationIsDisabled {
         @BeforeEach
         void setUp() {
-            ds = new EmbeddedDatabaseBuilder().setType(EmbeddedDatabaseType.HSQL).build();
+            ds = new EmbeddedDatabaseBuilder().setType(EmbeddedDatabaseType.HSQL).generateUniqueName(true).build();
             props = new JpaVersionsProperties();
             props.getInitializer().setInitializeSchema(DatabaseInitializationMode.NEVER);
             initializer = new JpaVersionsDatabaseInitializer(ds, props);

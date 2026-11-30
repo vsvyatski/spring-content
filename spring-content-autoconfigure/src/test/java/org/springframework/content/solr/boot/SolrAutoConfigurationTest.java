@@ -1,6 +1,7 @@
 package org.springframework.content.solr.boot;
 
 import internal.org.springframework.content.elasticsearch.boot.autoconfigure.ElasticsearchAutoConfiguration;
+import internal.org.springframework.content.s3.boot.autoconfigure.S3ContentAutoConfiguration;
 import internal.org.springframework.content.solr.boot.autoconfigure.SolrAutoConfiguration;
 import org.assertj.core.api.Assertions;
 import org.junit.jupiter.api.BeforeEach;
@@ -18,7 +19,7 @@ public class SolrAutoConfigurationTest {
 
     private ApplicationContextRunner contextRunner;
 
-    @SpringBootApplication(exclude = ElasticsearchAutoConfiguration.class)
+    @SpringBootApplication(exclude = {ElasticsearchAutoConfiguration.class, S3ContentAutoConfiguration.class})
     public static class TestConfig {
     }
 
@@ -37,8 +38,7 @@ public class SolrAutoConfigurationTest {
             void shouldIncludeAutoconfiguredSolrIndexerBean() {
                 contextRunner.withUserConfiguration(TestConfig.class)
                     .run((context) ->
-                        Assertions.assertThat(context).getBean("solrFulltextIndexerEventListener")
-                            .isNotNull());
+                        Assertions.assertThat(context).getBean("solrFulltextIndexerEventListener").isNotNull());
             }
         }
     }
