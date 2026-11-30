@@ -13,7 +13,7 @@ import org.springframework.test.context.junit.jupiter.SpringExtension;
 
 import static org.assertj.core.api.Assertions.assertThat;
 
-@ActiveProfiles(profiles = "c")
+@ActiveProfiles(StoreCandidateProfiles.CONTENT)
 @ContextConfiguration(classes = StoreCandidateComponentProviderEnvironmentTest.StoreTestConfiguration.class)
 @ExtendWith(SpringExtension.class)
 public class StoreCandidateComponentProviderEnvironmentTest {

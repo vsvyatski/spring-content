@@ -8,6 +8,6 @@ import java.net.URI;
 /**
  * Store marker for profile scanning tests; instances are proxy-backed store beans, not compile-time impl classes.
  */
-@Profile("c")
+@Profile(StoreCandidateProfiles.CONTENT)
 public interface ProfileScopedContentUriStore extends ContentStore<Object, URI> {
 }
