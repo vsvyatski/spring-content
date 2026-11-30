@@ -11,7 +11,7 @@ import org.springframework.content.azure.Bucket;
 import org.springframework.content.azure.config.AzureStorageConfigurer;
 import org.springframework.content.azure.config.BlobId;
 import org.springframework.content.azure.config.EnableAzureStorage;
-import org.springframework.content.commons.config.ContentPropertyInfo;
+import org.springframework.content.commons.utils.PlacementService;
 import org.springframework.content.test.support.AbstractEntityConverterBucketIT;
 import org.springframework.content.test.support.EmbeddedJpa;
 import org.springframework.content.test.support.FakeEntity;
@@ -20,7 +20,6 @@ import org.springframework.content.test.support.jpa.DualContentJpaLongIdMimeEnti
 import org.springframework.context.annotation.Bean;
 import org.springframework.context.annotation.Configuration;
 import org.springframework.context.annotation.Import;
-import org.springframework.core.convert.converter.Converter;
 import org.springframework.data.jpa.repository.config.EnableJpaRepositories;
 import org.springframework.jdbc.datasource.embedded.EmbeddedDatabaseType;
 import org.springframework.orm.jpa.LocalContainerEntityManagerFactoryBean;
@@ -37,11 +36,13 @@ import static org.assertj.core.api.Assertions.assertThat;
 public class AzureStorageWithEntityConverterIT extends AbstractEntityConverterBucketIT {
 
     private static final BlobServiceClientBuilder builder = Azurite.getBlobServiceClientBuilder();
-    private static final BlobContainerClient containerClient = builder.buildClient().getBlobContainerClient("test");
 
     static {
-        if (!containerClient.exists()) {
-            containerClient.create();
+        for (String bucket : new String[]{INIT_BUCKET, DEFAULT_BUCKET, CUSTOM_BUCKET}) {
+            BlobContainerClient container = builder.buildClient().getBlobContainerClient(bucket);
+            if (!container.exists()) {
+                container.create();
+            }
         }
 
         System.setProperty("spring.content.azure.bucket", INIT_BUCKET);
@@ -87,11 +88,13 @@ public class AzureStorageWithEntityConverterIT extends AbstractEntityConverterBu
         @Bean
         public AzureStorageConfigurer configurer() {
             return registry -> {
-                registry.addConverter((Converter<ContentPropertyInfo<TestEntity, Serializable>, BlobId>) info -> new BlobId(CUSTOM_BUCKET, info.contentId().toString()));
-
-                registry.addConverter((Converter<ContentPropertyInfo<FakeEntity, Serializable>, BlobId>) info -> {
-                    throw new IllegalStateException("wrong converter called");
-                });
+                PlacementService placement = (PlacementService) registry;
+                placement.addContentPropertyInfoConverter(TestEntity.class, Serializable.class, BlobId.class,
+                    info -> new BlobId(CUSTOM_BUCKET, info.contentId().toString()));
+                placement.addContentPropertyInfoConverter(FakeEntity.class, Serializable.class, BlobId.class,
+                    info -> {
+                        throw new IllegalStateException("wrong converter called");
+                    });
             };
         }
     }
@@ -126,6 +129,6 @@ public class AzureStorageWithEntityConverterIT extends AbstractEntityConverterBu
 
         @Bucket
         @SuppressWarnings("unused") // read by Azure entity-level @Bucket mapping
-        private final String bucket = DEFAULT_BUCKET;
+        public String bucket = DEFAULT_BUCKET;
     }
 }

@@ -1,6 +1,7 @@
 package org.springframework.content.commons.utils;
 
 import org.jspecify.annotations.NonNull;
+import org.jspecify.annotations.NullMarked;
 import org.jspecify.annotations.Nullable;
 import org.springframework.content.commons.config.ContentPropertyInfo;
 import org.springframework.core.ResolvableType;
@@ -10,6 +11,7 @@ import org.springframework.core.convert.converter.ConditionalGenericConverter;
 import org.springframework.core.convert.converter.Converter;
 import org.springframework.core.convert.support.DefaultConversionService;
 
+import java.io.Serializable;
 import java.util.Collections;
 import java.util.Set;
 
@@ -67,10 +69,30 @@ public class PlacementServiceImpl extends DefaultConversionService implements Pl
                 throw new IllegalArgumentException(CONTENT_PROPERTY_INFO_GENERIC_PARAMETERS_MISSING_MESSAGE);
             }
 
-            addConverter(new ContentPropertyInfoConverterAdapter(converter, sourceType, targetType, entityClass, contentIdClass));
+            registerContentPropertyInfoConverter(converter, sourceType, targetType, entityClass, contentIdClass);
         } else {
             super.addConverter(converter);
         }
+    }
+
+    @Override
+    @NullMarked
+    public <E, SID extends Serializable, T> void addContentPropertyInfoConverter(
+        Class<E> entityType, Class<SID> contentIdType, Class<T> targetType,
+        Converter<? super ContentPropertyInfo<E, SID>, ? extends T> converter
+    ) {
+        ResolvableType sourceType = ResolvableType.forClassWithGenerics(ContentPropertyInfo.class, entityType,
+            contentIdType);
+        registerContentPropertyInfoConverter(converter, sourceType, ResolvableType.forClass(targetType), entityType,
+            contentIdType);
+    }
+
+    private void registerContentPropertyInfoConverter(
+        Converter<?, ?> converter, ResolvableType sourceType,
+        ResolvableType targetType, Class<?> entityClass, Class<?> contentIdClass
+    ) {
+        super.addConverter(
+            new ContentPropertyInfoConverterAdapter(converter, sourceType, targetType, entityClass, contentIdClass));
     }
 
     @Override

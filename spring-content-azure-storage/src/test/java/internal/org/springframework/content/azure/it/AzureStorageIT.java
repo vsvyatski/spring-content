@@ -42,14 +42,15 @@ import static org.assertj.core.api.Assertions.assertThat;
 public class AzureStorageIT {
 
     private static final BlobServiceClientBuilder builder = Azurite.getBlobServiceClientBuilder();
-    private static final BlobContainerClient client = builder.buildClient().getBlobContainerClient("test");
+    private static final String TEST_BUCKET = "azure-test-bucket";
+    private static final BlobContainerClient client = builder.buildClient().getBlobContainerClient(TEST_BUCKET);
 
     static {
         if (!client.exists()) {
             client.create();
         }
 
-        System.setProperty("spring.content.azure.bucket", "azure-test-bucket");
+        System.setProperty("spring.content.azure.bucket", TEST_BUCKET);
     }
 
     private DualContentJpaLongIdEntity entity;
@@ -109,7 +110,6 @@ public class AzureStorageIT {
                     repo = context.getBean(DualContentJpaLongIdRepository.class);
                     store = context.getBean(DualContentJpaLongIdStore.class);
 
-
                     resourceLocation = TestSupportData.UNASSOCIATED_RESOURCE_LOCATION;
 
                     genericResource = store.getResource(resourceLocation);
@@ -153,7 +153,6 @@ public class AzureStorageIT {
 
                         repo = context.getBean(DualContentJpaLongIdRepository.class);
                         store = context.getBean(DualContentJpaLongIdStore.class);
-
 
                         resourceLocation = TestSupportData.UNASSOCIATED_RESOURCE_LOCATION;
 
@@ -204,7 +203,6 @@ public class AzureStorageIT {
 
                         repo = context.getBean(DualContentJpaLongIdRepository.class);
                         store = context.getBean(DualContentJpaLongIdStore.class);
-
 
                         resourceLocation = TestSupportData.UNASSOCIATED_RESOURCE_LOCATION;
 
@@ -260,7 +258,6 @@ public class AzureStorageIT {
 
                         repo = context.getBean(DualContentJpaLongIdRepository.class);
                         store = context.getBean(DualContentJpaLongIdStore.class);
-
 
                         resourceLocation = TestSupportData.UNASSOCIATED_RESOURCE_LOCATION;
 
@@ -318,7 +315,6 @@ public class AzureStorageIT {
 
                     repo = context.getBean(DualContentJpaLongIdRepository.class);
                     store = context.getBean(DualContentJpaLongIdStore.class);
-
 
                     resourceLocation = TestSupportData.UNASSOCIATED_RESOURCE_LOCATION;
 
@@ -432,7 +428,6 @@ public class AzureStorageIT {
 
                             repo = context.getBean(DualContentJpaLongIdRepository.class);
                             store = context.getBean(DualContentJpaLongIdStore.class);
-
 
                             resourceLocation = TestSupportData.UNASSOCIATED_RESOURCE_LOCATION;
 
@@ -659,7 +654,6 @@ public class AzureStorageIT {
 
                 store.setContent(entity, TestSupportData.sampleUpdatedTextStream());
                 store.setContent(entity, PropertyPath.from("rendition"), TestSupportData.sampleUpdatedHtmlRenditionStream());
-                entity = repo.save(entity);
             }
 
             @AfterEach
@@ -705,7 +699,6 @@ public class AzureStorageIT {
 
                 store.setContent(entity, TestSupportData.samplePartialUpdateStream());
                 store.setContent(entity, PropertyPath.from("rendition"), TestSupportData.samplePartialUpdateHtmlRenditionStream());
-                entity = repo.save(entity);
             }
 
             @AfterEach
@@ -763,7 +756,6 @@ public class AzureStorageIT {
                 assertThat(c.getBlobClient(contentId).getBlockBlobClient().exists()).isTrue();
 
                 store.setContent(entity, PropertyPath.from("content"), TestSupportData.sampleUpdatedTextStream(), new SetContentParams(-1, true, SetContentParams.ContentDisposition.CreateNew));
-                entity = repo.save(entity);
 
                 try (InputStream content = store.getContent(entity)) {
                     boolean matches = IOUtils.contentEquals(TestSupportData.sampleUpdatedTextStream(), content);

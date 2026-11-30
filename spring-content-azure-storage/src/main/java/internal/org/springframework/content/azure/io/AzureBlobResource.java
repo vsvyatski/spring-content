@@ -1,6 +1,8 @@
 package internal.org.springframework.content.azure.io;
 
+import com.azure.storage.blob.BlobContainerClient;
 import com.azure.storage.blob.BlobServiceClient;
+import com.azure.storage.blob.specialized.BlockBlobClient;
 import org.jspecify.annotations.NullMarked;
 import org.jspecify.annotations.Nullable;
 import org.springframework.content.commons.io.DeletableResource;
@@ -8,6 +10,8 @@ import org.springframework.core.io.Resource;
 import org.springframework.core.io.WritableResource;
 import org.springframework.util.Assert;
 
+import java.io.ByteArrayInputStream;
+import java.io.ByteArrayOutputStream;
 import java.io.File;
 import java.io.IOException;
 import java.io.InputStream;
@@ -31,9 +35,19 @@ public class AzureBlobResource implements WritableResource, DeletableResource {
         this.delegate = delegate;
     }
 
+    private BlockBlobClient blockBlobClient() {
+        String blobName = getFilename();
+        Assert.notNull(blobName, "blob name required");
+        return client.getBlobContainerClient(bucket).getBlobClient(blobName).getBlockBlobClient();
+    }
+
     @Override
     public boolean exists() {
-        return delegate.exists();
+        String blobName = getFilename();
+        if (blobName == null) {
+            return delegate.exists();
+        }
+        return blockBlobClient().exists();
     }
 
     @Override
@@ -63,7 +77,14 @@ public class AzureBlobResource implements WritableResource, DeletableResource {
 
     @Override
     public long contentLength() throws IOException {
-        return delegate.contentLength();
+        String blobName = getFilename();
+        if (blobName == null) {
+            return delegate.contentLength();
+        }
+        if (!blockBlobClient().exists()) {
+            return 0;
+        }
+        return blockBlobClient().getProperties().getBlobSize();
     }
 
     @Override
@@ -88,7 +109,11 @@ public class AzureBlobResource implements WritableResource, DeletableResource {
 
     @Override
     public InputStream getInputStream() throws IOException {
-        return delegate.getInputStream();
+        String blobName = getFilename();
+        if (blobName == null) {
+            return delegate.getInputStream();
+        }
+        return blockBlobClient().openInputStream();
     }
 
     @Override
@@ -108,6 +133,47 @@ public class AzureBlobResource implements WritableResource, DeletableResource {
 
     @Override
     public OutputStream getOutputStream() throws IOException {
-        return ((WritableResource) delegate).getOutputStream();
+        String blobName = getFilename();
+        if (blobName == null) {
+            return ((WritableResource) delegate).getOutputStream();
+        }
+        return new ReplaceBlobOutputStream(blockBlobClient());
+    }
+
+    /**
+     * Spring Cloud Azure blob {@link OutputStream} implementations can leave trailing bytes when replaced
+     * content is shorter; upload the full buffer on close so overwrite matches other backends.
+     */
+    private static final class ReplaceBlobOutputStream extends OutputStream {
+
+        private final BlockBlobClient blockBlobClient;
+        private final ByteArrayOutputStream buffer = new ByteArrayOutputStream();
+
+        private ReplaceBlobOutputStream(BlockBlobClient blockBlobClient) {
+            this.blockBlobClient = blockBlobClient;
+        }
+
+        @Override
+        public void write(int b) {
+            buffer.write(b);
+        }
+
+        @Override
+        public void write(byte[] b, int off, int len) {
+            buffer.write(b, off, len);
+        }
+
+        @Override
+        public void close() {
+            byte[] bytes = buffer.toByteArray();
+            BlobContainerClient container = blockBlobClient.getContainerClient();
+            if (!container.exists()) {
+                container.create();
+            }
+            if (blockBlobClient.exists()) {
+                blockBlobClient.delete();
+            }
+            blockBlobClient.upload(new ByteArrayInputStream(bytes), bytes.length, true);
+        }
     }
 }
