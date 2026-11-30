@@ -7,8 +7,8 @@ import internal.org.springframework.content.s3.boot.autoconfigure.S3ContentAutoC
 import internal.org.springframework.content.solr.boot.autoconfigure.SolrAutoConfiguration;
 import internal.org.springframework.content.solr.boot.autoconfigure.SolrExtensionAutoConfiguration;
 import org.assertj.core.api.Assertions;
-import org.junit.jupiter.api.AfterEach;
 import org.junit.jupiter.api.BeforeEach;
+import org.junit.jupiter.api.DisplayName;
 import org.junit.jupiter.api.Nested;
 import org.junit.jupiter.api.Test;
 import org.springframework.boot.autoconfigure.AutoConfigurations;
@@ -22,7 +22,16 @@ import org.springframework.data.mongodb.gridfs.GridFsTemplate;
 
 import static org.mockito.Mockito.mock;
 
+/**
+ * Slice test for {@link MongoContentAutoConfiguration}: store bean registration only. Uses Mockito
+ * {@link MongoClient} and {@link GridFsTemplate} beans, not Testcontainers; GridFS wiring is covered in
+ * {@code spring-content-mongo}.
+ *
+ * @author Vladimir Svyatski
+ */
 public class ContentMongoAutoConfigurationTest {
+
+    private static final String DEFAULT_STORAGE_GRIDFS = "spring.content.storage.type.default=gridfs";
 
     private ApplicationContextRunner contextRunner;
 
@@ -51,25 +60,25 @@ public class ContentMongoAutoConfigurationTest {
     }
 
     @Nested
+    @DisplayName("Given GridFS default storage and mock Mongo infrastructure")
     class ContentMongoAutoConfiguration {
         @BeforeEach
         void setUp() {
-            System.setProperty("spring.content.storage.type.default", "gridfs");
             contextRunner = new ApplicationContextRunner()
                 .withConfiguration(AutoConfigurations.of(MongoContentAutoConfiguration.class))
-                .withUserConfiguration(MongoTestInfrastructure.class);
-        }
-
-        @AfterEach
-        void tearDown() {
-            System.clearProperty("spring.content.storage.type.default");
+                .withUserConfiguration(MongoTestInfrastructure.class)
+                .withPropertyValues(DEFAULT_STORAGE_GRIDFS);
         }
 
         @Test
-        void shouldLoadContext() {
+        @DisplayName("registers a content store when MongoClient and GridFsTemplate beans exist")
+        void shouldRegisterContentStoreWhenMongoInfrastructureIsPresent() {
             contextRunner.withUserConfiguration(TestConfig.class)
-                .run((context) ->
-                    Assertions.assertThat(context).hasSingleBean(TestEntityContentStore.class));
+                .run((context) -> {
+                    Assertions.assertThat(context).hasSingleBean(TestEntityContentStore.class);
+                    Assertions.assertThat(context).hasSingleBean(MongoClient.class);
+                    Assertions.assertThat(context).hasSingleBean(GridFsTemplate.class);
+                });
         }
     }
 }

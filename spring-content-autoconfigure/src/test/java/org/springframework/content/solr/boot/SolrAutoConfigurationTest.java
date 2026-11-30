@@ -1,6 +1,8 @@
 package org.springframework.content.solr.boot;
 
 import internal.org.springframework.content.elasticsearch.boot.autoconfigure.ElasticsearchAutoConfiguration;
+import internal.org.springframework.content.fs.boot.autoconfigure.FileSystemContentAutoConfiguration;
+import internal.org.springframework.content.mongo.boot.autoconfigure.MongoContentAutoConfiguration;
 import internal.org.springframework.content.s3.boot.autoconfigure.S3ContentAutoConfiguration;
 import internal.org.springframework.content.solr.boot.autoconfigure.SolrAutoConfiguration;
 import org.assertj.core.api.Assertions;
@@ -19,7 +21,10 @@ public class SolrAutoConfigurationTest {
 
     private ApplicationContextRunner contextRunner;
 
-    @SpringBootApplication(exclude = {ElasticsearchAutoConfiguration.class, S3ContentAutoConfiguration.class})
+    @SpringBootApplication(exclude = {
+        ElasticsearchAutoConfiguration.class, S3ContentAutoConfiguration.class,
+        FileSystemContentAutoConfiguration.class, MongoContentAutoConfiguration.class
+    })
     public static class TestConfig {
     }
 

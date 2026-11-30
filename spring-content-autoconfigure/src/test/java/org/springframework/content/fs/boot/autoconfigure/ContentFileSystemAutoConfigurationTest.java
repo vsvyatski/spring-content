@@ -21,6 +21,8 @@ import org.springframework.context.annotation.Bean;
 
 public class ContentFileSystemAutoConfigurationTest {
 
+    private static final String DEFAULT_STORAGE_FS = "spring.content.storage.type.default=fs";
+
     private ApplicationContextRunner contextRunner;
 
     public interface TestEntityContentStore extends FileSystemContentStore<SingleContentJpaLongIdEntity, String> {
@@ -53,12 +55,14 @@ public class ContentFileSystemAutoConfigurationTest {
     public static class ConfigWithExplicitEnableFileSystemStores {
     }
 
-    private static void useFilesystemDefaultStorage() {
-        System.setProperty("spring.content.storage.type.default", "fs");
-    }
-
-    private static void clearDefaultStorageProperty() {
-        System.clearProperty("spring.content.storage.type.default");
+    private ApplicationContextRunner filesystemContextRunner(String... extraProperties) {
+        ApplicationContextRunner runner = new ApplicationContextRunner()
+            .withConfiguration(AutoConfigurations.of(FileSystemContentAutoConfiguration.class))
+            .withPropertyValues(DEFAULT_STORAGE_FS);
+        if (extraProperties.length > 0) {
+            runner = runner.withPropertyValues(extraProperties);
+        }
+        return runner;
     }
 
     @Nested
@@ -66,14 +70,7 @@ public class ContentFileSystemAutoConfigurationTest {
     class DefaultConfiguration {
         @BeforeEach
         void setUp() {
-            useFilesystemDefaultStorage();
-            contextRunner = new ApplicationContextRunner()
-                .withConfiguration(AutoConfigurations.of(FileSystemContentAutoConfiguration.class));
-        }
-
-        @AfterEach
-        void tearDown() {
-            clearDefaultStorageProperty();
+            contextRunner = filesystemContextRunner();
         }
 
         @Test
@@ -87,16 +84,8 @@ public class ContentFileSystemAutoConfigurationTest {
     class EnvironmentSpecifyingFilesystemRootUsingSpringPrefix {
         @BeforeEach
         void setUp() {
-            useFilesystemDefaultStorage();
-            contextRunner = new ApplicationContextRunner()
-                .withConfiguration(AutoConfigurations.of(FileSystemContentAutoConfiguration.class));
-            System.setProperty("spring.content.fs.filesystem-root", "${java.io.tmpdir}/UPPERCASE/NOTATION/");
-        }
-
-        @AfterEach
-        void tearDown() {
-            clearDefaultStorageProperty();
-            System.clearProperty("spring.content.fs.filesystem-root");
+            contextRunner = filesystemContextRunner(
+                "spring.content.fs.filesystem-root=${java.io.tmpdir}/UPPERCASE/NOTATION/");
         }
 
         @Test
@@ -113,14 +102,7 @@ public class ContentFileSystemAutoConfigurationTest {
     class ConfigurationThatContributesLoaderBean {
         @BeforeEach
         void setUp() {
-            useFilesystemDefaultStorage();
-            contextRunner = new ApplicationContextRunner()
-                .withConfiguration(AutoConfigurations.of(FileSystemContentAutoConfiguration.class));
-        }
-
-        @AfterEach
-        void tearDown() {
-            clearDefaultStorageProperty();
+            contextRunner = filesystemContextRunner();
         }
 
         @Test
@@ -147,14 +129,7 @@ public class ContentFileSystemAutoConfigurationTest {
     class ConfigurationWithExplicitEnableFileSystemStoresAnnotation {
         @BeforeEach
         void setUp() {
-            useFilesystemDefaultStorage();
-            contextRunner = new ApplicationContextRunner()
-                .withConfiguration(AutoConfigurations.of(FileSystemContentAutoConfiguration.class));
-        }
-
-        @AfterEach
-        void tearDown() {
-            clearDefaultStorageProperty();
+            contextRunner = filesystemContextRunner();
         }
 
         @Test

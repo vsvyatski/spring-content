@@ -12,16 +12,18 @@ import software.amazon.awssdk.services.s3.S3Client;
 
 public class S3AutoConfigurationTest {
 
-    private static final String AWS_REGION_PROPERTY = "aws.region";
+    private static final String AWS_REGION_SYSTEM = "aws.region=us-west-1";
 
     private ApplicationContextRunner contextRunner;
 
-    private static void useAwsRegion() {
-        System.setProperty(AWS_REGION_PROPERTY, "us-west-1");
-    }
-
-    private static void clearAwsRegion() {
-        System.clearProperty(AWS_REGION_PROPERTY);
+    private ApplicationContextRunner s3ContextRunner(String... storageProperties) {
+        ApplicationContextRunner runner = new ApplicationContextRunner()
+            .withConfiguration(AutoConfigurations.of(S3ContentAutoConfiguration.class))
+            .withSystemProperties(AWS_REGION_SYSTEM);
+        if (storageProperties.length > 0) {
+            runner = runner.withPropertyValues(storageProperties);
+        }
+        return runner;
     }
 
     @SpringBootApplication(exclude = {ElasticsearchAutoConfiguration.class})
@@ -37,17 +39,7 @@ public class S3AutoConfigurationTest {
         class DefaultStorageTypeOfS3 {
             @BeforeEach
             void setUp() {
-                useAwsRegion();
-                contextRunner = new ApplicationContextRunner()
-                    .withConfiguration(AutoConfigurations.of(S3ContentAutoConfiguration.class));
-
-                System.setProperty("spring.content.storage.type.default", "s3");
-            }
-
-            @AfterEach
-            void tearDown() {
-                clearAwsRegion();
-                System.clearProperty("spring.content.storage.type.default");
+                contextRunner = s3ContextRunner("spring.content.storage.type.default=s3");
             }
 
             @Test
@@ -62,15 +54,7 @@ public class S3AutoConfigurationTest {
         class DefaultStorageTypeOtherThanS3 {
             @BeforeEach
             void setUp() {
-                contextRunner = new ApplicationContextRunner()
-                    .withConfiguration(AutoConfigurations.of(S3ContentAutoConfiguration.class));
-
-                System.setProperty("spring.content.storage.type.default", "fs");
-            }
-
-            @AfterEach
-            void tearDown() {
-                System.clearProperty("spring.content.storage.type.default");
+                contextRunner = s3ContextRunner("spring.content.storage.type.default=fs");
             }
 
             @Test
@@ -84,14 +68,7 @@ public class S3AutoConfigurationTest {
         class NoDefaultStorageType {
             @BeforeEach
             void setUp() {
-                useAwsRegion();
-                contextRunner = new ApplicationContextRunner()
-                    .withConfiguration(AutoConfigurations.of(S3ContentAutoConfiguration.class));
-            }
-
-            @AfterEach
-            void tearDown() {
-                clearAwsRegion();
+                contextRunner = s3ContextRunner();
             }
 
             @Test
