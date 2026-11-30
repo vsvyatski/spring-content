@@ -1,5 +1,6 @@
 package it.rest.versioning;
 
+import org.springframework.http.HttpHeaders;
 import org.springframework.http.MediaType;
 import io.restassured.module.mockmvc.RestAssuredMockMvc;
 import io.restassured.path.json.JsonPath;
@@ -15,12 +16,14 @@ import org.springframework.boot.test.context.SpringBootTest.WebEnvironment;
 import org.springframework.content.fs.store.FileSystemContentStore;
 import org.springframework.content.rest.StoreRestResource;
 import org.springframework.data.jpa.repository.JpaRepository;
-import org.springframework.security.test.web.servlet.request.SecurityMockMvcRequestPostProcessors;
+import org.springframework.data.rest.core.annotation.RepositoryRestResource;
 import org.springframework.test.context.junit.jupiter.SpringExtension;
 import org.springframework.versions.LockingAndVersioningRepository;
 import org.springframework.versions.test.support.jpa.VersionedJpaContentDocumentEntity;
 import org.springframework.web.context.WebApplicationContext;
 
+import java.nio.charset.StandardCharsets;
+import java.util.Base64;
 import java.util.UUID;
 
 import static io.restassured.module.mockmvc.RestAssuredMockMvc.given;
@@ -38,6 +41,7 @@ public class LockingAndVersioningRestIT {
 
     private VersionedJpaContentDocumentEntity doc;
 
+    @RepositoryRestResource(path = "versionedDocuments")
     public interface VersionedDocumentAndVersioningRepository extends
         JpaRepository<VersionedJpaContentDocumentEntity, Long>,
         LockingAndVersioningRepository<VersionedJpaContentDocumentEntity> {
@@ -66,7 +70,7 @@ public class LockingAndVersioningRestIT {
             void shouldBeAbleToVersionEntityAndItsContent() {
                 // assert content does not exist
                 given()
-                    .auth().with(SecurityMockMvcRequestPostProcessors.user("paul123").password("password"))
+                    .header(HttpHeaders.AUTHORIZATION, basicAuth("paul123"))
                     .when()
                     .get("/versionedDocumentsContent/" + doc.getId())
                     .then()
@@ -79,7 +83,7 @@ public class LockingAndVersioningRestIT {
                 given()
                     .contentType("plain/text")
                     .body(newContent.getBytes())
-                    .auth().with(SecurityMockMvcRequestPostProcessors.user("paul123").password("password"))
+                    .header(HttpHeaders.AUTHORIZATION, basicAuth("paul123"))
                     .when()
                     .put("/versionedDocumentsContent/" + doc.getId())
                     .then()
@@ -87,7 +91,7 @@ public class LockingAndVersioningRestIT {
 
                 // assert that it now exists
                 var response1 = given()
-                    .auth().with(SecurityMockMvcRequestPostProcessors.user("paul123").password("password"))
+                    .header(HttpHeaders.AUTHORIZATION, basicAuth("paul123"))
                     .header("accept", "plain/text")
                     .get("/versionedDocumentsContent/" + doc.getId())
                     .then()
@@ -97,7 +101,7 @@ public class LockingAndVersioningRestIT {
                 assertThat(response1.asString()).isEqualTo(newContent);
 
                 given()
-                    .auth().with(SecurityMockMvcRequestPostProcessors.user("paul123").password("password"))
+                    .header(HttpHeaders.AUTHORIZATION, basicAuth("paul123"))
                     .header("accept", MediaType.APPLICATION_JSON_VALUE)
                     .put("/versionedDocuments/" + doc.getId() + "/lock")
                     .then()
@@ -105,7 +109,7 @@ public class LockingAndVersioningRestIT {
 
                 // POST the new content as john
                 given()
-                    .auth().with(SecurityMockMvcRequestPostProcessors.user("john123").password("password"))
+                    .header(HttpHeaders.AUTHORIZATION, basicAuth("john123"))
                     .contentType("plain/text")
                     .body("john's content".getBytes())
                     .when()
@@ -115,7 +119,7 @@ public class LockingAndVersioningRestIT {
 
                 JsonPath response =
                     given()
-                        .auth().with(SecurityMockMvcRequestPostProcessors.user("paul123").password("password"))
+                        .header(HttpHeaders.AUTHORIZATION, basicAuth("paul123"))
                         .contentType(MediaType.APPLICATION_JSON_VALUE)
                         .body("{\"number\":\"1.1\",\"label\":\"some minor changes\"}".getBytes())
                         .put("/versionedDocuments/" + doc.getId() + "/version")
@@ -126,7 +130,7 @@ public class LockingAndVersioningRestIT {
 
                 response =
                     given()
-                        .auth().with(SecurityMockMvcRequestPostProcessors.user("paul123").password("password"))
+                        .header(HttpHeaders.AUTHORIZATION, basicAuth("paul123"))
                         .get("/versionedDocuments/findAllVersionsLatest")
                         .then()
                         .statusCode(HttpStatus.SC_OK)
@@ -136,7 +140,7 @@ public class LockingAndVersioningRestIT {
 
                 response =
                     given()
-                        .auth().with(SecurityMockMvcRequestPostProcessors.user("paul123").password("password"))
+                        .header(HttpHeaders.AUTHORIZATION, basicAuth("paul123"))
                         .get("/versionedDocuments/" + (doc.getId() + 1) + "/findAllVersions")
                         .then()
                         .statusCode(HttpStatus.SC_OK)
@@ -148,5 +152,10 @@ public class LockingAndVersioningRestIT {
                 assertThat((Object) response.get("_embedded.versionedDocuments[1].successorId")).isNull();
             }
         }
+    }
+
+    private static String basicAuth(String username) {
+        String credentials = username + ":password";
+        return "Basic " + Base64.getEncoder().encodeToString(credentials.getBytes(StandardCharsets.UTF_8));
     }
 }

@@ -2,11 +2,11 @@ package it.rest.jpa.versioning.mongo.storage;
 
 import com.mongodb.client.MongoClient;
 import internal.org.springframework.content.mongo.it.support.MongoTestContainer;
+import internal.org.springframework.content.rest.it.boot.RestIntegrationBootApplication;
 import it.rest.versioning.VersioningRestSecurityConfiguration;
 import org.jspecify.annotations.NonNull;
 import org.springframework.beans.factory.annotation.Value;
 import org.springframework.boot.SpringApplication;
-import org.springframework.boot.autoconfigure.SpringBootApplication;
 import org.springframework.boot.persistence.autoconfigure.EntityScan;
 import org.springframework.content.mongo.config.EnableMongoStores;
 import org.springframework.content.rest.config.RestConfiguration;
@@ -16,6 +16,7 @@ import org.springframework.context.annotation.Configuration;
 import org.springframework.context.annotation.Import;
 import org.springframework.core.io.ClassPathResource;
 import org.springframework.data.jpa.repository.config.EnableJpaRepositories;
+import org.springframework.data.rest.webmvc.config.RepositoryRestMvcConfiguration;
 import org.springframework.data.mongodb.MongoDatabaseFactory;
 import org.springframework.data.mongodb.config.AbstractMongoClientConfiguration;
 import org.springframework.data.mongodb.core.SimpleMongoClientDatabaseFactory;
@@ -29,16 +30,20 @@ import org.springframework.transaction.PlatformTransactionManager;
 import org.springframework.transaction.annotation.EnableTransactionManagement;
 import org.springframework.versions.jpa.config.JpaLockingAndVersioningConfig;
 import org.springframework.versions.test.support.VersioningTestPackages;
+import org.springframework.web.servlet.config.annotation.DelegatingWebMvcConfiguration;
 
 import javax.sql.DataSource;
 
-@SpringBootApplication
+@RestIntegrationBootApplication
 @EntityScan(basePackages = VersioningTestPackages.JPA)
 @EnableJpaRepositories(considerNestedRepositories = true,
     basePackages = {"it.rest.jpa.versioning.mongo.storage", "org.springframework.versions"})
 @EnableTransactionManagement
 @EnableMongoStores(basePackages = "it.rest.jpa.versioning.mongo.storage")
-@Import({JpaLockingAndVersioningConfig.class, RestConfiguration.class, VersioningRestSecurityConfiguration.class})
+@Import({
+    JpaLockingAndVersioningConfig.class, RestConfiguration.class, DelegatingWebMvcConfiguration.class,
+    RepositoryRestMvcConfiguration.class, VersioningRestSecurityConfiguration.class
+})
 public class Application {
 
     public static void main(String[] args) {

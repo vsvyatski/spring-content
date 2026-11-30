@@ -11,7 +11,4 @@ import java.util.UUID;
  */
 @MappedSuperclass
 public class UuidSingleContentFields extends ContentFields<UUID> {
-
-    public UuidSingleContentFields() {
-    }
 }

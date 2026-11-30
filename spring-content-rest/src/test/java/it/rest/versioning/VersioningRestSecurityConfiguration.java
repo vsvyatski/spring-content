@@ -47,7 +47,9 @@ public class VersioningRestSecurityConfiguration {
     @Bean
     public SecurityFilterChain filterChain(HttpSecurity http) {
         http.csrf(AbstractHttpConfigurer::disable)
-            .authorizeHttpRequests(c -> c.requestMatchers("/admin/**").hasRole("ADMIN"))
+            .authorizeHttpRequests(c -> c
+                .requestMatchers("/admin/**").hasRole("ADMIN")
+                .anyRequest().authenticated())
             .httpBasic(c -> c.realmName(REALM).authenticationEntryPoint(versioningRestAuthenticationEntryPoint()))
             .sessionManagement(c -> c.sessionCreationPolicy(SessionCreationPolicy.STATELESS));
 

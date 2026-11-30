@@ -153,6 +153,9 @@ public class RestConfiguration implements InitializingBean {
     }
 
     public Stores getStores() {
+        if (this.stores == null) {
+            this.stores = new StoresImpl(context);
+        }
         return stores;
     }
 

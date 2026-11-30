@@ -27,11 +27,9 @@ import org.springframework.web.servlet.config.annotation.DelegatingWebMvcConfigu
 
 @WebAppConfiguration
 @ContextConfiguration(classes = {
-    StoreConfig.class,
-    DelegatingWebMvcConfiguration.class,
-    RepositoryRestMvcConfiguration.class,
-    RestConfiguration.class,
-    HypermediaConfiguration.class})
+    StoreConfig.class, DelegatingWebMvcConfiguration.class, RepositoryRestMvcConfiguration.class,
+    RestConfiguration.class, HypermediaConfiguration.class
+})
 @Transactional
 @ActiveProfiles("store")
 @ExtendWith(SpringExtension.class)
@@ -59,7 +57,7 @@ public class EntityContentLinksIT {
                 store3.setContent(testEntity3, TestSupportData.sampleTextStream());
                 testEntity3 = repository3.save(testEntity3);
                 this.setMvc(mvc);
-                this.setUrl("/jsonMappedContentEntities/" + testEntity3.getId());
+                this.setUrl("/api/jsonMappedContentEntities/" + testEntity3.getId());
                 this.setLinkRel("content");
                 this.setExpectedLinkRegex(String.format("http://localhost/jsonMappedContentEntities/%s/content", testEntity3.getId()));
             }
