@@ -12,6 +12,7 @@ import java.lang.reflect.Field;
 import java.util.ArrayList;
 import java.util.Arrays;
 import java.util.List;
+import java.util.function.Predicate;
 
 /**
  * Reflection helpers for Spring Content domain objects whose content-related state is marked with annotations such as
@@ -35,7 +36,7 @@ import java.util.List;
  */
 public final class BeanUtils {
 
-    private static final Condition MATCHING_CONDITION = field -> true;
+    private static final Predicate<Field> MATCHING_CONDITION = field -> true;
 
     private BeanUtils() {
     }
@@ -191,10 +192,10 @@ public final class BeanUtils {
      * @param condition       optional guard on the matched {@link Field}; {@code null} means always apply
      */
     public static void setAnnotatedValueConditionally(Object domainObj, Class<? extends Annotation> annotationClass,
-                                                      @Nullable Object value, @Nullable Condition condition) {
+                                                      @Nullable Object value, @Nullable Predicate<Field> condition) {
         Field field = findAnnotatedField(domainObj, annotationClass);
         if (field != null && field.getAnnotation(annotationClass) != null
-            && (condition == null || condition.matches(field))) {
+            && (condition == null || condition.test(field))) {
             try {
                 PropertyDescriptor descriptor = org.springframework.beans.BeanUtils
                     .getPropertyDescriptor(domainObj.getClass(), field.getName());

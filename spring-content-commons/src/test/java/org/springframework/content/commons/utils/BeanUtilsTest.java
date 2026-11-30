@@ -14,6 +14,7 @@ import org.springframework.content.test.support.SingleContentFields;
 
 import java.io.Serializable;
 import java.lang.reflect.Field;
+import java.util.function.Predicate;
 import java.util.function.Supplier;
 import java.util.stream.Stream;
 
@@ -53,19 +54,9 @@ public class BeanUtilsTest {
         }
     }
 
-    public static class MatchingCondition implements Condition {
-        @Override
-        public boolean matches(Field field) {
-            return true;
-        }
-    }
+    private static final Predicate<Field> MATCHING_FIELD = field -> true;
 
-    public static class UnmatchingCondition implements Condition {
-        @Override
-        public boolean matches(Field field) {
-            return false;
-        }
-    }
+    private static final Predicate<Field> UNMATCHING_FIELD = field -> false;
 
     @Nested
     class BeanUtilsCases {
@@ -102,7 +93,7 @@ public class BeanUtilsTest {
             @MethodSource("org.springframework.content.commons.utils.BeanUtilsTest#entityFixtures")
             void shouldSetContentIdIfConditionMatches(EntityFixture fixture) {
                 SingleContentFields testEntity = fixture.factory().get();
-                BeanUtils.setAnnotatedValueConditionally(testEntity, ContentId.class, "a value", new MatchingCondition());
+                BeanUtils.setAnnotatedValueConditionally(testEntity, ContentId.class, "a value", MATCHING_FIELD);
                 assertThat(testEntity.getContentId()).isEqualTo("a value");
             }
 
@@ -110,7 +101,7 @@ public class BeanUtilsTest {
             @MethodSource("org.springframework.content.commons.utils.BeanUtilsTest#entityFixtures")
             void shouldSetContentLenIfConditionMatches(EntityFixture fixture) {
                 SingleContentFields testEntity = fixture.factory().get();
-                BeanUtils.setAnnotatedValueConditionally(testEntity, ContentLength.class, 42L, new MatchingCondition());
+                BeanUtils.setAnnotatedValueConditionally(testEntity, ContentLength.class, 42L, MATCHING_FIELD);
                 assertThat(testEntity.getContentLen()).isEqualTo(42L);
             }
 
@@ -118,7 +109,7 @@ public class BeanUtilsTest {
             @MethodSource("org.springframework.content.commons.utils.BeanUtilsTest#entityFixtures")
             void shouldNotSetContentIdIfConditionDoesNotMatch(EntityFixture fixture) {
                 SingleContentFields testEntity = fixture.factory().get();
-                BeanUtils.setAnnotatedValueConditionally(testEntity, ContentId.class, "a value", new UnmatchingCondition());
+                BeanUtils.setAnnotatedValueConditionally(testEntity, ContentId.class, "a value", UNMATCHING_FIELD);
                 assertThat(testEntity.getContentId()).isNull();
             }
 
@@ -126,7 +117,7 @@ public class BeanUtilsTest {
             @MethodSource("org.springframework.content.commons.utils.BeanUtilsTest#entityFixtures")
             void shouldNotSetContentLenIfConditionDoesNotMatch(EntityFixture fixture) {
                 SingleContentFields testEntity = fixture.factory().get();
-                BeanUtils.setAnnotatedValueConditionally(testEntity, ContentLength.class, 42L, new UnmatchingCondition());
+                BeanUtils.setAnnotatedValueConditionally(testEntity, ContentLength.class, 42L, UNMATCHING_FIELD);
                 assertThat(testEntity.getContentLen()).isNull();
             }
 
@@ -142,7 +133,7 @@ public class BeanUtilsTest {
             @MethodSource("org.springframework.content.commons.utils.BeanUtilsTest#entityFixtures")
             void shouldNotFailWhenToldToSetOnMissingField(EntityFixture fixture) {
                 SingleContentFields testEntity = fixture.factory().get();
-                assertThatCode(() -> BeanUtils.setAnnotatedValueConditionally(testEntity, Override.class, "value", new MatchingCondition()))
+                assertThatCode(() -> BeanUtils.setAnnotatedValueConditionally(testEntity, Override.class, "value", MATCHING_FIELD))
                     .doesNotThrowAnyException();
             }
         }
