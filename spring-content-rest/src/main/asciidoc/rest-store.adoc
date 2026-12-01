@@ -50,7 +50,7 @@ The simplest way to get to started is if you are building a Spring Boot applicat
 dependencies {
     ...
     compile("com.github.paulcwarren:spring-content-rest-boot-starter:${version}")
-	... 
+	...
 }
 ----
 ====
@@ -83,7 +83,7 @@ To add Spring Content REST to a Gradle-based project, add the spring-content-res
 dependencies {
     ...
     compile("com.github.paulcwarren:spring-content-rest:${version}")
-	... 
+	...
 }
 ----
 ====
@@ -148,7 +148,7 @@ the Resource `/comedy/monty_pythons_flying_circus.mp4`.
 `AssociativeStore` and `ContentStore` both manage and associate Spring Resources with Spring Data Entities.  When exported using Spring Content REST these can also be accessed via REST endpoints.
 
 Assume the following `Entity` class, `Repository` and `Store` interfaces:
-  
+
 ====
 [source, java]
 ----
@@ -163,30 +163,30 @@ Assume the following `Entity` class, `Repository` and `Store` interfaces:
 
   	@ContentLength
   	private Long contentLength;
-  	
+
   	@MimeType
   	private String contentType;
-    
-    @OiginalFileName
+
+    @OriginalFileName
     private String contentName;
   }
-  
+
   public interface DvdRepository extends CrudRepository<Dvd, Long> {}
 
   public interface DvdStore extends ContentStore<Dvd, UUID> {}
 ----
 ====
-  
+
 In this example a single Spring Resource (the DVD's video stream) is associated with a Dvd Entity by annotating additional
-fields on the Entity using the `@ContentId`, `@ContentLength` and `@MimeType` annotations.   
+fields on the Entity using the `@ContentId`, `@ContentLength` and `@MimeType` annotations.
 
 In this example Spring Data REST exports a collection  resource to `/dvds`.  The path is derived from the uncapitalized, pluralized, simple class name of the domain class.  Item resources are also exported to the URI `/dvds {id}`.  The HTTP methods used to request this endpoint map onto the methods of `CrudRepository`.
 
-Similarly, Spring Content REST also exports any associated Spring Resources to the URI `/dvds/{id}/{contentPropertyPath}`.  In this case `/dvds/{id}/content` because the Spring Content metadata is correlated using the prefix `content`. 
+Similarly, Spring Content REST also exports any associated Spring Resources to the URI `/dvds/{id}/{contentPropertyPath}`.  In this case `/dvds/{id}/content` because the Spring Content metadata is correlated using the prefix `content`.
 
 For an `AssociativeStore` the HTTP methods are mapped as follows:-
 - GET -> getResource -> getInputStream
-- POST/PUT -> getResource -> getOutputStream, associate 
+- POST/PUT -> getResource -> getOutputStream, associate
 - DELETE -> unassociate
 
 For a `ContentStore` the HTTP methods are mapped as follows:-
@@ -196,17 +196,17 @@ For a `ContentStore` the HTTP methods are mapped as follows:-
 
 ==== Additional Annotations
 
-Spring Content REST adds two annotations to the core set of 
-annotations provided by Spring Content Commons for capturing, 
+Spring Content REST adds two annotations to the core set of
+annotations provided by Spring Content Commons for capturing,
 on the entity, information that is available from the HTTP requests
-made by clients. 
+made by clients.
 
 - `@MimeType`; captures the `Content-Type` header of POST/PUT requests
 and is re-used on subsequent GET request responses
 
-- `@OriginalFileName`; captures the filename sent by POST/PUT requests, 
-if available, and is re-used to set the content dispostion attachment filename 
-on subsequent GET requests 
+- `@OriginalFileName`; captures the filename sent by POST/PUT requests,
+if available, and is re-used to set the content disposition attachment filename
+on subsequent GET requests
 
 === Multiple Content Properties
 
@@ -222,19 +222,19 @@ public class Dvd {
 	private String title;
 
 	// Content property 'video' storing the DVD video content
-	private @ContentId UUID videoId;  	
-	private @ContentLength Long videoLen;	
+	private @ContentId UUID videoId;
+	private @ContentLength Long videoLen;
 	private @MimeType String videoType;
 
-	// Content property 'image' storing the Dvd's image
-	private @ContentId UUID imageId;  	
-	private @ContentLength Long imageLen;	
+	// Content property 'image' storing the DVD image
+	private @ContentId UUID imageId;
+	private @ContentLength Long imageLen;
 	private @MimeType String imageType;
-	
+
 	...
 }
 ----
-====  
+====
 
 Spring Content REST will export these two associated Spring Resources to the URI `/dvds/{id}/video` and `/dvds/{id}/image`.
 
@@ -254,7 +254,7 @@ These endpoints can be found in the similarly named link relations in the Entity
     }
 }
 ----
-====  
+====
 
 === Nested Content Properties
 
@@ -269,8 +269,8 @@ public class Book {
 	private @Id @GeneratedValue Long id;
 	private String title;
 
-	private @ContentId UUID coverId;  	
-	private @ContentLength Long coverLen;	
+	private @ContentId UUID coverId;
+	private @ContentLength Long coverLen;
 	private @MimeType String coverType;
 
 	private @Embedded Chapter chapterOne = new Chapter();
@@ -283,8 +283,8 @@ public class Book {
 public class Chapter {
 
 	// Content property 'video' storing the DVD video content
-	private @ContentId UUID contentId;  	
-	private @ContentLength Long contentLen;	
+	private @ContentId UUID contentId;
+	private @ContentLength Long contentLen;
 	private @MimeType String contentType;
 }
 ----
@@ -310,7 +310,7 @@ These endpoints can be found in the similarly named link relations in the Entity
       "href" : "http://localhost:8080/dvds/1/chapterOne"
     }
 ----
-====  
+====
 
 === Nested Multiple Content Properties
 
@@ -325,8 +325,8 @@ public class Book {
     private @Id @GeneratedValue Long id;
     private String title;
 
-    private @ContentId UUID coverId;    
-    private @ContentLength Long coverLen;   
+    private @ContentId UUID coverId;
+    private @ContentLength Long coverLen;
     private @MimeType String coverType;
 
     private @Embedded Chapter chapterOne = new Chapter();
@@ -339,20 +339,20 @@ public class Book {
 public class Chapter {
 
     // Content property 'video' storing the DVD video content
-    private @ContentId UUID contentId;      
-    private @ContentLength Long contentLen; 
+    private @ContentId UUID contentId;
+    private @ContentLength Long contentLen;
     private @MimeType String contentType;
 
-    private @ContentId UUID epigraphId;      
-    private @ContentLength Long epigraphLen; 
+    private @ContentId UUID epigraphId;
+    private @ContentLength Long epigraphLen;
     private @MimeType String epigraphType;
 }
 ----
 ====
 
 With nested multiple content properties Spring Content REST will export
- these associated Spring Resources under the URIs; `/books/{id}/cover`, 
- `/books/{id}/chapterOne/content`, `/books/{id}/chapterOne/epigraph`, 
+ these associated Spring Resources under the URIs; `/books/{id}/cover`,
+ `/books/{id}/chapterOne/content`, `/books/{id}/chapterOne/epigraph`,
  `/books/{id}/chapterTwo/content` and `/books/{id}/chapterTwo/epigraph`.
 
 These endpoints can be found in the following link relations:
@@ -378,7 +378,7 @@ These endpoints can be found in the following link relations:
       "href" : "http://localhost:8080/dvds/1/chapterTwo/epigraph"
     },
 ----
-====  
+====
 
 
 === Search
@@ -408,7 +408,7 @@ For the content resources exposed, we use a set of default status codes:
 
 - 200 OK - for plain GET requests and POST and PUT requests that overwrite existing content resources
 - 201 Created - for POST and PUT requests that create new content resources
-- 204 No Content - for DELETE requests 
+- 204 No Content - for DELETE requests
 - 206 Partial Content - for range GET requests
 
 === Resource Discoverability
@@ -426,7 +426,7 @@ Resources links for both into the HAL responses created by Spring Data REST.
 
 == The Store Resource
 
-Spring Content REST exports Store Resources to `/{store}/**`.  The resource path and linkrel can be customized using the
+Spring Content REST exports Store Resources to `/{store}/**`.  The resource path and linkRel can be customized using the
 `@StoreRestResource` annotation on the Store interface.
 
 === Supported HTTP Methods
@@ -461,15 +461,15 @@ All content types except `application/json`
 == The Entity Resource
 
 Requests to `Store Resource` exist (partially) in the same URL space as Spring Data's Entity Resource.
-When a single piece of content is associated with an entity then "shortcut" requests to `/{store}/{id}` 
+When a single piece of content is associated with an entity then "shortcut" requests to `/{store}/{id}`
 will return content (or 404 if no content is set) instead of the entity's json.
 
 This behavior can be customized by preventing the Store Resource from responding to shortcut requests
-with certain media types using exclusions, or by completely disabling the Store Resource from responding 
+with certain media types using exclusions, or by completely disabling the Store Resource from responding
 to all shortcut requests, forcing full qualified requests only.  Note, this is likely to become the default
 in future versions of Spring Content REST.
 
-With Spring Boot 1.2 and later, you can customize the exclusions or disable shortcut requests entirely by 
+With Spring Boot 1.2 and later, you can customize the exclusions or disable shortcut requests entirely by
 setting either of the following properties in application.properties:
 
 ====
@@ -501,7 +501,7 @@ class CustomContentRestMvcConfiguration {
       @Override
       public void configure(RestConfiguration config) {
         config.shortcutExclusions().exclude("GET", "*/*");
-        
+
         // or
         // config.setShortcutLinks(false)
       }
@@ -514,7 +514,7 @@ class CustomContentRestMvcConfiguration {
 == The Content Property Resource
 
 Spring Content REST exports Property Resources to `/{store}/{id}/{contentPropertyPath}`.
-The resource path and link relation prefix can be customized using the `@StoreRestResource` 
+The resource path and link relation prefix can be customized using the `@StoreRestResource`
 annotation on the Store interface.
 
 === Supported HTTP Methods

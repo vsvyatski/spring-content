@@ -8,15 +8,13 @@ import org.springframework.http.converter.ResourceHttpMessageConverter;
 import org.springframework.http.converter.ResourceRegionHttpMessageConverter;
 import org.springframework.web.servlet.resource.ResourceHttpRequestHandler;
 
-import java.io.IOException;
-
 public class StoreByteRangeHttpRequestHandler extends ResourceHttpRequestHandler {
 
     public StoreByteRangeHttpRequestHandler() {
     }
 
     @Override
-    protected Resource getResource(HttpServletRequest request) throws IOException {
+    protected Resource getResource(HttpServletRequest request) {
         return (Resource) request.getAttribute("SPRING_CONTENT_RESOURCE");
     }
 

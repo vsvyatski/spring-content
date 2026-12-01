@@ -72,9 +72,11 @@ public class StoreResolverRestConfigurationIT {
                     .statusCode(HttpStatus.SC_CREATED);
 
                 // refetch
-                tEntity = repo.findById(tEntity.getId()).orElse(null);
+                tEntity = repo.findById(tEntity.getId()).orElseThrow();
 
-                try (InputStream is = fsStore.getContent(tEntity)) {
+                InputStream fsContent = fsStore.getContent(tEntity);
+                assertThat(fsContent).isNotNull();
+                try (InputStream is = fsContent) {
                     assertEquals(newContent, IOUtils.toString(is, Charset.defaultCharset()));
                 }
 
