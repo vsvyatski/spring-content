@@ -31,7 +31,7 @@ public class RenderedResource extends InputStreamResource {
     }
 
     @Override
-    public long contentLength() throws IOException {
+    public long contentLength() {
         return -1L;
     }
 
