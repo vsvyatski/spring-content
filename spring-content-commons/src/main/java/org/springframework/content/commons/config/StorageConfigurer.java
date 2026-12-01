@@ -11,5 +11,8 @@ import org.springframework.core.convert.converter.ConverterRegistry;
  */
 public interface StorageConfigurer {
 
+    /**
+     * Registers storage-specific {@link org.springframework.core.convert.converter.Converter} types.
+     */
     void configureStorageConverters(ConverterRegistry registry);
 }

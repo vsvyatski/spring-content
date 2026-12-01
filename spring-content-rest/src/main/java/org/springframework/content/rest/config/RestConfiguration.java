@@ -257,6 +257,11 @@ public class RestConfiguration implements InitializingBean {
         }
     }
 
+    /**
+     * Applies registered {@link ContentRestConfigurer} callbacks before content REST mappings are used.
+     *
+     * @since 4.1.0
+     */
     public void ensureContentRestConfigured() {
         applyContentRestConfigurers();
     }
