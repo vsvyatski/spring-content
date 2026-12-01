@@ -7,4 +7,3 @@ When configuring `RestConfiguration` in Java, use `SetContentParams.ContentDispo
 `spring-content-commons` (`org.springframework.content.commons.store`). The REST-local types
 `org.springframework.content.rest.config.SetContentDisposition` and `UnsetContentDisposition` were removed in favor of those
 commons enums. Property names and enum constant names are unchanged.
-

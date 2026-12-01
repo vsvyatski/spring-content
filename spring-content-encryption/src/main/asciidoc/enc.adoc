@@ -57,17 +57,17 @@ and then updating your application's configuration, as follows:
 public static class Config {
 
     @Bean
-    public EncryptingContentStoreConfigurer<FileContentStore> config() {                              (1)
-        return new EncryptingContentStoreConfigurer<FileContentStore>() {
+    public EncryptingContentStoreConfigurer<FileStore> config() {                              <1>
+        return new EncryptingContentStoreConfigurer<FileStore>() {
             @Override
-            public void configure(EncryptingContentStoreConfiguration<FileContentStore> config) {
+            public void configure(EncryptingContentStoreConfiguration<FileStore> config) {
                 config.encryptionKeyContentProperty("key");
             }
         };
     }
 }
 ----
-1. The `config` configures the encryption for the `FileContentStore` with the property to use to store the encryption key
+1. The `config` bean configures encryption for the `FileStore` with the property used to store the encryption key
 ====
 
 Domain objects content properties are then updated with a custom attribute to store the encrypted content-encryption key.
@@ -104,7 +104,7 @@ Lastly, the Store is decorated with the interface `EncryptingContentStore`.
 ====
 [source, java]
 ----
-public interface FileContentStore extends ContentStore<File, UUID>, EncryptingContentStore<File> {}
+public interface FileStore extends FileSystemContentStore<File, UUID>, EncryptingContentStore<File> {}
 ----
 ====
 
@@ -131,10 +131,10 @@ public static class Config {
     }
 
     @Bean
-    public EncryptingContentStoreConfigurer<FileContentStore> config(VaultDataEncryptionKeyWrapper keyWrapper) {
-        return new EncryptingContentStoreConfigurer<FileContentStore>() {
+    public EncryptingContentStoreConfigurer<FileStore> config(VaultDataEncryptionKeyWrapper keyWrapper) {
+        return new EncryptingContentStoreConfigurer<FileStore>() {
             @Override
-            public void configure(EncryptingContentStoreConfiguration<FileContentStore> config) {
+            public void configure(EncryptingContentStoreConfiguration<FileStore> config) {
                 config.encryptionKeyContentProperty("key")                                          (1)
                     .contentEncryptionMethod(ContentEncryptionMethod.AES_CTR_256)                   (2)
                     .dataEncryptionKeyWrappers(List.of(keyWrapper))                                 (3)
@@ -145,7 +145,7 @@ public static class Config {
     }
 }
 ----
-1. Configures the `FileContentStore` with the property to use to store the encryption key
+1. Configures the `FileStore` with the property used to store the encryption key
 2. Use AES-CTR with 256 bit keys for encrypting content
 3. Use Hashicorp Vault to wrap (encrypt) the content-encryption key
 4. Optionally register extra `Converter` instances when a custom `StoredDataEncryptionKey` type needs them
@@ -167,4 +167,6 @@ serving just the byte range.  This is less efficient but works and can be useful
 example, S3 storage is used in production, but filesystem is used in test.
 
 == Getting Started
-For a working example please refer to the getting started guide link:http://https://paulcwarren.github.io/spring-content/spring-content-with-encryption-docs/[here].
+For working examples, see
+https://github.com/vsvyatski/spring-content/tree/main/spring-content-encryption/src/test/java/org/springframework/content/encryption/fs/EncryptionIT.java[`EncryptionIT`]
+(FS) and the sibling `encryption.s3` package in the same module.

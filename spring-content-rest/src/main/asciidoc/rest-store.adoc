@@ -6,12 +6,12 @@ Spring Content REST builds on top of Spring Content stores and automatically exp
 
 Spring Content REST officially supports:
 
-- https://github.com/paulcwarren/spring-content/spring-content-fs[Spring Content File System]
-- https://github.com/paulcwarren/spring-content/spring-content-s3[Spring Content S3]
-- https://github.com/paulcwarren/spring-content/spring-content-mongo[Spring Content Mongo]
-- https://github.com/paulcwarren/spring-content/spring-content-jpa[Spring Content JPA]
-- https://github.com/paulcwarren/spring-content/spring-content-gcs[Spring Content GCS]
-- https://github.com/paulcwarren/spring-content/spring-content-azure-storage[Spring Content Azure Storage]
+- https://github.com/vsvyatski/spring-content/tree/main/spring-content-fs[Spring Content File System]
+- https://github.com/vsvyatski/spring-content/tree/main/spring-content-s3[Spring Content S3]
+- https://github.com/vsvyatski/spring-content/tree/main/spring-content-mongo[Spring Content Mongo]
+- https://github.com/vsvyatski/spring-content/tree/main/spring-content-jpa[Spring Content JPA]
+- https://github.com/vsvyatski/spring-content/tree/main/spring-content-gcs[Spring Content GCS]
+- https://github.com/vsvyatski/spring-content/tree/main/spring-content-azure-storage[Spring Content Azure Storage]
 
 = Getting Started
 
@@ -49,7 +49,7 @@ The simplest way to get to started is if you are building a Spring Boot applicat
 ----
 dependencies {
     ...
-    compile("com.github.paulcwarren:spring-content-rest-boot-starter:${version}")
+    implementation("io.github.vsvyatski:spring-content-rest-boot-starter:${version}")
 	...
 }
 ----
@@ -82,7 +82,7 @@ To add Spring Content REST to a Gradle-based project, add the spring-content-res
 ----
 dependencies {
     ...
-    compile("com.github.paulcwarren:spring-content-rest:${version}")
+    implementation("io.github.vsvyatski:spring-content-rest:${version}")
 	...
 }
 ----
@@ -110,7 +110,8 @@ To add Spring Content REST to a Maven-based project, add the spring-content-rest
 
 To install Spring Content REST alongside your existing Spring MVC application, you need to include the appropriate MVC configuration.  Spring Content REST configuration is defined in two classes  called; `RestConfiguration` and `HypermediaConfiguration` and they can just be imported into your applications configuration.
 
-IMPORTANT: This step is unnecessary if you are using Spring Boot’s auto-configuration. Spring Boot will automatically enable Spring Content REST when you include `com.github.paulcwarren:spring-content-rest-boot-starter` and your app is flagged as a `@SpringBootApplication`.
+IMPORTANT: This step is unnecessary if you are using Spring Boot’s auto-configuration. Spring Boot will automatically enable Spring Content REST when you include `io.github.vsvyatski:spring-content-rest-boot-starter` on your application's classpath and your app is
+flagged as a `@SpringBootApplication`.
 
 Make sure you also configure Spring Content stores for the store you wish to use.  For details on that, please consult the reference documentation for the corresponding Spring Content module.
 
@@ -469,7 +470,7 @@ with certain media types using exclusions, or by completely disabling the Store 
 to all shortcut requests, forcing full qualified requests only.  Note, this is likely to become the default
 in future versions of Spring Content REST.
 
-With Spring Boot 1.2 and later, you can customize the exclusions or disable shortcut requests entirely by
+With Spring Boot, you can customize the exclusions or disable shortcut requests entirely by
 setting either of the following properties in application.properties:
 
 ====
