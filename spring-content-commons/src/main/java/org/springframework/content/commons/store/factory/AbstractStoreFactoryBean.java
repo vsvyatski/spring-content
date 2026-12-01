@@ -130,7 +130,7 @@ public abstract class AbstractStoreFactoryBean implements BeanFactoryAware, Init
     }
 
     @Override
-    public void afterPropertiesSet() throws Exception {
+    public void afterPropertiesSet() {
         initAndReturn();
     }
 
