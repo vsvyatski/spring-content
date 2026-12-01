@@ -31,7 +31,7 @@ with a Spring Boot application.  Add the `spring-versions-jpa-boot-starter` to t
 dependencies {
     ...
     compile("com.github.paulcwarren:spring-versions-jpa-boot-starter:${version}")
-	... 
+	...
 }
 ----
 ====
@@ -64,7 +64,7 @@ Spring Versions JPA to a non-Spring Boot project, add the `spring-versions-jpa` 
 dependencies {
     ...
     compile("com.github.paulcwarren:spring-versions-jpa:${version}")
-	... 
+	...
 }
 ----
 ====
@@ -306,7 +306,7 @@ public class Document {
     private Long id;
 
     @Version
-    private Long vstamp;
+    private Long vStamp;
 
     @ContentId
     private UUID contentId;
