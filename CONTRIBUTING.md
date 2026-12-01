@@ -1,20 +1,26 @@
 # Contributing to Spring Content
 
-Spring Content is released under the Apache 2.0 license. If you would like to contribute something, or simply
-want to hack on the code this document should help you get started.
+Spring Content is released under the Apache 2.0 license.
+
+This is a personal fork. I do not actively develop or maintain it as a product, and I do not monitor GitHub issues or
+chat for support. **I may occasionally accept a pull request** when it is small, clearly scoped, and easy to review
+(for example a targeted bug fix or a compatibility update). There is no guarantee of response time or merge.
+
+If you want to change the code for your own needs, fork the repository and use or publish under the license. The notes
+below help when you send a PR I might merge.
 
 ## Code of Conduct
 
 This project adheres to the Contributor Covenant [code of conduct](CODE_OF_CONDUCT.md). By participating, you are
 expected to uphold this code. Report unacceptable behavior as described in that document's Reporting an Issue section.
 
-## Using GitHub Issues
+## Pull requests (not issues)
 
-We use GitHub issues to track bugs and enhancements. If you have a general usage question, please ask it in our
-[Gitter room](https://gitter.im/spring-content/Lobby?utm_source=badge&utm_medium=badge&utm_campaign=pr-badge&utm_content=badge).
+Do not open GitHub issues for usage questions, feature requests, or bug reports — they are not triaged here.
 
-If you are reporting a bug, please help to speed up problem diagnosis by providing as much information as
-possible. Ideally, that would include a small sample project that reproduces the problem.
+Send a **pull request** if you have a concrete change you think fits this fork. Include a short description, tests when
+behavior changes, and a minimal repro or test case when fixing a bug. I may merge it when it is straightforward; I may
+also leave it open or close it without comment.
 
 ## Reporting Security Vulnerabilities
 
@@ -24,22 +30,20 @@ it directly to the Authors via email.
 
 ## Sign the Contributor License Agreement
 
-Before we accept a non-trivial patch or pull request we will need you to sign
-[the Contributor License Agreement](https://cla-assistant.io/paulcwarren/spring-content).
-Signing the contributor's agreement does not grant anyone commit rights to the main
-repository, but it does mean that we can accept your contributions, and you will get an
-author credit if we do. Active contributors might be asked to join the core team, and
-given the ability to merge pull requests.
+Non-trivial pull requests may need extra confirmation that you license your contribution under the project's Apache 2.0
+terms. Signing
+[the upstream Contributor License Agreement](https://cla-assistant.io/paulcwarren/spring-content) may still be required
+for larger changes inherited from the original project; ask in the PR if you are unsure. Merging a PR does not grant
+commit access to this repository.
 
 ## Code Conventions and Housekeeping
 
 None of these is essential for a pull request, but they will all help. They can also be added after the original
 pull request but before a merge.
 
-* Use the Spring Framework code format conventions. If you use Eclipse and you follow the '`Importing into eclipse`'
-  instructions below you should get project specific formatting automatically. You can also import formatter
-  settings using the `eclipse-code-formatter.xml` file from the `eclipse` folder. If using IntelliJ IDEA, you
-  can use the [Eclipse Code Formatter Plugin](http://plugins.jetbrains.com/plugin/6546) to import the same file.
+* Use the Spring Framework code format conventions. This fork is developed with **IntelliJ IDEA Community Edition**;
+  enable EditorConfig (`Settings` → `Editor` → `Code Style` → tick *Enable EditorConfig support*) so `.editorconfig`
+  applies. Match surrounding style in the file you edit (tabs vs spaces included).
 * Make sure all new `.java` files have a simple Javadoc class comment with at least an `@author` tag identifying
   you, and preferably at least a paragraph on what the class is for.
 * Add the ASF license header comment to all new `.java` files (copy from existing files in the project)
@@ -49,22 +53,20 @@ pull request but before a merge.
   (`org.junit.jupiter.api.Test`, `@BeforeEach`) and AssertJ (`org.assertj.core.api.Assertions.assertThat`).
   Do not add Hamcrest matchers. MockMvc's `status()` and `jsonPath()` still take Hamcrest
   matchers because that is the Spring API.
-* If no-one else is using your branch, please rebase it against the current master (or other target branch in the
-  main project).
+* If no-one else is using your branch, rebase against the branch you are targeting (for example `main` or
+  `release/4.1.0`).
 * When writing a commit message, please follow
-  [these conventions](http://tbaggery.com/2008/04/19/a-note-about-git-commit-messages.html). If you are fixing
-  an existing issue please add `Fixes gh-XXXX` at the end of the commit message (where `XXXX` is the issue number).
+  [these conventions](http://tbaggery.com/2008/04/19/a-note-about-git-commit-messages.html).
 
 ## Working with the Code
 
-If you don't have an IDE preference we would recommend that you use [Spring Tools Suite](https://spring.io/tools/sts)
-or [Eclipse](http://eclipse.org) when working with the code. We use the [M2Eclipse](http://eclipse.org/m2e/) Eclipse
-plugin for Maven support. Other IDEs and tools should also work without an issue.
+Development on this fork uses [IntelliJ IDEA Community Edition](https://www.jetbrains.com/idea/download/). Other JVM IDEs
+work as long as they import the Maven reactor.
 
 ### Building from Source
 
-To build the source you will need to install [Apache Maven](https://maven.apache.org/run-maven/index.html) v3.10.0
-or above and JDK 17.
+To build the source you will need [Apache Maven](https://maven.apache.org/run-maven/index.html) v3.10.0 or above and JDK
+17 or higher.
 
 #### Default Build
 
@@ -74,71 +76,16 @@ The project can be built from the root directory using the standard maven comman
 $ BUILD_TYPE=dev ./mvnw clean install
 ```
 
-### Importing into Eclipse
+### IntelliJ IDEA Community Edition
 
-You can import the Spring Content code into any Eclipse-based distribution. The easiest way to set up a new environment
-is to use the Eclipse Installer with the provided `.setup` file.
+1. Install IDEA Community with JDK 17 or higher configured under `Settings` → `Build, Execution, Deployment` →
+   `Build Tools` → `Maven` → `Importing` (use the same JDK for the language level).
+2. `File` → `Open` → select the repository root `pom.xml` → **Open as Project**. IDEA imports the multi-module
+   reactor via Maven.
+3. Enable EditorConfig (see *Code Conventions* above). Run tests from the Maven tool window or with
+   `.\mvnw.cmd` on Windows / `./mvnw` elsewhere.
 
-#### Using the Eclipse Installer
-
-Spring Content includes a `.setup` file which can be used with the Eclipse Installer to provision a new environment.
-To use the installer:
-
-* Download and run the latest Eclipse Installer from
-  [eclipse.org/downloads/](http://www.eclipse.org/downloads/) (under "Get Eclipse").
-* Switch to "Advanced Mode" using the drop-down menu on the right.
-* Select "`Eclipse IDE for Java Developers`" under "`Eclipse.org`" as the product to install and click "`next`".
-* For the "`Project`" click on "`+`" to add a new setup file. Select "`Github Projects`"
-  and browse for `<checkout>/eclipse/spring-content-project.setup` from your locally cloned
-  copy of the source code. Click "`OK`" to add the setup file to the list.
-* Double-click on "`Spring Content`" from the project list to add it to the list that will
-  be provisioned, then click "`Next`".
-* Click show all variables and make sure that "`Checkout Location`" points to the locally cloned source code that
-  you selected earlier. You might also want to pick a different install location here.
-* Click "`Finish`" to install the software.
-
-Once complete you should find that a local workspace has been provisioned complete with all required Eclipse plugins.
-Projects will be grouped into working-sets to make the code easier to navigate.
-
-#### Manual Installation with M2Eclipse
-
-If you prefer to install Eclipse yourself we recommend that you use the[M2Eclipse](http://eclipse.org/m2e/) Eclipse
-plugin. If you don't already have M2Eclipse installed it is available from the "Eclipse marketplace".
-
-Spring Content includes project specific source formatting settings, in order to have these work with M2Eclipse,
-we provide additional Eclipse plugins that you can install:
-
-##### Install the m2eclipse-maveneclipse plugin
-
-* Select "`Help`" -> "`Install New Software`".
-* Add `https://dl.bintray.com/philwebb/m2eclipse-maveneclipse` as a site.
-* Install "Maven Integration for the maven-eclipse-plugin"
-
-##### Install the Spring Formatter plugin
-
-* Select "`Help`" -> "`Install New Software`".
-* Add `https://dl.bintray.com/philwebb/spring-eclipse-code-formatter/` as a site.
-* Install "Spring Code Formatter"
-
-NOTE: These plugins are optional. Projects can be imported without the plugins, your code changes just won't be
-automatically formatted.
-
-With the requisite eclipse plugins installed you can select `Import Existing Maven Projects` from the `File` menu to
-import the code. You will need to import the root `spring-content` pom.
-
-##### Importing into Eclipse without M2Eclipse
-
-If you prefer not to use M2Eclipse you can generate eclipse project metadata using the following command:
-
-```shell
-$ ./mvnw eclipse:eclipse
-```
-
-The generated eclipse projects can be imported by selecting `Import Existing Projects` from the `File` menu.
-
-### Importing into Other IDEs
-
-Maven is well-supported by most Java IDEs. Refer to your vendor documentation.
+Other IDEs: open the root POM as a Maven project and refer to vendor docs.
 
 ## Cloning the git repository on Windows
 
