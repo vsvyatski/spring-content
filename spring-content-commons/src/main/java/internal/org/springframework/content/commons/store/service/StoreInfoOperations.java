@@ -12,6 +12,9 @@ import java.io.Serializable;
 
 /**
  * Typed {@link StoreInfo#getImplementation(Class)} access and common store operations.
+ *
+ * @author Vladimir Svyatski
+ * @since 4.1.0
  */
 public final class StoreInfoOperations {
 

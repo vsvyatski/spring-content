@@ -2,6 +2,9 @@ package internal.org.springframework.content.docx4j;
 
 /**
  * MIME types used by DocX4j rendition providers.
+ *
+ * @author Vladimir Svyatski
+ * @since 4.1.0
  */
 public final class Docx4jMimeTypes {
 

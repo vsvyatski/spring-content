@@ -17,6 +17,7 @@ import java.util.Objects;
  * Represents an input stream provided by a renderer as a resource.
  *
  * @author Vladimir Svyatski
+ * @since 4.1.0
  */
 @NullMarked
 public class RenderedResource extends InputStreamResource {

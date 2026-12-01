@@ -17,6 +17,7 @@ import java.lang.reflect.Method;
  * Detects store methods whose arguments are validated at the proxy boundary.
  *
  * @author Vladimir Svyatski
+ * @since 4.1.0
  */
 final class StoreEntityArguments {
 

@@ -19,6 +19,7 @@ import java.io.Serializable;
  * and unset events.
  *
  * @author Vladimir Svyatski
+ * @since 4.1.0
  */
 @Order(100)
 public abstract class AbstractIndexServiceStoreEventListener extends AbstractStoreEventListener<Object> {

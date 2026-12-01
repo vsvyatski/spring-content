@@ -27,6 +27,7 @@ import java.net.URI;
  * always expose on newer JDKs.
  *
  * @author Vladimir Svyatski
+ * @since 4.1.0
  */
 public final class UriToStringConverter implements Converter<URI, String> {
 

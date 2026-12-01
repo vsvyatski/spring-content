@@ -2,6 +2,9 @@ package org.springframework.content.renditions;
 
 /**
  * MIME types used by rendition providers in this module.
+ *
+ * @author Vladimir Svyatski
+ * @since 4.1.0
  */
 public final class RenditionMimeTypes {
 

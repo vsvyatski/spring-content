@@ -5,6 +5,7 @@ package org.springframework.content.jpa;
  * Rows are persisted in the plural table {@link #TABLE_NAME}.
  *
  * @author Vladimir Svyatski
+ * @since 4.1.0
  */
 public final class JpaContentBlob {
 
