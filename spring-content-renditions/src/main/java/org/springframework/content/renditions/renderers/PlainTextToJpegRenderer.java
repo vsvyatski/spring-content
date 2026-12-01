@@ -20,6 +20,12 @@ import java.text.AttributedCharacterIterator;
 import java.text.AttributedString;
 import java.util.ArrayList;
 
+/**
+ * Renders plain text to JPEG via {@link RenditionProvider}.
+ *
+ * @author Vladimir Svyatski
+ * @since 4.1.0
+ */
 @Service
 public class PlainTextToJpegRenderer implements RenditionProvider {
 
