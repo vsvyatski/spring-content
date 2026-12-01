@@ -40,11 +40,6 @@ public class MongoStoreFactoryBean extends AbstractStoreFactoryBean {
     }
 
     @Override
-    public void afterPropertiesSet() throws Exception {
-        super.afterPropertiesSet();
-    }
-
-    @Override
     protected Object getContentStoreImpl() {
         Assert.state(fsTemplate != null, "fsTemplate cannot be null");
         Assert.state(mongoStorePlacementService != null, "mongoStorePlacementService cannot be null");

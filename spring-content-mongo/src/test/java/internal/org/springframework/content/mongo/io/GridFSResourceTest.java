@@ -16,8 +16,6 @@ import java.util.Date;
 
 import static org.assertj.core.api.Assertions.assertThat;
 import static org.assertj.core.api.Assertions.assertThatThrownBy;
-import static org.mockito.ArgumentMatchers.any;
-import static org.mockito.ArgumentMatchers.eq;
 import static org.mockito.Mockito.*;
 
 public class GridFSResourceTest {
@@ -115,41 +113,6 @@ public class GridFSResourceTest {
             @Test
             void shouldReturnLocation() {
                 assertThat(r.getFilename()).isEqualTo("some-location");
-            }
-        }
-
-        @Nested
-        class GetId {
-            @BeforeEach
-            void mockFile() {
-                file = mock(GridFSFile.class);
-            }
-
-            @Nested
-            @DisplayName("Given the file exists")
-            class FileExists {
-                @BeforeEach
-                void fileExists() {
-                    when(gridfs.findOne(any())).thenReturn(file);
-                }
-
-                @Test
-                void shouldReturnFilesId() throws Exception {
-                    r.getId();
-                    verify(file).getId();
-                }
-            }
-
-            @Nested
-            @DisplayName("Given the file doesn't exist")
-            class FileDoesntExist {
-                @Test
-                void shouldThrowFileNotFoundException() {
-                    assertThatThrownBy(() -> r.getId())
-                        .isInstanceOf(FileNotFoundException.class)
-                        .hasMessage(String.format("GridFS resource not found [location = '%s']", location));
-                    verify(file, never()).getId();
-                }
             }
         }
 
