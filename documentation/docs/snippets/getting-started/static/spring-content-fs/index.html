@@ -4,6 +4,32 @@
     <meta charset="utf-8">
     <meta name="viewport" content="width=device-width, initial-scale=1">
     <title>Files</title>
+    <style>
+      table {
+        border-collapse: separate;
+        border-spacing: 0;
+        width: min(52rem, 100%);
+      }
+      th,
+      td {
+        padding: 0.5rem 1.5rem;
+        text-align: left;
+        vertical-align: top;
+      }
+      th {
+        font-weight: 600;
+      }
+      tbody tr:nth-child(even) {
+        background: #f6f8f6;
+      }
+      #upload-form {
+        margin-top: 1.5rem;
+        display: flex;
+        flex-wrap: wrap;
+        gap: 0.75rem 1.25rem;
+        align-items: center;
+      }
+    </style>
     <script src="files.js" type="module"></script>
   </head>
   <body>
@@ -21,8 +47,10 @@
     </table>
 
     <h2>New File</h2>
-    <input type="file" id="file" name="file">
-    <input type="text" id="summary" name="summary" placeholder="Summary">
-    <button id="upload" type="button">Upload</button>
+    <div id="upload-form">
+      <input type="file" id="file" name="file">
+      <input type="text" id="summary" name="summary" placeholder="Summary">
+      <button id="upload" type="button">Upload</button>
+    </div>
   </body>
 </html>

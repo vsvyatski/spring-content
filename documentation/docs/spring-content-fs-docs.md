@@ -137,7 +137,8 @@ Let's explain this class.
 
 - It's a standard Spring Controller with two request mapped methods, one for setting content and the other for getting content.
 
-- Both `setContent` and `getContent` methods inject themselves into the URI space of the `FileRepository`, namely `/files/{fileId}`, but handle all GETs and PUTs that are aplication/hal+json based; i.e. content.
+- Both `setContent` and `getContent` are mapped under `/files/{fileId}/content` so they do not collide with Spring Data REST entity
+  `GET`/`PUT` on `/files/{fileId}` (HAL JSON vs raw bytes).
 
 - We inject our `FileRepository` and our `FileContentStore`.  Respectively, Spring Boot will ensure real implementations are injected (based on what Spring Data and Spring Content modules are found on the class path).
 
@@ -165,15 +166,14 @@ Add `src/main/resources/static/files.js` as an ES module:
 
 The module does the following:
 
-- `loadFiles` queries `FileRepository` at `GET /files/` and renders each HAL
-  entity in the table (uses `contentMimeType` from the entity).
+- `loadFiles` queries the collection at `GET /files` (no trailing slash) and
+  renders each HAL entity in the table.
 
-- `contentHref` prefers the HAL `content` link when present, otherwise falls
-  back to `self` or `/files/{id}` for downloads via `FileContentController`.
+- `contentHref` uses `/files/{id}/content` for downloads (or the HAL `content`
+  link when Spring Content REST is on the classpath).
 
-- `upload` creates a file with `POST /files/`, then `PUT`s multipart content
-  to the `Location` URL returned by Spring Data REST (same flow as before,
-  without AngularJS).
+- `upload` `POST`s `{}` to `/files`, `PATCH`es name and summary on the new entity,
+  then `PUT`s multipart bytes to `{Location}/content`.
 
 ## Create an Application class
 

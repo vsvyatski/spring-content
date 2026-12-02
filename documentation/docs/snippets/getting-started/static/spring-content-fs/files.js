@@ -6,10 +6,15 @@ function contentHref(file) {
 	if (file._links?.content?.href) {
 		return file._links.content.href;
 	}
-	if (file._links?.self?.href) {
-		return file._links.self.href;
+	if (file.id != null) {
+		return `/files/${file.id}/content`;
 	}
-	return `/files/${file.id}`;
+	return file._links?.self?.href ?? '#';
+}
+
+function contentPutUrl(location) {
+	const trimmed = location.replace(/\/$/, '');
+	return `${trimmed}/content`;
 }
 
 function appendTextCell(row, text) {
@@ -25,7 +30,7 @@ function renderFileRow(file) {
 	link.href = contentHref(file);
 	link.download = file.name ?? '';
 	link.type = file.contentMimeType ?? 'application/octet-stream';
-	link.textContent = file.name ?? '';
+	link.textContent = file.name ?? '(unnamed)';
 	nameCell.appendChild(link);
 	row.appendChild(nameCell);
 	appendTextCell(row, String(file.contentLength ?? ''));
@@ -35,7 +40,9 @@ function renderFileRow(file) {
 }
 
 export async function loadFiles() {
-	const response = await fetch('/files/');
+	const response = await fetch('/files', {
+		headers: { Accept: 'application/hal+json' },
+	});
 	if (!response.ok) {
 		throw new Error(`Failed to list files: ${response.status}`);
 	}
@@ -53,26 +60,43 @@ export async function upload() {
 	if (!chosen) {
 		return;
 	}
-	const create = await fetch('/files/', {
+	const create = await fetch('/files', {
 		method: 'POST',
 		headers: {
 			Accept: 'application/hal+json',
 			'Content-Type': 'application/json',
 		},
-		body: JSON.stringify({ name: chosen.name, summary: summaryInput().value }),
+		body: '{}',
 	});
 	if (!create.ok) {
-		throw new Error(`Failed to create file entity: ${create.status}`);
+		const detail = await create.text();
+		throw new Error(`Failed to create file entity: ${create.status} ${detail}`);
 	}
 	const location = create.headers.get('Location');
 	if (!location) {
-		throw new Error('Missing Location header from POST /files/');
+		throw new Error('Missing Location header from POST /files');
+	}
+	const patch = await fetch(location, {
+		method: 'PATCH',
+		headers: {
+			Accept: 'application/hal+json',
+			'Content-Type': 'application/json',
+		},
+		body: JSON.stringify({
+			name: chosen.name,
+			summary: summaryInput().value || null,
+		}),
+	});
+	if (!patch.ok) {
+		const detail = await patch.text();
+		throw new Error(`Failed to update file metadata: ${patch.status} ${detail}`);
 	}
 	const formData = new FormData();
 	formData.append('file', chosen);
-	const put = await fetch(location, { method: 'PUT', body: formData });
+	const put = await fetch(contentPutUrl(location), { method: 'PUT', body: formData });
 	if (!put.ok) {
-		throw new Error(`Failed to upload content: ${put.status}`);
+		const detail = await put.text();
+		throw new Error(`Failed to upload content: ${put.status} ${detail}`);
 	}
 	summaryInput().value = '';
 	fileInput().value = '';
@@ -80,7 +104,10 @@ export async function upload() {
 }
 
 document.getElementById('upload').addEventListener('click', () => {
-	upload().catch((err) => console.error(err));
+	upload().catch((err) => {
+		console.error(err);
+		window.alert(err.message);
+	});
 });
 
 loadFiles().catch((err) => console.error(err));

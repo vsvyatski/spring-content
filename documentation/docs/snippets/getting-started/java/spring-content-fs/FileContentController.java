@@ -21,7 +21,7 @@ public class FileContentController {
 	@Autowired private FileRepository filesRepo;
 	@Autowired private FileContentStore contentStore;
 
-	@RequestMapping(value="/files/{fileId}", method = RequestMethod.PUT)
+	@RequestMapping(value = "/files/{fileId}/content", method = RequestMethod.PUT)
 	public ResponseEntity<?> setContent(@PathVariable("fileId") Long id, @RequestParam("file") MultipartFile file)
 			throws IOException {
 
@@ -39,8 +39,8 @@ public class FileContentController {
 		return null;
 	}
 
-	@RequestMapping(value="/files/{fileId}", method = RequestMethod.GET)
-	public ResponseEntity<?> getContent(@PathVariable("fileId") Long id) {
+	@RequestMapping(value = "/files/{fileId}/content", method = RequestMethod.GET)
+	public ResponseEntity<?> getContent(@PathVariable("fileId") Long id) throws IOException {
 
 		Optional<File> f = filesRepo.findById(id);
 		if (f.isPresent()) {
