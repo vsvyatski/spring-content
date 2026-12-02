@@ -50,7 +50,7 @@ First we add a simple class that creates and starts a vault test container upon 
 `src/main/java/gettingstarted/VaultContainerSupport.java`
 
 ```java
---8<-- "https://raw.githubusercontent.com/paulcwarren/spring-content-gettingstarted/main/spring-content-with-encryption/complete/src/main/java/gettingstarted/VaultContainerSupport.java"
+--8<-- "snippets/getting-started/java/spring-content-with-encryption/VaultContainerSupport.java"
 ```
 
 
@@ -61,7 +61,7 @@ Next we need to introduce a small `Configuration` class to provide a vault endpo
 `src/main/java/gettingstarted/SpringContentApplication.java`
 
 ```java
---8<-- "https://raw.githubusercontent.com/paulcwarren/spring-content-gettingstarted/main/spring-content-with-encryption/complete/src/main/java/gettingstarted/SpringContentApplication.java"
+--8<-- "snippets/getting-started/java/spring-content-with-encryption/SpringContentApplication.java"
 ```
 
 Points to note:
@@ -76,7 +76,7 @@ Update File to add the new content property attribute called `key` that will sto
 `src/main/java/gettingstarted/File.java`
 
 ```java
---8<-- "https://raw.githubusercontent.com/paulcwarren/spring-content-gettingstarted/main/spring-content-with-encryption/complete/src/main/java/gettingstarted/File.java"
+--8<-- "snippets/getting-started/java/spring-content-with-encryption/File.java"
 ```
 
 ## Update FileContentStore
@@ -86,7 +86,7 @@ Decorate the `FileContentStore` as an `EncryptingContentStore` to enable encrypt
 `src/main/java/gettingstarted/FileContentStore.java`
 
 ```java
---8<-- "https://raw.githubusercontent.com/paulcwarren/spring-content-gettingstarted/main/spring-content-with-encryption/complete/src/main/java/gettingstarted/FileContentStore.java"
+--8<-- "snippets/getting-started/java/spring-content-with-encryption/FileContentStore.java"
 ```
 
 ## Build an executable JAR

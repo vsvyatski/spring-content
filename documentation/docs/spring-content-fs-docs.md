@@ -78,7 +78,7 @@ Let's define a simple Entity to represent a File.
 `src/main/java/gettingstarted/File.java`
 
 ```java
---8<-- "https://raw.githubusercontent.com/paulcwarren/spring-content-gettingstarted/main/spring-content-fs/complete/src/main/java/gettingstarted/File.java"
+--8<-- "snippets/getting-started/java/spring-content-fs/File.java"
 ```
 
 As you would expect we created a standard JPA Entity to capture some metadata about our file; `name` and `summary`.  In addition, because we will be serving these files over the web, we also record `mimeType` so that we can instruct the browser correctly.
@@ -94,7 +94,7 @@ Next, as you would also expect, we create a `CrudRepository` for handling File e
 `src/main/java/gettingstarted/FileRepository.java`
 
 ```java
---8<-- "https://raw.githubusercontent.com/paulcwarren/spring-content-gettingstarted/main/spring-content-fs/complete/src/main/java/gettingstarted/FileRepository.java"
+--8<-- "snippets/getting-started/java/spring-content-fs/FileRepository.java"
 ```  
 
 ## Create a File Content Store
@@ -104,7 +104,7 @@ Similarly, we then create a `ContentStore` for handling content associated with 
 `src/main/java/gettingstarted/FileContentStore.java`
 
 ```java
---8<-- "https://raw.githubusercontent.com/paulcwarren/spring-content-gettingstarted/main/spring-content-fs/complete/src/main/java/gettingstarted/FileContentStore.java"
+--8<-- "snippets/getting-started/java/spring-content-fs/FileContentStore.java"
 ```
 
 Let's investigate this interface:-
@@ -130,7 +130,7 @@ Let's create these endpoints with a simple Controller class.
 `src/main/java/gettingstarted/FileContentController.java`
 
 ```java
---8<-- "https://raw.githubusercontent.com/paulcwarren/spring-content-gettingstarted/main/spring-content-fs/complete/src/main/java/gettingstarted/FileContentController.java"
+--8<-- "snippets/getting-started/java/spring-content-fs/FileContentController.java"
 ```
 
 Let's explain this class.  
@@ -184,7 +184,7 @@ Our simple document list app is now complete.  All that remains is to add the us
 `src/main/java/gettingstarted/SpringContentApplication.java`
 
 ```java
---8<-- "https://raw.githubusercontent.com/paulcwarren/spring-content-gettingstarted/main/spring-content-fs/complete/src/main/java/gettingstarted/SpringContentApplication.java"
+--8<-- "snippets/getting-started/java/spring-content-fs/SpringContentApplication.java"
 ```
 
 ## Build an executable JAR

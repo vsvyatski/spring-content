@@ -49,7 +49,7 @@ Add the `@MimeType` marker annotation to our Entity.
 `src/main/java/gettingstarted/File.java`
 
 ```java
---8<-- "https://raw.githubusercontent.com/paulcwarren/spring-content-gettingstarted/main/spring-content-rest/complete/src/main/java/gettingstarted/File.java"
+--8<-- "snippets/getting-started/java/spring-content-rest/File.java"
 ```
 
 The `contentMimeType` attribute is updated with the Spring Content  `@MimeType`
@@ -64,7 +64,7 @@ API, update our `FileContentStore` by annotating it with the
 `src/main/java/gettingstarted/FileContentStore.java`
 
 ```java
---8<-- "https://raw.githubusercontent.com/paulcwarren/spring-content-gettingstarted/main/spring-content-rest/complete/src/main/java/gettingstarted/FileContentStore.java"
+--8<-- "snippets/getting-started/java/spring-content-rest/FileContentStore.java"
 ```
 
 ## Remove FileContentController

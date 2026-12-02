@@ -46,7 +46,7 @@ Add the following annotations to our Entity.
 `src/main/java/gettingstarted/File.java`
 
 ```java
---8<-- "https://raw.githubusercontent.com/paulcwarren/spring-content-gettingstarted/main/spring-content-with-versions/complete/src/main/java/gettingstarted/File.java"
+--8<-- "snippets/getting-started/java/spring-content-with-versions/File.java"
 ```
 
 `@LockOwner`; tracks the current lock owner.  Optional
@@ -65,7 +65,7 @@ So that we can perform version operations on an Entity make your FileRepository 
 `src/main/java/gettingstarted/FileRepository.java`
 
 ```java
---8<-- "https://raw.githubusercontent.com/paulcwarren/spring-content-gettingstarted/main/spring-content-with-versions/complete/src/main/java/gettingstarted/FileRepository.java"
+--8<-- "snippets/getting-started/java/spring-content-with-versions/FileRepository.java"
 ```
 
 ## Update Configuratoin
@@ -73,13 +73,13 @@ So that we can perform version operations on an Entity make your FileRepository 
 Add a Store configuration to tell Spring Data JPA to look in the package `org.springframework.versions` for the implementation of the `LockingAndVersioningRepository`.  Because of this you will also need to tell Spring Data to find `FileRepository` in the `gettingstarted` package. 
 
 ```java
---8<-- "https://raw.githubusercontent.com/paulcwarren/spring-content-gettingstarted/main/spring-content-with-versions/complete/src/main/java/gettingstarted/SpringContentApplication.java"
+--8<-- "snippets/getting-started/java/spring-content-with-versions/SpringContentApplication.java"
 ```
 
 Enable web security and add an anonymous user principal.
 
 ```java
---8<-- "https://raw.githubusercontent.com/paulcwarren/spring-content-gettingstarted/main/spring-content-with-versions/complete/src/main/java/gettingstarted/SpringContentApplication.java"
+--8<-- "snippets/getting-started/java/spring-content-with-versions/SpringContentApplication.java"
 ```
 
 ## Build an executable JAR

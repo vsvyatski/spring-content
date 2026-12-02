@@ -46,7 +46,7 @@ So that we can perform full-text searches make your FileContentStore extend `Sea
 `src/main/java/gettingstarted/FileContentStore.java`
 
 ```java
---8<-- "https://raw.githubusercontent.com/paulcwarren/spring-content-gettingstarted/main/spring-content-with-fulltext/complete/src/main/java/gettingstarted/FileContentStore.java"
+--8<-- "snippets/getting-started/java/spring-content-with-fulltext/FileContentStore.java"
 ```
 
 ## Build an executable JAR

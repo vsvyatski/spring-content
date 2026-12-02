@@ -48,7 +48,7 @@ will be by Spring Content REST.
 `src/main/java/gettingstarted/File.java`
 
 ```java
---8<-- "https://raw.githubusercontent.com/paulcwarren/spring-content-gettingstarted/main/spring-content-with-renditions/complete/src/main/java/gettingstarted/File.java"
+--8<-- "snippets/getting-started/java/spring-content-with-renditions/File.java"
 ```
 
 ## Update FileContentStore
@@ -58,7 +58,7 @@ So that we can fetch renditions make your FileContentStore extend `Renderable`.
 `src/main/java/gettingstarted/FileContentStore.java`
 
 ```java
---8<-- "https://raw.githubusercontent.com/paulcwarren/spring-content-gettingstarted/main/spring-content-with-renditions/complete/src/main/java/gettingstarted/FileContentStore.java"
+--8<-- "snippets/getting-started/java/spring-content-with-renditions/FileContentStore.java"
 ```
 
 ## Build an executable JAR
@@ -114,7 +114,7 @@ Add a second content property to store the rendition.
 `src/main/java/gettingstarted/File.java`
 
 ```java
---8<-- "https://raw.githubusercontent.com/paulcwarren/spring-content-gettingstarted/main/spring-content-with-renditions/complete/src/main/java/gettingstarted/File.java"
+--8<-- "snippets/getting-started/java/spring-content-with-renditions/File.java"
 ```
 
 ### Add Event Handler
@@ -125,7 +125,7 @@ it in the second content property we just created.  Then remove it again when th
 `src/main/java/gettingstarted/StoredRenditionsEventHandler.java`
 
 ```java
---8<-- "https://raw.githubusercontent.com/paulcwarren/spring-content-gettingstarted/main/spring-content-with-renditions/complete/src/main/java/gettingstarted/StoredRenditionsEventHandler.java"
+--8<-- "snippets/getting-started/java/spring-content-with-renditions/StoredRenditionsEventHandler.java"
 ```
 
 and register it.
@@ -133,7 +133,7 @@ and register it.
 `src/main/java/gettingstarted/SpringContentApplication.java`
 
 ```java
---8<-- "https://raw.githubusercontent.com/paulcwarren/spring-content-gettingstarted/main/spring-content-with-renditions/complete/src/main/java/gettingstarted/SpringContentApplication.java"
+--8<-- "snippets/getting-started/java/spring-content-with-renditions/SpringContentApplication.java"
 ```
 
 ## Test Store Renditions
