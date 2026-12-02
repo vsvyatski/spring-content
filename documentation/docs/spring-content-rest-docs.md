@@ -39,7 +39,7 @@ Add the `io.github.vsvyatski:spring-content-rest-boot-starter` dependency.
 `pom.xml`
 
 ```xml
---8<-- "https://raw.githubusercontent.com/paulcwarren/spring-content-gettingstarted/main/spring-content-rest/complete/pom.xml"
+--8<-- "snippets/getting-started/spring-content-rest-pom.xml"
 ```
 
 ## Update File Entity
@@ -79,7 +79,7 @@ If you are using Maven, you can run the application using `mvn spring-boot:run`.
 Or you can build the JAR file with `mvn clean package` and run the JAR
 by typing:
 
-`java -jar target/gettingstarted-spring-content-rest-0.0.1.jar`
+`java -jar target/gettingstarted-spring-content-rest-0.1.0.jar`
 
 ## Test the application
 

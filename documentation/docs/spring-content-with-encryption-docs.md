@@ -40,7 +40,7 @@ Also add `org.testcontainers:vault:1.17.6`.  We are going to use vault to provid
 `pom.xml`
 
 ```java
---8<-- "https://raw.githubusercontent.com/paulcwarren/spring-content-gettingstarted/main/spring-content-with-encryption/complete/pom.xml"
+--8<-- "snippets/getting-started/spring-content-with-encryption-pom.xml"
 ```
 
 ## Vault TestContainer
@@ -95,7 +95,7 @@ If you are using Maven, you can run the application using `mvn spring-boot:run`.
 Or you can build the JAR file with `mvn clean package` and run the JAR
 by typing:
 
-`java -jar target/gettingstarted-spring-content-with-encryption-0.0.1.jar`
+`java -jar target/gettingstarted-spring-content-with-encryption-0.1.0.jar`
 
 As the application starts up look for the root of the filesystem storage.  We'll look in here shortly to check content is encrypted.  Look for the 
 log entry that starts `Default filesystem storage to ...` and copy the file path. e.g. 

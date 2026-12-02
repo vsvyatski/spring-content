@@ -56,7 +56,7 @@ In a project directory of your choosing, create the following subdirectory struc
 `pom.xml`
 
 ```xml
---8<-- "https://raw.githubusercontent.com/paulcwarren/spring-content-gettingstarted/main/spring-content-with-cmis/complete/pom.xml"
+--8<-- "snippets/getting-started/spring-content-with-cmis-pom.xml"
 ```
 
 We add several dependencies:-
@@ -172,7 +172,7 @@ public interface DocumentStorage extends ContentStore<Document, UUID> {
 
 That's it.  That's all you need.  So let's take our application for a spin. If you are using Maven, you can run the application using `mvn spring-boot:run`.  Or you can build the JAR file with `mvn clean package` and run the JAR by typing:
 
-`java -jar target/gettingstarted-spring-content-with-cmis-0.0.1.jar`
+`java -jar target/gettingstarted-spring-content-with-cmis-0.1.0.jar`
 
 ## Use the CMIS Workbench to test the application
 

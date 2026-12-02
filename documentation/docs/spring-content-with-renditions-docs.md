@@ -36,7 +36,7 @@ Add the `io.github.vsvyatski:spring-content-renditions-boot-starter` dependency.
 `pom.xml`
 
 ```xml
---8<-- "https://raw.githubusercontent.com/paulcwarren/spring-content-gettingstarted/main/spring-content-with-renditions/complete/pom.xml"
+--8<-- "snippets/getting-started/spring-content-with-renditions-pom.xml"
 ```
 
 ## Update File
@@ -67,7 +67,7 @@ If you are using Maven, you can run the application using `mvn spring-boot:run`.
 Or you can build the JAR file with `mvn clean package` and run the JAR
 by typing:
 
-`java -jar target/gettingstarted-spring-content-with-renditions-0.0.1.jar`
+`java -jar target/gettingstarted-spring-content-with-renditions-0.1.0.jar`
 
 ## Test renditions
 
