@@ -8,12 +8,16 @@ on:
     paths-ignore:
       - '.github/**'
       - '*.md'
+      - 'docs/**'
   workflow_dispatch:
 jobs:
 
   build:
 
     runs-on: ubuntu-latest
+    concurrency:
+      group: develop-build-${{ github.ref }}
+      cancel-in-progress: false
 
     steps:
       - uses: actions/checkout@v2
@@ -74,10 +78,20 @@ jobs:
               export BUILD_TYPE=release/"${TAG}"
               REVISION_ARG="-Drevision=${TAG}"
           else
-              export BUILD_TYPE=snapshot/"${GITHUB_REF#refs/heads/}"
+              BRANCH="${GITHUB_REF#refs/heads/}"
+              if [[ "${BRANCH}" == develop ]]; then
+                  export BUILD_TYPE=snapshot/main
+              else
+                  export BUILD_TYPE=snapshot/"${BRANCH}"
+              fi
           fi
           
           mvn -B ${REVISION_ARG} -U -P docs generate-resources -DskipTests=true -Dmaven.javadoc.skip=true
+          
+          if [[ ! -d target/generated-docs/refs ]] || ! compgen -G "target/generated-docs/refs/*" > /dev/null; then
+              echo "No generated reference docs under target/generated-docs/refs"
+              exit 1
+          fi
           
           git config --global user.email "${CI_EMAIL}"
           git config --global user.name "${CI_USERNAME}"
@@ -90,16 +104,27 @@ jobs:
           ssh-add ~/.ssh/id_rsa
           set -x
           
-          mkdir -p /tmp/spring-content-gh-pages
-          git clone --branch gh-pages git@github.com:paulcwarren/spring-content.git /tmp/spring-content-gh-pages
+          DOCS_BRANCH=develop
+          if [[ "${GITHUB_REF}" == refs/heads/* ]]; then
+              DOCS_BRANCH="${GITHUB_REF#refs/heads/}"
+          fi
           
-          cp -R target/generated-docs/refs/* /tmp/spring-content-gh-pages/refs/
+          if [[ "${GITHUB_REF}" == refs/tags/* ]]; then
+              git fetch origin "${DOCS_BRANCH}"
+              git checkout -B "${DOCS_BRANCH}" "origin/${DOCS_BRANCH}"
+          else
+              git pull --ff-only origin "${DOCS_BRANCH}"
+          fi
           
-          pushd /tmp/spring-content-gh-pages
-              git add .
+          mkdir -p docs/refs
+          cp -R target/generated-docs/refs/* docs/refs/
+          
+          git remote set-url origin "git@github.com:${GITHUB_REPOSITORY}.git"
+          git add docs/refs
+          if ! git diff --staged --quiet; then
               git commit -m "Publishing reference guides for ${GITHUB_REF}"
-              git push origin gh-pages
-          popd
+              git push origin "${DOCS_BRANCH}"
+          fi
         env:
           CI_USERNAME: ${{ secrets.CI_USERNAME }}
           CI_EMAIL: ${{ secrets.CI_EMAIL }}
