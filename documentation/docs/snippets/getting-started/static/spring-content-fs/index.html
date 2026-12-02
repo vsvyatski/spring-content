@@ -1,0 +1,28 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>Files</title>
+    <script src="files.js" type="module"></script>
+  </head>
+  <body>
+    <h1>Files</h1>
+    <table>
+      <thead>
+        <tr>
+          <th>Name</th>
+          <th>Length</th>
+          <th>Created</th>
+          <th>Summary</th>
+        </tr>
+      </thead>
+      <tbody id="file-rows"></tbody>
+    </table>
+
+    <h2>New File</h2>
+    <input type="file" id="file" name="file">
+    <input type="text" id="summary" name="summary" placeholder="Summary">
+    <button id="upload" type="button">Upload</button>
+  </body>
+</html>

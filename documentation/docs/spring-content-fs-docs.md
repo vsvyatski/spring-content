@@ -147,35 +147,33 @@ Let's explain this class.
 
 ## Create Web Client
 
-Now let's create a really simple angular web front-end for our document list.  
+Now let's create a small static web front-end for our document list (plain HTML and `fetch`, no framework).
 
 `src/main/resources/static/index.html`
 
 ```html
---8<-- "https://raw.githubusercontent.com/paulcwarren/spring-content-gettingstarted/main/spring-content-fs/complete/src/main/resources/static/index.html"
+--8<-- "snippets/getting-started/static/spring-content-fs/index.html"
 ```
 
-This HTML presents a simple list of files using an `ng-repeat` directive and contains a simple form allowing new files to be uploaded.
+This page defines a table for the file list and a simple upload form.
 
-All the interesting code is in the code-behind file so add the following code behind to `src/main/resources/static/files.js`
+Add `src/main/resources/static/files.js` as an ES module:
 
 ```javascript
---8<-- "https://raw.githubusercontent.com/paulcwarren/spring-content-gettingstarted/main/spring-content-fs/complete/src/main/resources/static/files.js"
+--8<-- "snippets/getting-started/static/spring-content-fs/files.js"
 ```
 
-This angular controller has the following functions:-
+The module does the following:
 
-- `getFilesList` queries our `FileRepository` via its REST endpoint `files/`
-and populates `filesList.files` (presented by the `ng-repeat` directive
-in the HTML)
+- `loadFiles` queries `FileRepository` at `GET /files/` and renders each HAL
+  entity in the table (uses `contentMimeType` from the entity).
 
-- `getHref` returns a `file`'s content hyperlink `files/{fileId}` (that
-ultimately calls `FileContentController.getContent`)
+- `contentHref` prefers the HAL `content` link when present, otherwise falls
+  back to `self` or `/files/{id}` for downloads via `FileContentController`.
 
-- `upload` uploads a new File by first `POST`ing to the `FileRepository`
-REST endpoints `/files` and once created  `PUT`ing the actual content to
-the Files content REST endpoint `files/{fileId}` (that ultimately calls
-`FileContentController.setContent`)
+- `upload` creates a file with `POST /files/`, then `PUT`s multipart content
+  to the `Location` URL returned by Spring Data REST (same flow as before,
+  without AngularJS).
 
 ## Create an Application class
 

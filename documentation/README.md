@@ -9,7 +9,8 @@ pip install -r documentation/requirements.txt
 Guide **Java** samples and module `pom.xml` excerpts are vendored under `documentation/docs/snippets/getting-started/`
 (Spring Boot **4.1.3**, `io.github.vsvyatski` BOM **4.1.0**, Jakarta Persistence, explicit getters/setters — no Lombok,
 no Ginkgo4J or Sonatype snapshot repository). Regenerate with `pwsh ./scripts/Sync-GettingStartedPomSnippets.ps1` and
-`pwsh ./scripts/Sync-GettingStartedJavaSnippets.ps1` (latter needs outbound HTTPS to `raw.githubusercontent.com` once).
+`pwsh ./scripts/Sync-GettingStartedJavaSnippets.ps1` (latter needs outbound HTTPS to `raw.githubusercontent.com` once). FS
+guide static assets live under `documentation/docs/snippets/getting-started/static/` (vendored, not synced from Paul’s tree).
 pwsh ./scripts/Publish-AsciiDocRefs.ps1 -BuildType snapshot/release/4.1.0
 pwsh ./scripts/Publish-AsciiDocRefs.ps1 -BuildType release/4.1.0
 # Prune-LegacyDocumentationRefs runs on local merges only (4.x releases kept)
