@@ -1,0 +1,18 @@
+site_name: Content Services for Spring
+site_url: https://vsvyatski.github.io/spring-content/
+repo_url: https://github.com/vsvyatski/spring-content
+repo_name: vsvyatski/spring-content
+theme: bootstrap4
+nav:
+  - Home: index.md
+  - Guides:
+      - Java API: spring-content-fs-docs.md
+      - REST API: spring-content-rest-docs.md
+      - Renditions: spring-content-with-renditions-docs.md
+      - Fulltext: spring-content-with-fulltext-docs.md
+      - Versions: spring-content-with-versions-docs.md
+      - RBAC: spring-content-with-rbac-docs.md
+      - CMIS: spring-content-with-cmis-docs.md
+      - Encryption: spring-content-with-encryption-docs.md
+plugins:
+  - search

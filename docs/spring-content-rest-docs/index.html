@@ -12,7 +12,7 @@
         <meta name="viewport" content="width=device-width, initial-scale=1.0">
         
         
-        
+        <link rel="canonical" href="https://vsvyatski.github.io/spring-content/spring-content-rest-docs/">
         <link rel="shortcut icon" href="../img/favicon.ico">
         <title>REST API - Content Services for Spring</title>
     <link rel="stylesheet" href="https://stackpath.bootstrapcdn.com/bootstrap/4.1.3/css/bootstrap.min.css" integrity="sha384-MCw98/SFnGE8fJT3GXwEOngsV7Zt27NXFoaoApmYm81iuXoPkFOJwJ8ERdknLPMO" crossorigin="anonymous">
@@ -80,6 +80,9 @@
 		<i class="fa fa-search"></i> Search
               </a>
             </li>
+            <li class="nav-item">
+              <a class="nav-link" href="https://github.com/vsvyatski/spring-content/edit/master/docs/spring-content-rest-docs.md">Edit on vsvyatski/spring-content</a>
+            </li>
           </ul>
 	</div>
 	</div>
@@ -140,152 +143,12 @@ Guide so <code>cd</code> into <code>spring-content-gettingstarted/spring-content
 <h3 id="update-dependencies">Update dependencies</h3>
 <p>Add the <code>com.github.paulcwarren:spring-content-rest-boot-starter</code> dependency.</p>
 <p><code>pom.xml</code></p>
-<pre><code>
-&lt;project xmlns=&quot;http://maven.apache.org/POM/4.0.0&quot; xmlns:xsi=&quot;http://www.w3.org/2001/XMLSchema-instance&quot; xsi:schemaLocation=&quot;http://maven.apache.org/POM/4.0.0 http://maven.apache.org/xsd/maven-4.0.0.xsd&quot;&gt;
-  &lt;modelVersion&gt;4.0.0&lt;/modelVersion&gt;
-  
-  &lt;artifactId&gt;spring-content-with-rest&lt;/artifactId&gt;
-  
-	&lt;parent&gt;
-		&lt;groupId&gt;com.github.paulcwarren&lt;/groupId&gt;
-		&lt;artifactId&gt;gettingstarted-spring-content&lt;/artifactId&gt;
-		&lt;version&gt;0.0.1-SNAPSHOT&lt;/version&gt;
-		&lt;relativePath&gt;../../pom.xml&lt;/relativePath&gt;
-	&lt;/parent&gt;
-
-	&lt;dependencyManagement&gt;
-		&lt;dependencies&gt;
-			&lt;dependency&gt;
-				&lt;groupId&gt;org.springframework.boot&lt;/groupId&gt;
-				&lt;artifactId&gt;spring-boot-starter-parent&lt;/artifactId&gt;
-				&lt;version&gt;3.3.2&lt;/version&gt;
-				&lt;type&gt;pom&lt;/type&gt;
-				&lt;scope&gt;import&lt;/scope&gt;
-			&lt;/dependency&gt;
-		&lt;/dependencies&gt;
-	&lt;/dependencyManagement&gt;
-
-	&lt;dependencies&gt;
-		&lt;dependency&gt;
-			&lt;groupId&gt;org.springframework.boot&lt;/groupId&gt;
-			&lt;artifactId&gt;spring-boot-starter-web&lt;/artifactId&gt;
-		&lt;/dependency&gt;
-		&lt;dependency&gt;
-			&lt;groupId&gt;org.springframework.boot&lt;/groupId&gt;
-			&lt;artifactId&gt;spring-boot-starter-data-jpa&lt;/artifactId&gt;
-		&lt;/dependency&gt;
-		&lt;dependency&gt;
-			&lt;groupId&gt;com.h2database&lt;/groupId&gt;
-			&lt;artifactId&gt;h2&lt;/artifactId&gt;
-		&lt;/dependency&gt;
-		&lt;dependency&gt;
-			&lt;groupId&gt;org.springframework.boot&lt;/groupId&gt;
-			&lt;artifactId&gt;spring-boot-starter-data-rest&lt;/artifactId&gt;
-		&lt;/dependency&gt;
-		&lt;dependency&gt;
-			&lt;groupId&gt;com.github.paulcwarren&lt;/groupId&gt;
-			&lt;artifactId&gt;spring-content-fs-boot-starter&lt;/artifactId&gt;
-			&lt;version&gt;${spring.content.version}&lt;/version&gt;
-		&lt;/dependency&gt;
- 		&lt;dependency&gt;
-			&lt;groupId&gt;com.github.paulcwarren&lt;/groupId&gt;
-			&lt;artifactId&gt;spring-content-rest-boot-starter&lt;/artifactId&gt;
-			&lt;version&gt;${spring.content.version}&lt;/version&gt;
-		&lt;/dependency&gt;
-        &lt;dependency&gt;
-          &lt;groupId&gt;org.projectlombok&lt;/groupId&gt;
-          &lt;artifactId&gt;lombok&lt;/artifactId&gt;
-        &lt;/dependency&gt;
-		
-		&lt;!-- Test dependencies --&gt;
-		&lt;dependency&gt;
-			&lt;groupId&gt;org.springframework.boot&lt;/groupId&gt;
-			&lt;artifactId&gt;spring-boot-starter-test&lt;/artifactId&gt;
-			&lt;scope&gt;test&lt;/scope&gt;
-            &lt;exclusions&gt;
-                &lt;exclusion&gt;
-                    &lt;groupId&gt;org.junit.jupiter&lt;/groupId&gt;
-                    &lt;artifactId&gt;junit-jupiter-api&lt;/artifactId&gt;
-                &lt;/exclusion&gt;
-                &lt;exclusion&gt;
-                    &lt;groupId&gt;org.junit.jupiter&lt;/groupId&gt;
-                    &lt;artifactId&gt;junit-jupiter-engine&lt;/artifactId&gt;
-                &lt;/exclusion&gt;
-            &lt;/exclusions&gt;
-		&lt;/dependency&gt;
-		&lt;dependency&gt;
-			&lt;groupId&gt;io.rest-assured&lt;/groupId&gt;
-			&lt;artifactId&gt;spring-mock-mvc&lt;/artifactId&gt;
-			&lt;scope&gt;test&lt;/scope&gt;
-		&lt;/dependency&gt;
-		&lt;dependency&gt;
-			&lt;groupId&gt;com.github.paulcwarren&lt;/groupId&gt;
-			&lt;artifactId&gt;ginkgo4j&lt;/artifactId&gt;
-			&lt;version&gt;${ginkgo.version}&lt;/version&gt;
-			&lt;scope&gt;test&lt;/scope&gt;
-		&lt;/dependency&gt;	
- 	&lt;/dependencies&gt;
-
-	&lt;build&gt;
-		&lt;plugins&gt;
-			&lt;plugin&gt;
-				&lt;groupId&gt;org.springframework.boot&lt;/groupId&gt;
-				&lt;artifactId&gt;spring-boot-maven-plugin&lt;/artifactId&gt;
-			&lt;/plugin&gt;
-		&lt;/plugins&gt;
-	&lt;/build&gt;
-
-	&lt;repositories&gt;
-		&lt;repository&gt;
-			&lt;id&gt;snapshots&lt;/id&gt;
-			&lt;name&gt;nexus&lt;/name&gt;
-			&lt;url&gt;https://oss.sonatype.org/content/repositories/snapshots&lt;/url&gt;
-			&lt;snapshots&gt;
-				&lt;enabled&gt;true&lt;/enabled&gt;
-			&lt;/snapshots&gt;
-		&lt;/repository&gt;
-	&lt;/repositories&gt;
-
-&lt;/project&gt;
+<pre><code>{snippet: https://raw.githubusercontent.com/paulcwarren/spring-content-gettingstarted/main/spring-content-rest/complete/pom.xml 1-}
 </code></pre>
 <h2 id="update-file-entity">Update File Entity</h2>
 <p>Add the <code>@MimeType</code> marker annotation to our Entity.</p>
 <p><code>src/main/java/gettingstarted/File.java</code></p>
-<pre><code>
-package gettingstarted;
-
-import java.util.Date;
-
-import jakarta.persistence.Entity;
-import jakarta.persistence.GeneratedValue;
-import jakarta.persistence.GenerationType;
-import jakarta.persistence.Id;
-
-import org.springframework.content.commons.annotations.ContentId;
-import org.springframework.content.commons.annotations.ContentLength;
-import org.springframework.content.commons.annotations.MimeType;
-
-import lombok.Getter;
-import lombok.NoArgsConstructor;
-import lombok.Setter;
-
-@Entity
-@Getter
-@Setter
-@NoArgsConstructor
-public class File {
-
-	@Id
-	@GeneratedValue(strategy = GenerationType.AUTO)
-	private Long id;
-	private String name;
-	private Date created = new Date();
-	private String summary;
-
-	@ContentId private String contentId;
-	@ContentLength private long contentLength;
-	@MimeType private String contentMimeType = "text/plain";
-}
+<pre><code>{snippet: https://raw.githubusercontent.com/paulcwarren/spring-content-gettingstarted/main/spring-content-rest/complete/src/main/java/gettingstarted/File.java 1-}
 </code></pre>
 <p>The <code>contentMimeType</code> attribute is updated with the Spring Content  <code>@MimeType</code>
 annotation so that Spring Content REST will update its value on our behalf.</p>
@@ -294,16 +157,7 @@ annotation so that Spring Content REST will update its value on our behalf.</p>
 API, update our <code>FileContentStore</code> by annotating it with the
 <code>@StoreRestResource</code> Spring Content REST annotation.</p>
 <p><code>src/main/java/gettingstarted/FileContentStore.java</code></p>
-<pre><code>
-package gettingstarted;
-
-import org.springframework.content.commons.store.ContentStore;
-
-import org.springframework.content.rest.StoreRestResource;
-
-@StoreRestResource
-public interface FileContentStore extends ContentStore&lt;File, String&gt; {
-}
+<pre><code>{snippet: https://raw.githubusercontent.com/paulcwarren/spring-content-gettingstarted/main/spring-content-rest/complete/src/main/java/gettingstarted/FileContentStore.java 1-}
 </code></pre>
 <h2 id="remove-filecontentcontroller">Remove FileContentController</h2>
 <p>Having made the above updates we can remove our <code>FileContentController</code>
@@ -318,7 +172,8 @@ by typing:</p>
 <p>And then point your browser at:-</p>
 <p><code>http://localhost:8080</code></p>
 <p>and you should see something like this:-</p>
-<p><center><img alt="Spring Content Webapp" src="../spring-content-fs-webapp.png" /></center></p>
+<center>![Spring Content Webapp](spring-content-fs-webapp.png)</center>
+
 <p>As you did in the previous tutorial, exercise the application by uploading
 a range of new files and viewing them.  You should see viewed files open
 as they did before.</p>
@@ -350,7 +205,8 @@ as they did before.</p>
 <p>Follow the <code>content</code> link relation to add content either using CURL:</p>
 <p><code>curl -X PUT -H 'Content-Type:text/plain' -d 'Hello Spring Content World!' http://localhost:8080/files/1/content</code> </p>
 <p>Or, if you prefer, by uploading the content via postman:</p>
-<p><center><img alt="Content Upload via Postman" src="../spring-content-rest-postman.png" /></center></p>
+<center>![Content Upload via Postman](spring-content-rest-postman.png)</center>
+
 <hr />
 <p><strong>NOTE</strong></p>
 <p>Unlike the curl-based PUT example above this Postman request is specifying a <code>multipart/form-data</code> request and a form entry with a key of <code>file</code> and with the content of the file as the value.</p>

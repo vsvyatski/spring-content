@@ -12,7 +12,7 @@
         <meta name="viewport" content="width=device-width, initial-scale=1.0">
         
         
-        
+        <link rel="canonical" href="https://vsvyatski.github.io/spring-content/spring-content-with-cmis-docs/">
         <link rel="shortcut icon" href="../img/favicon.ico">
         <title>CMIS - Content Services for Spring</title>
     <link rel="stylesheet" href="https://stackpath.bootstrapcdn.com/bootstrap/4.1.3/css/bootstrap.min.css" integrity="sha384-MCw98/SFnGE8fJT3GXwEOngsV7Zt27NXFoaoApmYm81iuXoPkFOJwJ8ERdknLPMO" crossorigin="anonymous">
@@ -79,6 +79,9 @@
               <a class="nav-link" href="#" data-toggle="modal" data-target="#mkdocs_search_modal">
 		<i class="fa fa-search"></i> Search
               </a>
+            </li>
+            <li class="nav-item">
+              <a class="nav-link" href="https://github.com/vsvyatski/spring-content/edit/master/docs/spring-content-with-cmis-docs.md">Edit on vsvyatski/spring-content</a>
             </li>
           </ul>
 	</div>
@@ -148,112 +151,7 @@ When you’re finished, you can check your results against the code in <code>spr
            ∟ static
 </code></pre>
 <p><code>pom.xml</code></p>
-<pre><code>
-&lt;project xmlns=&quot;http://maven.apache.org/POM/4.0.0&quot; xmlns:xsi=&quot;http://www.w3.org/2001/XMLSchema-instance&quot; xsi:schemaLocation=&quot;http://maven.apache.org/POM/4.0.0 http://maven.apache.org/xsd/maven-4.0.0.xsd&quot;&gt;
-  &lt;modelVersion&gt;4.0.0&lt;/modelVersion&gt;
-
-  &lt;artifactId&gt;spring-content-with-cmis&lt;/artifactId&gt;
-
- 	&lt;parent&gt;
-		&lt;groupId&gt;org.springframework.boot&lt;/groupId&gt;
-		&lt;artifactId&gt;spring-boot-starter-parent&lt;/artifactId&gt;
-		&lt;version&gt;2.7.4&lt;/version&gt;
-	&lt;/parent&gt;
-
-	&lt;properties&gt;
-		&lt;project.build.sourceEncoding&gt;UTF-8&lt;/project.build.sourceEncoding&gt;
-		&lt;java.version&gt;1.8&lt;/java.version&gt;
-		&lt;ginkgo.version&gt;1.0.12&lt;/ginkgo.version&gt;
-	&lt;/properties&gt;
-
-	&lt;dependencies&gt;
-		&lt;dependency&gt;
-			&lt;groupId&gt;org.springframework.boot&lt;/groupId&gt;
-			&lt;artifactId&gt;spring-boot-starter-web&lt;/artifactId&gt;
-		&lt;/dependency&gt;
-        &lt;dependency&gt;
-            &lt;groupId&gt;org.springframework.boot&lt;/groupId&gt;
-            &lt;artifactId&gt;spring-boot-starter-security&lt;/artifactId&gt;
-        &lt;/dependency&gt;
-		&lt;dependency&gt;
-			&lt;groupId&gt;org.springframework.boot&lt;/groupId&gt;
-			&lt;artifactId&gt;spring-boot-starter-data-jpa&lt;/artifactId&gt;
-		&lt;/dependency&gt;
-		&lt;dependency&gt;
-			&lt;groupId&gt;com.h2database&lt;/groupId&gt;
-			&lt;artifactId&gt;h2&lt;/artifactId&gt;
-		&lt;/dependency&gt;
-		&lt;dependency&gt;
-			&lt;groupId&gt;com.github.paulcwarren&lt;/groupId&gt;
-			&lt;artifactId&gt;spring-content-fs-boot-starter&lt;/artifactId&gt;
-			&lt;version&gt;3.0.0&lt;/version&gt;
-		&lt;/dependency&gt;
-        &lt;dependency&gt;
-            &lt;groupId&gt;com.github.paulcwarren&lt;/groupId&gt;
-            &lt;artifactId&gt;spring-versions-jpa&lt;/artifactId&gt;
-            &lt;version&gt;3.0.0&lt;/version&gt;
-        &lt;/dependency&gt;
- 		&lt;dependency&gt;
-			&lt;groupId&gt;com.github.paulcwarren&lt;/groupId&gt;
-			&lt;artifactId&gt;spring-content-cmis&lt;/artifactId&gt;
-			&lt;version&gt;3.0.0&lt;/version&gt;
-		&lt;/dependency&gt;
-        &lt;dependency&gt;
-          &lt;groupId&gt;org.projectlombok&lt;/groupId&gt;
-          &lt;artifactId&gt;lombok&lt;/artifactId&gt;
-        &lt;/dependency&gt;
-
-		&lt;!-- Test dependencies --&gt;
-		&lt;dependency&gt;
-			&lt;groupId&gt;org.springframework.boot&lt;/groupId&gt;
-			&lt;artifactId&gt;spring-boot-starter-test&lt;/artifactId&gt;
-			&lt;scope&gt;test&lt;/scope&gt;
-            &lt;exclusions&gt;
-                &lt;exclusion&gt;
-                    &lt;groupId&gt;org.junit.jupiter&lt;/groupId&gt;
-                    &lt;artifactId&gt;junit-jupiter-api&lt;/artifactId&gt;
-                &lt;/exclusion&gt;
-                &lt;exclusion&gt;
-                    &lt;groupId&gt;org.junit.jupiter&lt;/groupId&gt;
-                    &lt;artifactId&gt;junit-jupiter-engine&lt;/artifactId&gt;
-                &lt;/exclusion&gt;
-            &lt;/exclusions&gt;
-		&lt;/dependency&gt;
-		&lt;dependency&gt;
-			&lt;groupId&gt;com.jayway.restassured&lt;/groupId&gt;
-			&lt;artifactId&gt;rest-assured&lt;/artifactId&gt;
-			&lt;version&gt;2.9.0&lt;/version&gt;
-			&lt;scope&gt;test&lt;/scope&gt;
-		&lt;/dependency&gt;
-		&lt;dependency&gt;
-			&lt;groupId&gt;com.github.paulcwarren&lt;/groupId&gt;
-			&lt;artifactId&gt;ginkgo4j&lt;/artifactId&gt;
-			&lt;version&gt;${ginkgo.version}&lt;/version&gt;
-			&lt;scope&gt;test&lt;/scope&gt;
-		&lt;/dependency&gt;
- 	&lt;/dependencies&gt;
-
-	&lt;build&gt;
-		&lt;plugins&gt;
-			&lt;plugin&gt;
-				&lt;groupId&gt;org.springframework.boot&lt;/groupId&gt;
-				&lt;artifactId&gt;spring-boot-maven-plugin&lt;/artifactId&gt;
-			&lt;/plugin&gt;
-		&lt;/plugins&gt;
-	&lt;/build&gt;
-
-	&lt;repositories&gt;
-		&lt;repository&gt;
-			&lt;id&gt;snapshots&lt;/id&gt;
-			&lt;name&gt;nexus&lt;/name&gt;
-			&lt;url&gt;https://oss.sonatype.org/content/repositories/snapshots&lt;/url&gt;
-			&lt;snapshots&gt;
-				&lt;enabled&gt;true&lt;/enabled&gt;
-			&lt;/snapshots&gt;
-		&lt;/repository&gt;
-	&lt;/repositories&gt;
-
-&lt;/project&gt;
+<pre><code>{snippet: https://raw.githubusercontent.com/paulcwarren/spring-content-gettingstarted/main/spring-content-with-cmis/complete/pom.xml 1-}
 </code></pre>
 <p>We add several dependencies:-</p>
 <ul>
@@ -283,94 +181,7 @@ CMIS browser bindings.</p>
 <h2 id="create-an-application-class">Create an Application class</h2>
 <p>We need to initialize various aspects of our application.  First we'll add the usual Spring Boot Application class.</p>
 <p><code>src/main/java/gettingstarted/SpringContentApplication.java</code></p>
-<pre><code>
-package gettingstarted;
-
-import java.util.Optional;
-
-import org.springframework.beans.factory.annotation.Autowired;
-import org.springframework.boot.SpringApplication;
-import org.springframework.boot.autoconfigure.SpringBootApplication;
-import org.springframework.content.cmis.EnableCmis;
-import org.springframework.content.fs.config.EnableFilesystemStores;
-import org.springframework.context.annotation.Bean;
-import org.springframework.context.annotation.Configuration;
-import org.springframework.context.annotation.Import;
-import org.springframework.data.domain.AuditorAware;
-import org.springframework.data.jpa.repository.config.EnableJpaAuditing;
-import org.springframework.data.jpa.repository.config.EnableJpaRepositories;
-import org.springframework.security.config.annotation.authentication.builders.AuthenticationManagerBuilder;
-import org.springframework.security.config.annotation.web.builders.HttpSecurity;
-import org.springframework.security.config.annotation.web.configuration.EnableWebSecurity;
-import org.springframework.security.config.annotation.web.configuration.WebSecurityConfigurerAdapter;
-import org.springframework.security.core.Authentication;
-import org.springframework.security.core.context.SecurityContext;
-import org.springframework.security.core.context.SecurityContextHolder;
-import org.springframework.security.core.userdetails.User;
-import org.springframework.versions.jpa.config.JpaLockingAndVersioningConfig;
-
-@SpringBootApplication
-@EnableCmis(basePackages = "gettingstarted",
-        id = "1",
-        name = "spring-content-with-cmis",
-        description = "Spring Content CMIS Getting Started Guide",
-        vendorName = "Spring Content OSS",
-        productName = "Spring Content CMIS Connector",
-        productVersion = "1.0.0")
-@Import(JpaLockingAndVersioningConfig.class)
-@EnableJpaRepositories(
-        basePackages={  "gettingstarted",
-                        "org.springframework.versions"},
-        considerNestedRepositories=true)
-@EnableFilesystemStores
-public class SpringContentApplication {
-
-	public static void main(String[] args) {
-		SpringApplication.run(SpringContentApplication.class, args);
-	}
-
-	@Configuration
-	@EnableWebSecurity
-	@EnableJpaAuditing
-	public static class SecurityConfig extends WebSecurityConfigurerAdapter {
-
-	    @Autowired
-	    public void configureGlobal(AuthenticationManagerBuilder auth)
-	            throws Exception {
-	        auth.
-	                inMemoryAuthentication()
-	                    .withUser("test")
-	                    .password("{noop}test")
-	                        .roles("USER");
-	    }
-
-	    @Override
-	    protected void configure(HttpSecurity http) throws Exception {
-	        http
-	                .csrf()
-	                    .disable()
-	                .authorizeRequests()
-	                    .anyRequest()
-	                        .authenticated()
-	                    .and()
-	                        .httpBasic();
-	    }
-
-	    @Bean
-	    public AuditorAware&lt;String&gt; objectAuditor() {
-	        return new AuditorAware&lt;String&gt;() {
-	            @Override
-	            public Optional&lt;String&gt; getCurrentAuditor() {
-	                return Optional.ofNullable(SecurityContextHolder.getContext())
-	                        .map(SecurityContext::getAuthentication)
-	                        .filter(Authentication::isAuthenticated)
-	                        .map(Authentication::getPrincipal)
-	                        .map((u) -> ((User)u).getUsername());
-	            }
-	        };
-	    }
-	}
-}
+<pre><code>{snippet: https://raw.githubusercontent.com/paulcwarren/spring-content-gettingstarted/main/spring-content-with-cmis/complete/src/main/java/gettingstarted/SpringContentApplication.java 1-}
 </code></pre>
 <p>Let's talk through the annotations:</p>
 <ul>
@@ -398,76 +209,7 @@ well as entity auditing that we use to timestamp entity creation and modificatio
 <p>We are going to model both Documents and Folders and they share some common characteristics so let's define a BaseObject that 
 they can both inherit from:</p>
 <p><code>src/main/java/gettingstarted/BaseObject.java</code></p>
-<pre><code>
-package gettingstarted;
-
-
-import javax.persistence.CascadeType;
-import javax.persistence.Entity;
-import javax.persistence.EntityListeners;
-import javax.persistence.FetchType;
-import javax.persistence.GeneratedValue;
-import javax.persistence.GenerationType;
-import javax.persistence.Inheritance;
-import javax.persistence.InheritanceType;
-import javax.persistence.ManyToOne;
-import javax.persistence.Version;
-
-import org.springframework.content.cmis.CmisDescription;
-import org.springframework.content.cmis.CmisName;
-import org.springframework.content.cmis.CmisReference;
-import org.springframework.content.cmis.CmisReferenceType;
-import org.springframework.data.annotation.CreatedBy;
-import org.springframework.data.annotation.CreatedDate;
-import org.springframework.data.annotation.LastModifiedBy;
-import org.springframework.data.annotation.LastModifiedDate;
-import org.springframework.data.jpa.domain.support.AuditingEntityListener;
-
-import lombok.Getter;
-import lombok.NoArgsConstructor;
-import lombok.Setter;
-
-@Entity
-@EntityListeners(AuditingEntityListener.class)
-@Inheritance(strategy = InheritanceType.JOINED)
-@NoArgsConstructor
-@Getter
-@Setter
-public class BaseObject {
-
-	@javax.persistence.Id
-	@GeneratedValue(strategy = GenerationType.IDENTITY)
-	private Long Id;
-
-	@CmisName
-	private String name;
-
-	@CmisDescription
-	private String description;
-
-	@CreatedBy
-	private String createdBy;
-
-	@CreatedDate
-	private Long createdDate;
-
-	@LastModifiedBy
-	private String lastModifiedBy;
-
-	@LastModifiedDate
-	private Long lastModifiedDate;
-
-	@Version
-	private Long vstamp;
-
-	@CmisReference(type = CmisReferenceType.Parent)
-	@ManyToOne(fetch = FetchType.LAZY, cascade = CascadeType.ALL)
-	private Folder parent;
-
-	public BaseObject(String name) {
-		this.name = name;
-	}
-}
+<pre><code>{snippet: https://raw.githubusercontent.com/paulcwarren/spring-content-gettingstarted/main/spring-content-with-cmis/complete/src/main/java/gettingstarted/BaseObject.java 1-}
 </code></pre>
 <p>As you would expect we created a standard JPA Entity to capture some common metadata; <code>name</code> and <code>description</code>.  Standard audit 
 metadata; <code>createdBy</code>, <code>createdDate</code>, <code>modifiedBy</code>, <code>modifiedDate</code>, and a revision stamp; <code>vstamp</code>.  Lastly, we create a many-to-one relationship to a parent folder.</p>
@@ -478,112 +220,13 @@ that this is part of a parent/child relationship.  </p>
 <p>Next, we'll create the Folder entity.  As you would expect a Folder is a containing object allowing users to arrange their
 documents hierarchically.</p>
 <p><code>src/main/java/gettingstarted/Folder.java</code></p>
-<pre><code>
-package gettingstarted;
-
-
-import java.util.Collection;
-
-import javax.persistence.CascadeType;
-import javax.persistence.Entity;
-import javax.persistence.FetchType;
-import javax.persistence.OneToMany;
-
-import org.springframework.content.cmis.CmisFolder;
-import org.springframework.content.cmis.CmisReference;
-import org.springframework.content.cmis.CmisReferenceType;
-
-import lombok.Getter;
-import lombok.NoArgsConstructor;
-import lombok.Setter;
-
-@Entity
-@NoArgsConstructor
-@Getter
-@Setter
-@CmisFolder
-public class Folder extends BaseObject {
-
-	@CmisReference(type= CmisReferenceType.Child)
-	@OneToMany(fetch = FetchType.LAZY, mappedBy = "parent", cascade = CascadeType.ALL)
-	private Collection&lt;BaseObject&gt; children;
-
-	public Folder(String name) {
-		super(name);
-	}
-}
+<pre><code>{snippet: https://raw.githubusercontent.com/paulcwarren/spring-content-gettingstarted/main/spring-content-with-cmis/complete/src/main/java/gettingstarted/Folder.java 1-}
 </code></pre>
 <p>Note the <code>@CmisFolder</code> annotation that maps this entity to the cmis:folder object type.  Also note the <code>@CmisReference</code> annotation instructing Spring Content CMIS that this is the other end of the parent/child relationship.</p>
 <h2 id="create-a-document-entity">Create a Document entity</h2>
 <p>Lastly, we'll create the Document entity.  </p>
 <p><code>src/main/java/gettingstarted/Document.java</code></p>
-<pre><code>
-package gettingstarted;
-
-
-import java.util.UUID;
-
-import javax.persistence.Entity;
-
-import org.springframework.content.cmis.CmisDocument;
-import org.springframework.content.commons.annotations.ContentId;
-import org.springframework.content.commons.annotations.ContentLength;
-import org.springframework.content.commons.annotations.MimeType;
-import org.springframework.versions.AncestorId;
-import org.springframework.versions.AncestorRootId;
-import org.springframework.versions.LockOwner;
-import org.springframework.versions.SuccessorId;
-import org.springframework.versions.VersionLabel;
-import org.springframework.versions.VersionNumber;
-
-import lombok.Getter;
-import lombok.NoArgsConstructor;
-import lombok.Setter;
-
-@Entity
-@NoArgsConstructor
-@Getter
-@Setter
-@CmisDocument
-public class Document extends BaseObject {
-
-	@ContentId
-	private UUID contentId;
-
-	@ContentLength
-	private Long contentLen;
-
-	@MimeType
-	private String contentMimeType;
-
-	@LockOwner
-	private String lockOwner;
-
-	@AncestorId
-	private Long ancestorId;
-
-	@AncestorRootId
-	private Long ancestralRootId;
-
-	@SuccessorId
-	private Long successorId;
-
-	@VersionNumber
-	private String versionNumber = "0.0";
-
-	@VersionLabel
-	private String versionLabel;
-
-	public Document(String name) {
-		super(name);
-	}
-
-	public Document(Document doc) {
-		this.setName(doc.getName());
-		this.setDescription(doc.getDescription());
-		this.setParent(doc.getParent());
-	}
-}
+<pre><code>{snippet: https://raw.githubusercontent.com/paulcwarren/spring-content-gettingstarted/main/spring-content-with-cmis/complete/src/main/java/gettingstarted/Document.java 1-}
 </code></pre>
 <p>Again, note the <code>@CmisDocument</code> that maps this entity to the cmis:document object type.  We also see the standard Spring Versions
 JPA annotations for capturing version metadata as Documents are versioned.  </p>
@@ -610,22 +253,28 @@ public interface DocumentRepository extends JpaRepository&lt;Document, Long&gt;,
 <p>Spring Content CMIS exports the CMIS browser bindings to the <code>/browser</code> endpoint therefore the URL is
 <code>http://localhost:8080/browser</code> and the binding type is <code>Browser</code>.</p>
 <p>The username and password, as per the <code>SecurityConfig</code>, is <code>test/test</code>.</p>
-<p><center><img alt="Spring Content With CMIS Workbench Login" src="../spring-content-with-cmis-login.png" /></center></p>
+<center>![Spring Content With CMIS Workbench Login](spring-content-with-cmis-login.png)</center>
+
 <p>Click <code>Load Repositores</code> and you should see this:</p>
-<p><center><img alt="Spring Content With CMIS Workbench Repositories" src="../spring-content-with-cmis-repositories.png" /></center></p>
+<center>![Spring Content With CMIS Workbench Repositories](spring-content-with-cmis-repositories.png)</center>
+
 <p>This information should match the information provided in the Application class.  </p>
 <p>Click <code>Login</code> and you should see something like this:</p>
-<p><center><img alt="Spring Content With CMIS Workbench" src="../spring-content-with-cmis-workbench.png" /></center></p>
+<center>![Spring Content With CMIS Workbench](spring-content-with-cmis-workbench.png)</center>
+
 <p>Let's create a folder.  Click <code>Create Object</code> -&gt; <code>Folder</code>.  Enter <code>test-folder</code> as the name and click <code>Create Folder</code>.</p>
 <p>You'll see the folder in the navigation pane.  Double-click on the folder to navigate into it.  Select the <code>Properties</code> tab
 to view its properties.</p>
-<p><center><img alt="Spring Content With CMIS Folder" src="../spring-content-with-cmis-folder.png" /></center></p>
+<center>![Spring Content With CMIS Folder](spring-content-with-cmis-folder.png)</center>
+
 <p>Now, let's create a Document in this Folder.  Click <code>Create Object</code> -&gt; <code>Document</code>.  Enter <code>test-document</code> as the name and 
 generate 100 bytes of content.  Click <code>Create Document</code>.</p>
-<p><center><img alt="Spring Content With CMIS Document" src="../spring-content-with-cmis-document.png" /></center></p>
+<center>![Spring Content With CMIS Document](spring-content-with-cmis-document.png)</center>
+
 <p>Let's take a look at its content.  Double-click on the document in the navigator to open the content in a new window.</p>
 <p>Earlier we made our Entity's versionable by having our <code>DocumentRepository</code> extend <code>LockingAndVersioningRepository</code> so let's create a new version of this document.  Make sure the document is selected in the navigator.  Select the <code>Actions</code> tab and <code>Check-out Object</code>.  Now you should see two documents in your navigator.  One blue, the original.  One green, a private working copy of the new version.</p>
-<p><center><img alt="Spring Content With CMIS Private Working Copy" src="../spring-content-with-cmis-pwc.png" /></center></p>
+<center>![Spring Content With CMIS Private Working Copy](spring-content-with-cmis-pwc.png)</center>
+
 <p>Usually, a user would iterate on their content and save it by setting the content stream.  All of which is private to them.
 For simplicity we'll skip this step and go straight to checking in.  In the <code>Check-in Object</code> panel select a local file and 
 <code>Check-in</code>.</p>
