@@ -10,6 +10,8 @@ $repoRoot = (Resolve-Path (Join-Path $PSScriptRoot '..')).Path
 $docsRoot = Join-Path $repoRoot 'documentation\docs'
 $javaRoot = Join-Path $docsRoot 'snippets\getting-started\java'
 New-Item -ItemType Directory -Force -Path $javaRoot | Out-Null
+# Getting-started sample names with no matching module in this fork (no Java snippets synced).
+$excludedGettingStartedModules = @('spring-content-with-cmis')
 
 function Remove-Lombok {
     param([string] $Source)
@@ -20,6 +22,15 @@ function Remove-Lombok {
     $out = $out -replace 'javax\.persistence', 'jakarta.persistence'
     $out = $out -replace 'javax\.annotation', 'jakarta.annotation'
     return [pscustomobject]@{ Text = $out; HadNoArgsCtor = $hadNoArgsCtor }
+}
+
+function Update-ModernGettingStartedApi {
+    param([string] $Source)
+    $out = $Source
+    $out = $out -replace 'org\.springframework\.content\.commons\.repository\.events\.', 'org.springframework.content.commons.store.events.'
+    $out = $out -replace 'org\.springframework\.content\.commons\.repository\.', 'org.springframework.content.commons.store.'
+    $out = $out -replace '\bEnableFilesystemStores\b', 'EnableFileSystemStores'
+    return $out
 }
 
 function Add-PlainAccessors {
@@ -86,21 +97,42 @@ Get-ChildItem $docsRoot -Filter '*.md' -File | ForEach-Object {
     $content = Get-Content -Raw $_.FullName
     foreach ($m in [regex]::Matches($content, $urlPattern)) {
         $module = $m.Groups[1].Value
+        if ($excludedGettingStartedModules -contains $module) {
+            continue
+        }
         $relative = $m.Groups[2].Value
         $jobs["$module|$relative"] = @{ Module = $module; Relative = $relative.Replace('/', '\') }
     }
     foreach ($m in [regex]::Matches($content, $localPattern)) {
         $module = $m.Groups[1].Value
+        if ($excludedGettingStartedModules -contains $module) {
+            continue
+        }
         $file = $m.Groups[2].Value
         $relative = "gettingstarted/$file"
         $jobs["$module|$relative"] = @{ Module = $module; Relative = $relative.Replace('/', '\') }
     }
 }
+foreach ($jobKey in @($jobs.Keys)) {
+    $module = $jobs[$jobKey].Module
+    if ($excludedGettingStartedModules -contains $module) {
+        $jobs.Remove($jobKey) | Out-Null
+    }
+}
 
 $upstreamBase = 'https://raw.githubusercontent.com/paulcwarren/spring-content-gettingstarted/main'
+$forkMaintainedRelative = @(
+    'spring-content-with-rbac\SpringSecurityConfig.java',
+    'spring-content-with-versions\SpringContentApplication.java'
+)
 foreach ($entry in $jobs.GetEnumerator()) {
     $module = $entry.Value.Module
     $relative = $entry.Value.Relative
+    $forkKey = "$module\$(Split-Path $relative -Leaf)"
+    if ($forkMaintainedRelative -contains $forkKey) {
+        Write-Host "Skipping upstream refresh for fork-maintained $forkKey"
+        continue
+    }
     $url = "$upstreamBase/$module/complete/src/main/java/$($relative -replace '\\', '/')"
     $destDir = Join-Path $javaRoot $module
     New-Item -ItemType Directory -Force -Path $destDir | Out-Null
@@ -108,8 +140,10 @@ foreach ($entry in $jobs.GetEnumerator()) {
 
     $raw = (Invoke-WebRequest -UseBasicParsing -Uri $url).Content
     $stripped = Remove-Lombok $raw
-    $plain = Add-PlainAccessors $stripped.Text $stripped.HadNoArgsCtor
-    Set-Content -LiteralPath $destFile -Value $plain.TrimEnd() -Encoding utf8 -NoNewline
+    $modern = Update-ModernGettingStartedApi $stripped.Text
+    $plain = Add-PlainAccessors $modern $stripped.HadNoArgsCtor
+    $text = $plain.TrimEnd() + [Environment]::NewLine
+    Set-Content -LiteralPath $destFile -Value $text -Encoding utf8 -NoNewline
     Write-Host "Wrote $destFile"
 }
 

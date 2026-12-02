@@ -13,6 +13,8 @@ New-Item -ItemType Directory -Force -Path $outRoot | Out-Null
 $bootVersion = '4.1.3'
 $springContentVersion = '4.1.0'
 $v = 'io.github.vsvyatski'
+# Getting-started sample names with no matching module in this fork (no POM snippet emitted).
+$excludedGettingStartedModules = @('spring-content-with-cmis')
 
 function Write-GettingStartedPom {
     param(
@@ -96,7 +98,8 @@ $ExtraTestDeps
 "@
 
     $path = Join-Path $outRoot $FileName
-    Set-Content -LiteralPath $path -Value $content.TrimEnd() -Encoding utf8 -NoNewline
+    $text = $content.TrimEnd() + [Environment]::NewLine
+    Set-Content -LiteralPath $path -Value $text -Encoding utf8 -NoNewline
     Write-Host "Wrote $path"
 }
 
@@ -179,68 +182,6 @@ $rest
             <scope>test</scope>
         </dependency>
 "@
-
-$cmis = @"
-<?xml version="1.0" encoding="UTF-8"?>
-<project xmlns="http://maven.apache.org/POM/4.0.0"
-         xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance"
-         xsi:schemaLocation="http://maven.apache.org/POM/4.0.0 https://maven.apache.org/xsd/maven-4.0.0.xsd">
-    <modelVersion>4.0.0</modelVersion>
-    <!-- CMIS is upstream-only (com.github.paulcwarren); not in io.github.vsvyatski. -->
-    <parent>
-        <groupId>org.springframework.boot</groupId>
-        <artifactId>spring-boot-starter-parent</artifactId>
-        <version>$bootVersion</version>
-        <relativePath/>
-    </parent>
-    <groupId>gettingstarted</groupId>
-    <artifactId>spring-content-with-cmis</artifactId>
-    <version>0.1.0-SNAPSHOT</version>
-    <properties>
-        <java.version>17</java.version>
-    </properties>
-    <dependencies>
-        <dependency>
-            <groupId>org.springframework.boot</groupId>
-            <artifactId>spring-boot-starter-web</artifactId>
-        </dependency>
-        <dependency>
-            <groupId>org.springframework.boot</groupId>
-            <artifactId>spring-boot-starter-security</artifactId>
-        </dependency>
-        <dependency>
-            <groupId>org.springframework.boot</groupId>
-            <artifactId>spring-boot-starter-data-jpa</artifactId>
-        </dependency>
-        <dependency>
-            <groupId>com.h2database</groupId>
-            <artifactId>h2</artifactId>
-        </dependency>
-        <dependency>
-            <groupId>com.github.paulcwarren</groupId>
-            <artifactId>spring-content-fs-boot-starter</artifactId>
-            <version>3.0.14</version>
-        </dependency>
-        <dependency>
-            <groupId>com.github.paulcwarren</groupId>
-            <artifactId>spring-content-cmis</artifactId>
-            <version>3.0.14</version>
-        </dependency>
-        <dependency>
-            <groupId>org.springframework.boot</groupId>
-            <artifactId>spring-boot-starter-test</artifactId>
-            <scope>test</scope>
-        </dependency>
-    </dependencies>
-    <build>
-        <plugins>
-            <plugin>
-                <groupId>org.springframework.boot</groupId>
-                <artifactId>spring-boot-maven-plugin</artifactId>
-            </plugin>
-        </plugins>
-    </build>
-</project>
-"@
-Set-Content (Join-Path $outRoot 'spring-content-with-cmis-pom.xml') -Value $cmis.TrimEnd() -Encoding utf8 -NoNewline
-Write-Host 'Wrote spring-content-with-cmis-pom.xml'
+if ($excludedGettingStartedModules.Count -gt 0) {
+    Write-Host "Skipped POM snippets for excluded modules: $($excludedGettingStartedModules -join ', ')"
+}

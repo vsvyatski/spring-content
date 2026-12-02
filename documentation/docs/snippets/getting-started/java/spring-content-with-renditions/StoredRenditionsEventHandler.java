@@ -13,8 +13,8 @@ import org.springframework.content.commons.annotations.StoreEventHandler;
 import org.springframework.content.commons.io.DeletableResource;
 import org.springframework.content.commons.property.PropertyPath;
 import org.springframework.content.commons.renditions.RenditionService;
-import org.springframework.content.commons.repository.events.AfterSetContentEvent;
-import org.springframework.content.commons.repository.events.BeforeUnsetContentEvent;
+import org.springframework.content.commons.store.events.AfterSetContentEvent;
+import org.springframework.content.commons.store.events.BeforeUnsetContentEvent;
 import org.springframework.core.io.Resource;
 import org.springframework.core.io.WritableResource;
 

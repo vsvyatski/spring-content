@@ -22,4 +22,6 @@ Site URL: [vsvyatski.github.io/spring-content](https://vsvyatski.github.io/sprin
 Guides under `documentation/docs/` were adapted from [Paul Warren's spring-content-docs](https://github.com/paulcwarren/spring-content-docs);
 coordinates, JDK, and reference links target **this** fork (`io.github.vsvyatski`, JDK 17+, Spring Boot 4.1.x). Sample
 Java sources are synced from [spring-content-gettingstarted](https://github.com/paulcwarren/spring-content-gettingstarted)
-into local snippet paths; swap in the BOM from the site home page when copying `pom.xml` dependencies.
+into local snippet paths for modules shipped in this fork (CMIS and other upstream-only modules are excluded — see
+`$excludedGettingStartedModules` in the sync scripts). Swap in the BOM from the site home page when copying `pom.xml`
+dependencies.

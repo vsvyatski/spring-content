@@ -13,6 +13,7 @@ import org.springframework.security.config.annotation.authentication.builders.Au
 import org.springframework.security.config.annotation.web.builders.HttpSecurity;
 import org.springframework.security.config.annotation.web.configuration.EnableWebSecurity;
 import org.springframework.security.config.annotation.web.configuration.WebSecurityCustomizer;
+import org.springframework.security.config.annotation.web.configurers.AbstractHttpConfigurer;
 import org.springframework.security.config.http.SessionCreationPolicy;
 import org.springframework.security.core.AuthenticationException;
 import org.springframework.security.core.userdetails.User;
@@ -36,50 +37,30 @@ public class SpringContentApplication {
 
     @Configuration
     @EnableWebSecurity
-    public static class SpringSecurityConfig /*extends WebSecurityConfigurerAdapter*/ {
+    public static class SpringSecurityConfig {
 
         protected static String REALM = "SPRING_CONTENT";
 
         @Autowired
         public void configureGlobalSecurity(AuthenticationManagerBuilder auth) throws Exception {
-            // Enable if spring-doc apps supports user accounts in the future
-            auth.inMemoryAuthentication().
-                    withUser(User.withDefaultPasswordEncoder().username("paul").password("warren").roles("ADMIN").
-                    // withUser(User.withDefaultPasswordEncoder().username("john123").password("password").roles("USER").
-                    build());
-
+            auth.inMemoryAuthentication()
+                    .withUser(User.withUsername("paul").password("{noop}warren").roles("ADMIN"));
         }
 
         @Bean
-        public AuthenticationEntryPoint getBasicAuthEntryPoint() {
+        public AuthenticationEntryPoint authenticationEntryPoint() {
             return new AuthenticationEntryPoint();
         }
 
-//        @Override
-//        protected void configure(HttpSecurity http) throws Exception {
-//
-//            http.csrf().disable()
-//                    .authorizeRequests()
-//                    .antMatchers("/admin/**").hasRole("ADMIN")
-//                    .and().httpBasic().realmName(REALM).authenticationEntryPoint(getBasicAuthEntryPoint())
-//                    .and().sessionManagement().sessionCreationPolicy(SessionCreationPolicy.STATELESS);
-//
-//        }
         @Bean
         public SecurityFilterChain filterChain(HttpSecurity http) throws Exception {
-            http
-                    .csrf().disable()
-                    .authorizeRequests()
-                    .requestMatchers("/admin/**").hasRole("ADMIN")
-                    .and().httpBasic().realmName(REALM).authenticationEntryPoint(getBasicAuthEntryPoint())
-                    .and().sessionManagement().sessionCreationPolicy(SessionCreationPolicy.STATELESS);
-
+            http.csrf(AbstractHttpConfigurer::disable)
+                    .authorizeHttpRequests(c -> c.requestMatchers("/admin/**").hasRole("ADMIN"))
+                    .httpBasic(c -> c.realmName(REALM).authenticationEntryPoint(authenticationEntryPoint()))
+                    .sessionManagement(c -> c.sessionCreationPolicy(SessionCreationPolicy.STATELESS));
             return http.build();
         }
-//        @Override
-//        public void configure(WebSecurity web) throws Exception {
-//            web.ignoring().antMatchers(HttpMethod.OPTIONS, "/**");
-//        }
+
         @Bean
         public WebSecurityCustomizer webSecurityCustomizer() {
             return (web) -> web.ignoring().requestMatchers(HttpMethod.OPTIONS, "/**");
@@ -92,7 +73,7 @@ public class SpringContentApplication {
         public void commence(final HttpServletRequest request, final HttpServletResponse response,
                              final AuthenticationException authException) throws IOException {
             response.setStatus(HttpServletResponse.SC_UNAUTHORIZED);
-            response.addHeader("WWW-Authenticate", "Basic realm=" + getRealmName() + "");
+            response.addHeader("WWW-Authenticate", "Basic realm=" + getRealmName());
 
             PrintWriter writer = response.getWriter();
             writer.println("HTTP Status 401 : " + authException.getMessage());

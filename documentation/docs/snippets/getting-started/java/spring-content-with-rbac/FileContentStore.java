@@ -1,8 +1,8 @@
 package gettingstarted;
 
 import org.springframework.content.commons.property.PropertyPath;
-import org.springframework.content.commons.repository.ContentStore;
-import org.springframework.content.commons.repository.UnsetContentParams;
+import org.springframework.content.commons.store.ContentStore;
+import org.springframework.content.commons.store.UnsetContentParams;
 import org.springframework.security.access.prepost.PreAuthorize;
 import org.springframework.stereotype.Component;
 
@@ -10,6 +10,6 @@ import org.springframework.stereotype.Component;
 public interface FileContentStore extends ContentStore<File, String> {
 
 	@Override
-	@PreAuthorize("hasRole('ROLE_AUTHOR')")
+	@PreAuthorize("hasRole('AUTHOR')")
 	public File unsetContent(File file, PropertyPath propertyPath, UnsetContentParams params);
 }
