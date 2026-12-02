@@ -1,5 +1,0 @@
-.DS_Store
-*.expanded.bak
-__pycache__/
-*.pyc
-__init__.py

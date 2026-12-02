@@ -8,7 +8,7 @@ on:
     paths-ignore:
       - '.github/**'
       - '*.md'
-      - 'docs/**'
+      - 'documentation/site/**'
   workflow_dispatch:
 jobs:
 
@@ -66,6 +66,11 @@ jobs:
           GPG_PASSPHASE: ${{ secrets.GPG_PASSPHRASE }}
           AWS_REGION: ${{ secrets.AWS_REGION }}
 
+      - name: Set up Python
+        uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+
       - name: Publish Docs
         run: |
           #!/bin/bash
@@ -93,38 +98,46 @@ jobs:
               exit 1
           fi
           
+          python -m pip install --upgrade pip
+          pip install mkdocs mkdocs-bootstrap4
+          
+          pushd documentation
+              mkdocs build --clean
+          popd
+          
           git config --global user.email "${CI_EMAIL}"
           git config --global user.name "${CI_USERNAME}"
           
           set +x
           mkdir -p ~/.ssh
           echo "${CI_PRIVATE_KEY}" | tr -d '\r' > ~/.ssh/id_rsa
-          chmod 700 ~/.ssh/id_rsa
+          chmod 600 ~/.ssh/id_rsa
           eval $(ssh-agent -s)
           ssh-add ~/.ssh/id_rsa
           set -x
           
-          DOCS_BRANCH=develop
-          if [[ "${GITHUB_REF}" == refs/heads/* ]]; then
-              DOCS_BRANCH="${GITHUB_REF#refs/heads/}"
-          fi
+          PAGES_DIR=/tmp/spring-content-gh-pages
+          git clone "git@github.com:${GITHUB_REPOSITORY}.git" "${PAGES_DIR}"
+          pushd "${PAGES_DIR}"
+              if git ls-remote --heads origin gh-pages | grep -q gh-pages; then
+                  git checkout gh-pages
+              else
+                  git checkout --orphan gh-pages
+                  git rm -rf . 2>/dev/null || true
+              fi
+          popd
           
-          if [[ "${GITHUB_REF}" == refs/tags/* ]]; then
-              git fetch origin "${DOCS_BRANCH}"
-              git checkout -B "${DOCS_BRANCH}" "origin/${DOCS_BRANCH}"
-          else
-              git pull --ff-only origin "${DOCS_BRANCH}"
-          fi
+          cp -R documentation/site/* "${PAGES_DIR}/"
+          mkdir -p "${PAGES_DIR}/refs"
+          cp -R target/generated-docs/refs/* "${PAGES_DIR}/refs/"
           
-          mkdir -p docs/refs
-          cp -R target/generated-docs/refs/* docs/refs/
-          
-          git remote set-url origin "git@github.com:${GITHUB_REPOSITORY}.git"
-          git add docs/refs
-          if ! git diff --staged --quiet; then
-              git commit -m "Publishing reference guides for ${GITHUB_REF}"
-              git push origin "${DOCS_BRANCH}"
-          fi
+          pushd "${PAGES_DIR}"
+              git add .
+              if ! git diff --staged --quiet; then
+                  git commit -m "Publishing site and reference guides for ${GITHUB_REF}"
+                  git push origin gh-pages
+              fi
+          popd
         env:
           CI_USERNAME: ${{ secrets.CI_USERNAME }}
           CI_EMAIL: ${{ secrets.CI_EMAIL }}

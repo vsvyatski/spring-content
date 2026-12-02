@@ -4,7 +4,7 @@ param(
 )
 <#
 .SYNOPSIS
-  Generate AsciiDoc reference HTML into docs/refs/ (Maven -P docs).
+  Generate AsciiDoc reference HTML into documentation/site/refs/ (Maven -P docs).
 #>
 Set-StrictMode -Version Latest
 $ErrorActionPreference = 'Stop'
@@ -12,7 +12,7 @@ $ErrorActionPreference = 'Stop'
 $repoRoot = (Resolve-Path (Join-Path $PSScriptRoot '..')).Path
 $env:BUILD_TYPE = $BuildType
 $generated = Join-Path $repoRoot 'target\generated-docs\refs'
-$refsDir = Join-Path $repoRoot 'docs\refs'
+$refsDir = Join-Path $repoRoot 'documentation\site\refs'
 
 Push-Location $repoRoot
 try {
