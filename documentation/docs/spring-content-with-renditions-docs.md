@@ -97,7 +97,11 @@ it is an image let's save it to a file:
 
 Note the time the operation tookk and inspect the image `open /tmp/file-1.jpg` and you should see an image like this:
 
-<center>![Spring Content Rendition](spring-content-with-renditions.png)</center>
+<div markdown="1" style="text-align: center">
+
+![Spring Content Rendition](spring-content-with-renditions.png)
+
+</div>
 
 ## Stored Renditions
 
@@ -152,7 +156,11 @@ the mime-type `image/jpeg` as the accept header.  Note, we are still addressing 
 
 Note the time completed quicker (roughly twice as fast) as it was returning the previous stored rendition rather than converting it on the fly.  Inspect the image by opening `/tmp/file-2.jpg` and you should see an image like this:
 
-<center>![Spring Content Rendition](spring-content-with-stored-renditions.png)</center>
+<div markdown="1" style="text-align: center">
+
+![Spring Content Rendition](spring-content-with-stored-renditions.png)
+
+</div>
 
 ## Summary
 

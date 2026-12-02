@@ -201,7 +201,11 @@ And then point your browser at:-
 
 and you should see something like this:-
 
-<center>![Spring Content Webapp](spring-content-fs-webapp.png)</center>
+<div markdown="1" style="text-align: center">
+
+![Spring Content Webapp](spring-content-fs-webapp.png)
+
+</div>
 
 Exercise the application by uploading a range of new files and viewing
 them.  Viewed files will be downloaded and open in the appropriate editor.

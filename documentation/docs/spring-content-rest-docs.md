@@ -89,7 +89,11 @@ And then point your browser at:-
 
 and you should see something like this:-
 
-<center>![Spring Content Webapp](spring-content-fs-webapp.png)</center>
+<div markdown="1" style="text-align: center">
+
+![Spring Content Webapp](spring-content-fs-webapp.png)
+
+</div>
 
 As you did in the previous tutorial, exercise the application by uploading
 a range of new files and viewing them.  You should see viewed files open
@@ -133,7 +137,11 @@ Follow the `content` link relation to add content either using CURL:
 
 Or, if you prefer, by uploading the content via postman:
 
-<center>![Content Upload via Postman](spring-content-rest-postman.png)</center>
+<div markdown="1" style="text-align: center">
+
+![Content Upload via Postman](spring-content-rest-postman.png)
+
+</div>
 
 ---
 **NOTE**

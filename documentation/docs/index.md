@@ -38,8 +38,12 @@ Browse coordinates on [Maven Central](https://central.sonatype.com/search?q=g:io
 
 ## Overview
 
-<center>![spring-content-arch](spring-content-arch.jpg)</center>
-<center><em>Figure 1. How Spring Content fits into the Spring ecosystem</em></center>
+<div markdown="1" style="text-align: center">
+
+![spring-content-arch](spring-content-arch.jpg)
+
+</div>
+<p style="text-align: center"><em>Figure 1. How Spring Content fits into the Spring ecosystem</em></p>
 
 ## Quick start
 
