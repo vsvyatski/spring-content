@@ -1,5 +1,7 @@
 # Getting Started Spring Content with Fulltext
 
+--8<-- "_includes/fork-notice.md"
+
 ## What you'll build
 
 We'll build on the previous guide [Getting Started with Spring Content REST API](spring-content-rest-docs.md).
@@ -10,9 +12,9 @@ We'll build on the previous guide [Getting Started with Spring Content REST API]
 
 - A favorite text editor or IDE
 
-- JDK 1.8 or later
+- JDK 17 or later
 
-- Maven 3.0+
+- Maven 3.10+
 
 ## How to complete this guide
 
@@ -22,19 +24,19 @@ Before we begin let's set up our development environment:
 using Git: `git clone https://github.com/paulcwarren/spring-content-gettingstarted.git`
 
 - We are going to start where Getting Started with Spring Content REST API leaves off so
- `cd` into `spring-content-gettingstarted/spring-content-rest/complete`
+ `cd` into `spring-content-gettingstarted/spring-content-with-fulltext/initial`
 
 When you’re finished, you can check your results against the code in
 `spring-content-gettingstarted/spring-content-with-fulltext/complete`.
 
 ### Update dependencies
 
-Add the `com.github.paulcwarren:spring-content-elasticsearch-boot-starter` and `org.elasticsearch.client:elasticsearch-rest-high-level-client` dependencies.
+Add the `io.github.vsvyatski:spring-content-elasticsearch-boot-starter` dependency (managed by the Spring Content BOM).
 
 `pom.xml`
 
 ```
-{snippet: https://raw.githubusercontent.com/paulcwarren/spring-content-gettingstarted/main/spring-content-with-fulltext/complete/pom.xml 1-}
+--8<-- "@https://raw.githubusercontent.com/paulcwarren/spring-content-gettingstarted/main/spring-content-with-fulltext/complete/pom.xml:1"
 ```
 
 ## Update FileContentStore
@@ -44,7 +46,7 @@ So that we can perform full-text searches make your FileContentStore extend `Sea
 `src/main/java/gettingstarted/FileContentStore.java`
 
 ```
-{snippet: https://raw.githubusercontent.com/paulcwarren/spring-content-gettingstarted/main/spring-content-with-fulltext/complete/src/main/java/gettingstarted/FileContentStore.java 1-}
+--8<-- "@https://raw.githubusercontent.com/paulcwarren/spring-content-gettingstarted/main/spring-content-with-fulltext/complete/src/main/java/gettingstarted/FileContentStore.java:1"
 ```
 
 ## Build an executable JAR
@@ -53,13 +55,13 @@ If you are using Maven, you can run the application using `mvn spring-boot:run`.
 Or you can build the JAR file with `mvn clean package` and run the JAR
 by typing:
 
-`java -jar target/gettingstarted-spring-content-with-versions-0.0.1.jar`
+`java -jar target/gettingstarted-spring-content-with-fulltext-0.0.1.jar`
 
 ## Start an Elasticsearch Server
 
 Using docker, start an elasticsearch server:
 
-`docker run -d -p 9200:9200 -p 9300:9300 -e "discovery.type=single-node" paulcwarren/elasticsearch:latest`
+`docker run -d --name elasticsearch -p 9200:9200 -e discovery.type=single-node -e xpack.security.enabled=false docker.elastic.co/elasticsearch/elasticsearch:8.15.3`
 
 ## Create an Entity
 

@@ -1,5 +1,7 @@
 # Getting Started with Spring Content
 
+--8<-- "_includes/fork-notice.md"
+
 ## What you'll build
 
 You'll build an application that uses Spring Content to build a simple web-based document list.
@@ -10,9 +12,9 @@ You'll build an application that uses Spring Content to build a simple web-based
 
 - A favorite text editor or IDE
 
-- JDK 1.8 or later
+- JDK 17 or later
 
-- Maven 3.0+
+- Maven 3.10+
 
 You can also import the code from this guide as well as view the web page directly into Spring Tool Suite (STS) and work your way through it from there.
 
@@ -51,7 +53,7 @@ In a project directory of your choosing, create the following subdirectory struc
 `pom.xml`
 
 ```
-{snippet: https://raw.githubusercontent.com/paulcwarren/spring-content-gettingstarted/main/spring-content-fs/complete/pom.xml 1-}
+--8<-- "@https://raw.githubusercontent.com/paulcwarren/spring-content-gettingstarted/main/spring-content-fs/complete/pom.xml:1"
 ```
 
 We add several dependencies:-
@@ -76,7 +78,7 @@ Let's define a simple Entity to represent a File.
 `src/main/java/gettingstarted/File.java`
 
 ```
-{snippet: https://raw.githubusercontent.com/paulcwarren/spring-content-gettingstarted/main/spring-content-fs/complete/src/main/java/gettingstarted/File.java 1-}
+--8<-- "@https://raw.githubusercontent.com/paulcwarren/spring-content-gettingstarted/main/spring-content-fs/complete/src/main/java/gettingstarted/File.java:1"
 ```
 
 As you would expect we created a standard JPA Entity to capture some metadata about our file; `name` and `summary`.  In addition, because we will be serving these files over the web, we also record `mimeType` so that we can instruct the browser correctly.
@@ -89,20 +91,20 @@ Next, as you would also expect, we create a `CrudRepository` for handling File e
 
 > NB. For more information on Spring Data JPA and Spring Data REST see their respective spring.io getting started guides.
 
-`src/main/java/gettingstated/FileRepository.java`
+`src/main/java/gettingstarted/FileRepository.java`
 
 ```
-{snippet: https://raw.githubusercontent.com/paulcwarren/spring-content-gettingstarted/main/spring-content-fs/complete/src/main/java/gettingstarted/FileRepository.java 1-}
+--8<-- "@https://raw.githubusercontent.com/paulcwarren/spring-content-gettingstarted/main/spring-content-fs/complete/src/main/java/gettingstarted/FileRepository.java:1"
 ```  
 
 ## Create a File Content Store
 
 Similarly, we then create a `ContentStore` for handling content associated with the File entity.
 
-`src/main/java/gettngstarted/FileContentStore.java`
+`src/main/java/gettingstarted/FileContentStore.java`
 
 ```
-{snippet: https://raw.githubusercontent.com/paulcwarren/spring-content-gettingstarted/main/spring-content-fs/complete/src/main/java/gettingstarted/FileContentStore.java 1-}
+--8<-- "@https://raw.githubusercontent.com/paulcwarren/spring-content-gettingstarted/main/spring-content-fs/complete/src/main/java/gettingstarted/FileContentStore.java:1"
 ```
 
 Let's investigate this interface:-
@@ -110,15 +112,15 @@ Let's investigate this interface:-
 - `ContentStore` provides several methods for handling content; setContent,
 getContent and unsetContent
 
-- The dependency `com.github.paulcwarren:spring-content-fs-boot-starter`
+- The dependency `io.github.vsvyatski:spring-content-fs-boot-starter`
 provides a Filesystem-based implementation of this interface and Spring
 Content auto-configuration ensures that this implementation will be used
-wherever the `FileContentRepository` is `@Autowired`.
+wherever the `FileContentStore` is `@Autowired`.
 
 However, unlike our `FileRepository` we haven't annotated this as a
 `StoreRestResource` and therefore we don't automatically get REST
 endpoints for handling content.  This annotation does exist (and is the
-topic of our [next tutorial]((spring-content-rest-docs.md))) but, for now,
+topic of our [next tutorial](spring-content-rest-docs.md)) but, for now,
 we have to roll our own REST endpoints.
 
 ## Create a File Controller
@@ -128,7 +130,7 @@ Let's create these endpoints with a simple Controller class.
 `src/main/java/gettingstarted/FileContentController.java`
 
 ```
-{snippet: https://raw.githubusercontent.com/paulcwarren/spring-content-gettingstarted/main/spring-content-fs/complete/src/main/java/gettingstarted/FileContentController.java 1-}
+--8<-- "@https://raw.githubusercontent.com/paulcwarren/spring-content-gettingstarted/main/spring-content-fs/complete/src/main/java/gettingstarted/FileContentController.java:1"
 ```
 
 Let's explain this class.  
@@ -150,7 +152,7 @@ Now let's create a really simple angular web front-end for our document list.
 `src/main/resources/static/index.html`
 
 ```
-{snippet: https://raw.githubusercontent.com/paulcwarren/spring-content-gettingstarted/main/spring-content-fs/complete/src/main/resources/static/index.html 1-}
+--8<-- "@https://raw.githubusercontent.com/paulcwarren/spring-content-gettingstarted/main/spring-content-fs/complete/src/main/resources/static/index.html:1"
 ```
 
 This HTML presents a simple list of files using an `ng-repeat` directive and contains a simple form allowing new files to be uploaded.
@@ -158,7 +160,7 @@ This HTML presents a simple list of files using an `ng-repeat` directive and con
 All the interesting code is in the code-behind file so add the following code behind to `src/main/resources/static/files.js`
 
 ```
-{snippet: https://raw.githubusercontent.com/paulcwarren/spring-content-gettingstarted/main/spring-content-fs/complete/src/main/resources/static/files.js 1-}
+--8<-- "@https://raw.githubusercontent.com/paulcwarren/spring-content-gettingstarted/main/spring-content-fs/complete/src/main/resources/static/files.js:1"
 ```
 
 This angular controller has the following functions:-
@@ -182,7 +184,7 @@ Our simple document list app is now complete.  All that remains is to add the us
 `src/main/java/gettingstarted/SpringContentApplication.java`
 
 ```
-{snippet: https://raw.githubusercontent.com/paulcwarren/spring-content-gettingstarted/main/spring-content-fs/complete/src/main/java/gettingstarted/SpringContentApplication.java 1-}
+--8<-- "@https://raw.githubusercontent.com/paulcwarren/spring-content-gettingstarted/main/spring-content-fs/complete/src/main/java/gettingstarted/SpringContentApplication.java:1"
 ```
 
 ## Build an executable JAR

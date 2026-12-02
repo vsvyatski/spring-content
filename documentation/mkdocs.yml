@@ -29,14 +29,24 @@ theme:
     - search.highlight
     - content.action.edit
 
+validation:
+  links:
+    not_found: info
+
 plugins:
   - search
 
 markdown_extensions:
+  - admonition
   - md_in_html
   - tables
   - attr_list
   - pymdownx.superfences
+  - pymdownx.snippets:
+      url_download: true
+      base_path:
+        - docs
+        - docs/_includes
 
 nav:
   - Home: index.md
@@ -47,5 +57,4 @@ nav:
       - Fulltext: spring-content-with-fulltext-docs.md
       - Versions: spring-content-with-versions-docs.md
       - RBAC: spring-content-with-rbac-docs.md
-      - CMIS: spring-content-with-cmis-docs.md
       - Encryption: spring-content-with-encryption-docs.md

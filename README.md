@@ -47,9 +47,8 @@ There is no support channel for this fork. Useful starting points:
   website has reference documentation. If you are new to Spring, try the [spring.io guides](https://spring.io/guides).
 * If you are upgrading, read [UPGRADING.md](UPGRADING.md).
 
-Historical reference guides and release notes for the original project remain on
-[Paul Warren's site](https://paulcwarren.github.io/spring-content/) and
-[releases](https://github.com/paulcwarren/spring-content/releases); they may not match this fork exactly.
+Published reference HTML for this fork starts at **4.1.0** ([GitHub Pages](https://vsvyatski.github.io/spring-content/)
+and `mvn -P docs`). Upgrade notes from older lines are in [UPGRADING.md](UPGRADING.md).
 
 ## Building from Source
 

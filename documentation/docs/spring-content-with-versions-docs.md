@@ -1,5 +1,7 @@
 # Getting Started Spring Content with Versions
 
+--8<-- "_includes/fork-notice.md"
+
 ## What you'll build
 
 We'll build on the previous guide [Getting Started with Spring Content REST API](spring-content-rest-docs.md).
@@ -10,9 +12,9 @@ We'll build on the previous guide [Getting Started with Spring Content REST API]
 
 - A favorite text editor or IDE
 
-- JDK 1.8 or later
+- JDK 17 or later
 
-- Maven 3.0+
+- Maven 3.10+
 
 ## How to complete this guide
 
@@ -22,19 +24,19 @@ Before we begin let's set up our development environment:
 using Git: `git clone https://github.com/paulcwarren/spring-content-gettingstarted.git`
 
 - We are going to start where Getting Started with Spring Content REST API leaves off so
- `cd` into `spring-content-gettingstarted/spring-content-rest/complete`
+ `cd` into `spring-content-gettingstarted/spring-content-with-versions/initial`
 
 When you’re finished, you can check your results against the code in
 `spring-content-gettingstarted/spring-content-with-versions/complete`.
 
 ### Update dependencies
 
-Add the `com.github.paulcwarren:spring-versions-boot-starter` and `org.springframework.boot:spring-boot-starter-security` dependencies.
+Add the `io.github.vsvyatski:spring-versions-boot-starter` and `org.springframework.boot:spring-boot-starter-security` dependencies.
 
 `pom.xml`
 
 ```
-{snippet: https://raw.githubusercontent.com/paulcwarren/spring-content-gettingstarted/main/spring-content-with-versions/complete/pom.xml 1-}
+--8<-- "@https://raw.githubusercontent.com/paulcwarren/spring-content-gettingstarted/main/spring-content-with-versions/complete/pom.xml:1"
 ```
 
 ## Update File Entity
@@ -44,7 +46,7 @@ Add the following annotations to our Entity.
 `src/main/java/gettingstarted/File.java`
 
 ```
-{snippet: https://raw.githubusercontent.com/paulcwarren/spring-content-gettingstarted/main/spring-content-with-versions/complete/src/main/java/gettingstarted/File.java 1-}
+--8<-- "@https://raw.githubusercontent.com/paulcwarren/spring-content-gettingstarted/main/spring-content-with-versions/complete/src/main/java/gettingstarted/File.java:1"
 ```
 
 `@LockOwner`; tracks the current lock owner.  Optional
@@ -63,7 +65,7 @@ So that we can perform version operations on an Entity make your FileRepository 
 `src/main/java/gettingstarted/FileRepository.java`
 
 ```
-{snippet: https://raw.githubusercontent.com/paulcwarren/spring-content-gettingstarted/main/spring-content-with-versions/complete/src/main/java/gettingstarted/FileRepository.java 1-}
+--8<-- "@https://raw.githubusercontent.com/paulcwarren/spring-content-gettingstarted/main/spring-content-with-versions/complete/src/main/java/gettingstarted/FileRepository.java:1"
 ```
 
 ## Update Configuratoin
@@ -71,13 +73,13 @@ So that we can perform version operations on an Entity make your FileRepository 
 Add a Store configuration to tell Spring Data JPA to look in the package `org.springframework.versions` for the implementation of the `LockingAndVersioningRepository`.  Because of this you will also need to tell Spring Data to find `FileRepository` in the `gettingstarted` package. 
 
 ```
-{snippet: https://raw.githubusercontent.com/paulcwarren/spring-content-gettingstarted/main/spring-content-with-versions/complete/src/main/java/gettingstarted/SpringContentApplication.java 29-32}
+--8<-- "@https://raw.githubusercontent.com/paulcwarren/spring-content-gettingstarted/main/spring-content-with-versions/complete/src/main/java/gettingstarted/SpringContentApplication.java:29:32"
 ```
 
 Enable web security and add an anonymous user principal.
 
 ```
-{snippet: https://raw.githubusercontent.com/paulcwarren/spring-content-gettingstarted/main/spring-content-with-versions/complete/src/main/java/gettingstarted/SpringContentApplication.java 34-79}
+--8<-- "@https://raw.githubusercontent.com/paulcwarren/spring-content-gettingstarted/main/spring-content-with-versions/complete/src/main/java/gettingstarted/SpringContentApplication.java:34:79"
 ```
 
 ## Build an executable JAR

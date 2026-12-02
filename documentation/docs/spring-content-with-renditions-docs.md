@@ -1,4 +1,6 @@
-# Getting Started Spring Content with Fulltext
+# Getting Started Spring Content with Renditions
+
+--8<-- "_includes/fork-notice.md"
 
 ## What you'll build
 
@@ -10,9 +12,9 @@ We'll build on the previous guide [Getting Started with Spring Content REST API]
 
 - A favorite text editor or IDE
 
-- JDK 1.8 or later
+- JDK 17 or later
 
-- Maven 3.0+
+- Maven 3.10+
 
 ## How to complete this guide
 
@@ -22,19 +24,19 @@ Before we begin let's set up our development environment:
 using Git: `git clone https://github.com/paulcwarren/spring-content-gettingstarted.git`
 
 - We are going to start where Getting Started with Spring Content REST API leaves off so
- `cd` into `spring-content-gettingstarted/spring-content-rest/complete`
+ `cd` into `spring-content-gettingstarted/spring-content-with-renditions/initial`
 
 When you’re finished, you can check your results against the code in
-`spring-content-gettingstarted/spring-content-with-fulltext/complete`.
+`spring-content-gettingstarted/spring-content-with-renditions/complete`.
 
 ## Update dependencies
 
-Add the `com.github.paulcwarren:spring-content-renditions-boot-starter` dependency.
+Add the `io.github.vsvyatski:spring-content-renditions-boot-starter` dependency.
 
 `pom.xml`
 
 ```
-{snippet: https://raw.githubusercontent.com/paulcwarren/spring-content-gettingstarted/main/spring-content-with-renditions/complete/pom.xml 1-}
+--8<-- "@https://raw.githubusercontent.com/paulcwarren/spring-content-gettingstarted/main/spring-content-with-renditions/complete/pom.xml:1"
 ```
 
 ## Update File
@@ -46,7 +48,7 @@ will be by Spring Content REST.
 `src/main/java/gettingstarted/File.java`
 
 ```
-{snippet: https://raw.githubusercontent.com/paulcwarren/spring-content-gettingstarted/main/spring-content-with-renditions/complete/src/main/java/gettingstarted/File.java 1-33}
+--8<-- "@https://raw.githubusercontent.com/paulcwarren/spring-content-gettingstarted/main/spring-content-with-renditions/complete/src/main/java/gettingstarted/File.java:1:33"
 ```
 
 ## Update FileContentStore
@@ -56,7 +58,7 @@ So that we can fetch renditions make your FileContentStore extend `Renderable`.
 `src/main/java/gettingstarted/FileContentStore.java`
 
 ```
-{snippet: https://raw.githubusercontent.com/paulcwarren/spring-content-gettingstarted/main/spring-content-with-renditions/complete/src/main/java/gettingstarted/FileContentStore.java 1-}
+--8<-- "@https://raw.githubusercontent.com/paulcwarren/spring-content-gettingstarted/main/spring-content-with-renditions/complete/src/main/java/gettingstarted/FileContentStore.java:1"
 ```
 
 ## Build an executable JAR
@@ -108,7 +110,7 @@ Add a second content property to store the rendition.
 `src/main/java/gettingstarted/File.java`
 
 ```
-{snippet: https://raw.githubusercontent.com/paulcwarren/spring-content-gettingstarted/main/spring-content-with-renditions/complete/src/main/java/gettingstarted/File.java 1-}
+--8<-- "@https://raw.githubusercontent.com/paulcwarren/spring-content-gettingstarted/main/spring-content-with-renditions/complete/src/main/java/gettingstarted/File.java:1"
 ```
 
 ### Add Event Handler
@@ -119,7 +121,7 @@ it in the second content property we just created.  Then remove it again when th
 `src/main/java/gettingstarted/StoredRenditionsEventHandler.java`
 
 ```
-{snippet: https://raw.githubusercontent.com/paulcwarren/spring-content-gettingstarted/main/spring-content-with-renditions/complete/src/main/java/gettingstarted/StoredRenditionsEventHandler.java 1-}
+--8<-- "@https://raw.githubusercontent.com/paulcwarren/spring-content-gettingstarted/main/spring-content-with-renditions/complete/src/main/java/gettingstarted/StoredRenditionsEventHandler.java:1"
 ```
 
 and register it.
@@ -127,7 +129,7 @@ and register it.
 `src/main/java/gettingstarted/SpringContentApplication.java`
 
 ```
-{snippet: https://raw.githubusercontent.com/paulcwarren/spring-content-gettingstarted/main/spring-content-with-renditions/complete/src/main/java/gettingstarted/SpringContentApplication.java 1-}
+--8<-- "@https://raw.githubusercontent.com/paulcwarren/spring-content-gettingstarted/main/spring-content-with-renditions/complete/src/main/java/gettingstarted/SpringContentApplication.java:1"
 ```
 
 ## Test Store Renditions

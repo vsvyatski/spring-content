@@ -1,5 +1,7 @@
 # Getting Started with Spring Content REST
 
+--8<-- "_includes/fork-notice.md"
+
 ## What you'll build
 
 You'll remove redundant code from the document list web application that
@@ -11,9 +13,9 @@ we produced in our first [Getting Started Guide](spring-content-fs-docs.md).
 
 - A favorite text editor or IDE
 
-- JDK 1.8 or later
+- JDK 17 or later
 
-- Maven 3.0+
+- Maven 3.10+
 
 ## How to complete this guide
 
@@ -32,12 +34,12 @@ When you’re finished, you can check your results against the code in
 
 ### Update dependencies
 
-Add the `com.github.paulcwarren:spring-content-rest-boot-starter` dependency.
+Add the `io.github.vsvyatski:spring-content-rest-boot-starter` dependency.
 
 `pom.xml`
 
 ```
-{snippet: https://raw.githubusercontent.com/paulcwarren/spring-content-gettingstarted/main/spring-content-rest/complete/pom.xml 1-}
+--8<-- "@https://raw.githubusercontent.com/paulcwarren/spring-content-gettingstarted/main/spring-content-rest/complete/pom.xml:1"
 ```
 
 ## Update File Entity
@@ -47,7 +49,7 @@ Add the `@MimeType` marker annotation to our Entity.
 `src/main/java/gettingstarted/File.java`
 
 ```
-{snippet: https://raw.githubusercontent.com/paulcwarren/spring-content-gettingstarted/main/spring-content-rest/complete/src/main/java/gettingstarted/File.java 1-}
+--8<-- "@https://raw.githubusercontent.com/paulcwarren/spring-content-gettingstarted/main/spring-content-rest/complete/src/main/java/gettingstarted/File.java:1"
 ```
 
 The `contentMimeType` attribute is updated with the Spring Content  `@MimeType`
@@ -62,7 +64,7 @@ API, update our `FileContentStore` by annotating it with the
 `src/main/java/gettingstarted/FileContentStore.java`
 
 ```
-{snippet: https://raw.githubusercontent.com/paulcwarren/spring-content-gettingstarted/main/spring-content-rest/complete/src/main/java/gettingstarted/FileContentStore.java 1-}
+--8<-- "@https://raw.githubusercontent.com/paulcwarren/spring-content-gettingstarted/main/spring-content-rest/complete/src/main/java/gettingstarted/FileContentStore.java:1"
 ```
 
 ## Remove FileContentController

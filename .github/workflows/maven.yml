@@ -129,7 +129,28 @@ jobs:
           
           cp -R documentation/site/* "${PAGES_DIR}/"
           mkdir -p "${PAGES_DIR}/refs"
+          prune_legacy_refs() {
+              local root="$1"
+              local dir base
+              if [[ -d "${root}/release" ]]; then
+                  for dir in "${root}/release"/*; do
+                      [[ -d "${dir}" ]] || continue
+                      base="$(basename "${dir}")"
+                      [[ "${base}" == 4.* ]] || rm -rf "${dir}"
+                  done
+              fi
+              if [[ -d "${root}/snapshot" ]]; then
+                  for dir in "${root}/snapshot"/*; do
+                      [[ -d "${dir}" ]] || continue
+                      base="$(basename "${dir}")"
+                      case "${base}" in
+                          2.*|3.*|2.x.x) rm -rf "${dir}" ;;
+                      esac
+                  done
+              fi
+          }
           cp -R target/generated-docs/refs/* "${PAGES_DIR}/refs/"
+          prune_legacy_refs "${PAGES_DIR}/refs"
           
           pushd "${PAGES_DIR}"
               git add .

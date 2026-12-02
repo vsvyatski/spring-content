@@ -1,5 +1,7 @@
 # Getting Started Spring Content with Encryption
 
+--8<-- "_includes/fork-notice.md"
+
 ## What you'll build
 
 We'll build on the previous guide [Getting Started with Spring Content REST API](spring-content-rest-docs.md).
@@ -10,9 +12,9 @@ We'll build on the previous guide [Getting Started with Spring Content REST API]
 
 - A favorite text editor or IDE
 
-- JDK 1.8 or later
+- JDK 17 or later
 
-- Maven 3.0+
+- Maven 3.10+
 
 - Docker Desktop (for the vault test container)
 
@@ -24,21 +26,21 @@ Before we begin let's set up our development environment:
 using Git: `git clone https://github.com/paulcwarren/spring-content-gettingstarted.git`
 
 - We are going to start where Getting Started with Spring Content REST API leaves off so
- `cd` into `spring-content-gettingstarted/spring-content-rest/complete`
+ `cd` into `spring-content-gettingstarted/spring-content-with-encryption/initial`
 
 When you're finished, you can check your results against the code in
 `spring-content-gettingstarted/spring-content-with-encryption/complete`.
 
 ## Update dependencies
 
-Add the `com.github.paulcwarren:spring-content-encryption` dependency.  This provides us the implementation of a EncryptingContentStore.
+Add the `io.github.vsvyatski:spring-content-encryption` dependency.  This provides us the implementation of a EncryptingContentStore.
 
 Also add `org.testcontainers:vault:1.17.6`.  We are going to use vault to provide a keyring for encrypting the content encryption key which in turn is used to encrypt the content. 
 
 `pom.xml`
 
 ```java
-{snippet: https://raw.githubusercontent.com/paulcwarren/spring-content-gettingstarted/main/spring-content-with-encryption/complete/pom.xml 1-60}
+--8<-- "@https://raw.githubusercontent.com/paulcwarren/spring-content-gettingstarted/main/spring-content-with-encryption/complete/pom.xml:1:60"
 ```
 
 ## Vault TestContainer
@@ -48,7 +50,7 @@ First we add a simple class that creates and starts a vault test container upon 
 `src/main/java/gettingstarted/VaultContainerSupport.java`
 
 ```
-{snippet: https://raw.githubusercontent.com/paulcwarren/spring-content-gettingstarted/main/spring-content-with-encryption/complete/src/main/java/gettingstarted/VaultContainerSupport.java 1-}
+--8<-- "@https://raw.githubusercontent.com/paulcwarren/spring-content-gettingstarted/main/spring-content-with-encryption/complete/src/main/java/gettingstarted/VaultContainerSupport.java:1"
 ```
 
 
@@ -59,7 +61,7 @@ Next we need to introduce a small `Configuration` class to provide a vault endpo
 `src/main/java/gettingstarted/SpringContentApplication.java`
 
 ```
-{snippet: https://raw.githubusercontent.com/paulcwarren/spring-content-gettingstarted/main/spring-content-with-encryption/complete/src/main/java/gettingstarted/SpringContentApplication.java 1-}
+--8<-- "@https://raw.githubusercontent.com/paulcwarren/spring-content-gettingstarted/main/spring-content-with-encryption/complete/src/main/java/gettingstarted/SpringContentApplication.java:1"
 ```
 
 Points to note:
@@ -74,7 +76,7 @@ Update File to add the new content property attribute called `key` that will sto
 `src/main/java/gettingstarted/File.java`
 
 ```
-{snippet: https://raw.githubusercontent.com/paulcwarren/spring-content-gettingstarted/main/spring-content-with-encryption/complete/src/main/java/gettingstarted/File.java 1-}
+--8<-- "@https://raw.githubusercontent.com/paulcwarren/spring-content-gettingstarted/main/spring-content-with-encryption/complete/src/main/java/gettingstarted/File.java:1"
 ```
 
 ## Update FileContentStore
@@ -84,7 +86,7 @@ Decorate the `FileContentStore` as an `EncryptingContentStore` to enable encrypt
 `src/main/java/gettingstarted/FileContentStore.java`
 
 ```
-{snippet: https://raw.githubusercontent.com/paulcwarren/spring-content-gettingstarted/main/spring-content-with-encryption/complete/src/main/java/gettingstarted/FileContentStore.java 1-}
+--8<-- "@https://raw.githubusercontent.com/paulcwarren/spring-content-gettingstarted/main/spring-content-with-encryption/complete/src/main/java/gettingstarted/FileContentStore.java:1"
 ```
 
 ## Build an executable JAR

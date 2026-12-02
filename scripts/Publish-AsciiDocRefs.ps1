@@ -27,4 +27,5 @@ if (-not (Test-Path $generated) -or -not (Get-ChildItem $generated -ErrorAction 
 
 New-Item -ItemType Directory -Force -Path $refsDir | Out-Null
 Copy-Item (Join-Path $generated '*') $refsDir -Recurse -Force
+& (Join-Path $PSScriptRoot 'Prune-LegacyDocumentationRefs.ps1') -RefsRoot $refsDir
 Write-Host "Refs published to $refsDir (BUILD_TYPE=$BuildType)"

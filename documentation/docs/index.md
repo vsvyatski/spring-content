@@ -1,213 +1,153 @@
-#### Content Services for Spring
+# Content Services for Spring
 
-Cloud-Native Content Management Extensions for Spring.
+Cloud-native content management extensions for Spring.
 
-For creating cloud-native, horizontally scaling Content Management Services that manage your unstructured data and rich content such as documents, images and movies.  
+For creating cloud-native, horizontally scaling content management services that manage unstructured data and rich
+content such as documents, images, and movies.
 
 ## Features
 
 - Standardized access to content no matter where it is stored
-
 - Associate content with Spring Data entities
-
 - Reactive content access (S3)
-
 - Full-text search (Solr and Elasticsearch)
-
 - Content rendition and transformation
-
 - Pessimistic versioning or auto-versioning
-
-- REST or CMIS endpoints
+- REST endpoints (CMIS lived in upstream Spring Content; this fork does not ship a CMIS module)
 
 ## Videos
 
-- [An Overview of Spring Content](https://www.youtube.com/watch?v=pbDaONWWT3s)
-
-- [SpringOne 2016 - Persistence Arrives on Cloud Foundry](https://www.youtube.com/watch?v=VisP5ebZoWw)
-
-- [SpringOne 2017 - A Guided Tour From Code Base To Platform 11:28 - 21:58](https://www.youtube.com/watch?v=YtNvHTwHhRY&t=0s&list=PLAdzTan_eSPQ2uPeB0bByiIUMLVAhrPHL&index=93)
-
-- [SpringOne 2018 - From Content Management to Content Services with Spring Boot, Data and Content](https://www.youtube.com/watch?v=qyIMHWR40eA)
+- [An overview of Spring Content](https://www.youtube.com/watch?v=pbDaONWWT3s)
+- [SpringOne 2016 - Persistence arrives on Cloud Foundry](https://www.youtube.com/watch?v=VisP5ebZoWw)
+- [SpringOne 2017 - A guided tour from code base to platform (11:28–21:58)](https://www.youtube.com/watch?v=YtNvHTwHhRY&t=688s)
+- [SpringOne 2018 - From content management to content services](https://www.youtube.com/watch?v=qyIMHWR40eA)
 
 ## Modules
 
-- Commons - Core content management concepts underpinning every other module
-- S3 - Store support for Amazon S3, and any other S3-compliant object storage.  Also supports reactive access.  
-- Filesystem - Store support for the Filesystem storage
-- Mongo - Store support for Mongo's GridFS storage
-- JPA - Store support for JPA BLOB storage
-- Renditions - Extensible rendition service for content transformations
-- Solr - Content indexing and search with Apache Solr
-- Elasticsearch  - Content indexing and search with Elasticsearch
-- Versions Commons - Locking and versioning semantics for Entities and associated content
-- Versions JPA - JPA-based implementation of locking and versioning
-- REST - Exports Stores as hypermedia-driven RESTful resources
-- CMIS - Exports Stores through the CMIS browser bindings
+| Area | Maven artifacts (via BOM) |
+|------|---------------------------|
+| Commons | Core concepts shared by every store |
+| Storage | `spring-content-fs`, `spring-content-jpa`, `spring-content-mongo`, `spring-content-s3`, `spring-content-gcs`, `spring-content-azure-storage` (+ boot starters where published) |
+| Renditions | `spring-content-renditions-boot-starter` |
+| Search | `spring-content-solr-boot-starter`, `spring-content-elasticsearch-boot-starter` |
+| Versions | `spring-versions-jpa-boot-starter` |
+| REST | `spring-content-rest-boot-starter` |
+| Encryption | `spring-content-encryption` (no boot starter) |
+
+Browse coordinates on [Maven Central](https://central.sonatype.com/search?q=g:io.github.vsvyatski).
 
 ## Overview
 
 <center>![spring-content-arch](spring-content-arch.jpg)</center>
-<center>_Figure 1. understanding how Spring Content fits into the Spring eco-system_</center>
+<center><em>Figure 1. How Spring Content fits into the Spring ecosystem</em></center>
 
-## Quick Start
+## Quick start
+
+Import the BOM, then add a starter (example: filesystem store on **4.1.0**):
 
 ```xml
+<dependencyManagement>
+  <dependencies>
+    <dependency>
+      <groupId>io.github.vsvyatski</groupId>
+      <artifactId>spring-content-bom</artifactId>
+      <version>4.1.0</version>
+      <type>pom</type>
+      <scope>import</scope>
+    </dependency>
+  </dependencies>
+</dependencyManagement>
+
 <dependency>
-    <groupId>com.github.paulcwarren</groupId>
-    <artifactId>spring-content-fs-boot-starter</artifactId>
-    <version>3.0.13</version>
+  <groupId>io.github.vsvyatski</groupId>
+  <artifactId>spring-content-fs-boot-starter</artifactId>
 </dependency>
 ```
 
-For a quick taste, look at the following domain object:
+Requires **JDK 17+** and **Maven 3.10+** (or the Maven wrapper in this repository).
+
+A minimal JPA entity with content metadata:
 
 ```java
-{snippet: https://raw.githubusercontent.com/paulcwarren/spring-content-gettingstarted/main/spring-content-fs/complete/src/main/java/gettingstarted/File.java 17-33}
+import jakarta.persistence.Entity;
+import jakarta.persistence.GeneratedValue;
+import jakarta.persistence.Id;
+import org.springframework.content.commons.annotations.ContentId;
+import org.springframework.content.commons.annotations.ContentLength;
+
+@Entity
+public class Document {
+
+    @Id
+    @GeneratedValue
+    private Long id;
+
+    private String title;
+
+    @ContentId
+    private String contentId;
+
+    @ContentLength
+    private long contentLength;
+
+    // getters and setters
+}
 ```
 
-This defines a simple JPA entity with a few structured data fields; title, authors and keywords and two Spring Content-managed data fields; `@ContentId` and `@ContentLength`.
-
-The structured data fields are managed in the usual way through a `CrudRepository<SopDocument,String>` interface.
-
-Content is handled separately with a ContentStore interface:-
+Declare a store typed to the entity and id:
 
 ```java
-{snippet: https://raw.githubusercontent.com/paulcwarren/spring-content-gettingstarted/main/spring-content-fs/complete/src/main/java/gettingstarted/FileContentStore.java 5-6}
+import org.springframework.content.commons.store.ContentStore;
+
+public interface DocumentContentStore extends ContentStore<Document, Long> {
+}
 ```
 
-This interface extends Spring Content’s `ContentStore` and is typed to the entity class File and the id class String.  Put this code inside a Spring Boot application with `spring-boot-starter-data-jpa` and `spring-content-fs-boot-starter` like this:
+Enable stores from a `@SpringBootApplication` class:
 
 ```java
-{snippet: https://raw.githubusercontent.com/paulcwarren/spring-content-gettingstarted/main/spring-content-fs/complete/src/main/java/gettingstarted/SpringContentApplication.java 6-12}
+import org.springframework.boot.SpringApplication;
+import org.springframework.boot.autoconfigure.SpringBootApplication;
+import org.springframework.content.fs.config.EnableFileSystemStores;
+
+@SpringBootApplication
+@EnableFileSystemStores
+public class Application {
+    public static void main(String[] args) {
+        SpringApplication.run(Application.class, args);
+    }
+}
 ```
 
-Launch your app and Spring Content (having been autoconfigured by Spring Boot) will automatically craft a concrete set of operations for handling the content associated with this Entity:
+With `spring-content-fs-boot-starter` and JPA on the classpath, Spring Boot auto-configuration provides `setContent`,
+`getContent`, and `unsetContent` on the store.
 
-- `S setContent(S entity, InputStream content)`
+For a full walkthrough, see the [Getting started with Spring Content](spring-content-fs-docs.md) guide. Historical
+talks: [2016](https://bit.ly/springone-vid), [2017 @11 min](https://www.youtube.com/watch?v=YtNvHTwHhRY&t=688s),
+[2018](https://www.youtube.com/watch?v=qyIMHWR40eA&t=52s).
 
-- `InputStream getContent(S entity)`
+## Reference documentation
 
-- `S unsetContent(S entity)`
+AsciiDoc module references are generated from this repository (`mvn -P docs generate-resources`) and published under
+`refs/` on GitHub Pages. Only **4.1.x and later** (`release/4.1.0`, newer `4.*` tags, and matching snapshots) are
+published here. Tagged releases use `refs/release/<tag>`; branch builds use
+`refs/snapshot/<branch>` (for example `snapshot/release/4.1.0` on the release branch, `snapshot/main` on `develop`).
 
-For more, check out our initial [Getting Started Guide](spring-content-fs-docs.md), or watch one of our SpringOne talks [2016](https://bit.ly/springone-vid), [2017 @11mins](https://www.youtube.com/watch?v=YtNvHTwHhRY) and [2018](https://www.youtube.com/watch?v=qyIMHWR40eA&t=52s).
+| Module | Release (4.1.0) | Snapshot (`release/4.1.0` branch) |
+|--------|-----------------|-------------------------------------|
+| S3 | [4.1.0](refs/release/4.1.0/s3-index.html) | [snapshot](refs/snapshot/release/4.1.0/s3-index.html) |
+| GCS | [4.1.0](refs/release/4.1.0/gcs-index.html) | [snapshot](refs/snapshot/release/4.1.0/gcs-index.html) |
+| Azure Storage | [4.1.0](refs/release/4.1.0/azure-index.html) | [snapshot](refs/snapshot/release/4.1.0/azure-index.html) |
+| Filesystem | [4.1.0](refs/release/4.1.0/fs-index.html) | [snapshot](refs/snapshot/release/4.1.0/fs-index.html) |
+| Mongo (GridFS) | [4.1.0](refs/release/4.1.0/mongo-index.html) | [snapshot](refs/snapshot/release/4.1.0/mongo-index.html) |
+| JPA | [4.1.0](refs/release/4.1.0/jpa-index.html) | [snapshot](refs/snapshot/release/4.1.0/jpa-index.html) |
+| Renditions | [4.1.0](refs/release/4.1.0/renditions-index.html) | [snapshot](refs/snapshot/release/4.1.0/renditions-index.html) |
+| Versions (JPA) | [4.1.0](refs/release/4.1.0/jpaversions-index.html) | [snapshot](refs/snapshot/release/4.1.0/jpaversions-index.html) |
+| Solr | [4.1.0](refs/release/4.1.0/solr-index.html) | [snapshot](refs/snapshot/release/4.1.0/solr-index.html) |
+| Elasticsearch | [4.1.0](refs/release/4.1.0/elasticsearch-index.html) | [snapshot](refs/snapshot/release/4.1.0/elasticsearch-index.html) |
+| REST | [4.1.0](refs/release/4.1.0/rest-index.html) | [snapshot](refs/snapshot/release/4.1.0/rest-index.html) |
+| Encryption | [4.1.0](refs/release/4.1.0/enc-index.html) | [snapshot](refs/snapshot/release/4.1.0/enc-index.html) |
+| Content repositories (concept) | [4.1.0](refs/release/4.1.0/content-repositories.html) | [snapshot](refs/snapshot/release/4.1.0/content-repositories.html) |
 
-## Reference Documentation
-
-<table width=100% border=1px>
-    <thead>
-        <tr>
-            <th></th>
-            <th colspan=2 style="text-align:center">Boot 2.4.x+</th>
-            <th colspan=2 style="text-align:center">Boot 3.0.x+</th>
-        </tr>
-        <tr>
-            <th></th>
-            <th>GA</th>
-            <th>SNAPSHOT</th>
-            <th>GA</th>
-            <th>SNAPSHOT</th>
-        </tr>
-        <tr>
-            <th colspan=9>Storage</th>
-        </tr>
-    </thead>
-    <tbody>
-        <tr>
-            <td>Spring Content S3</td>
-            <td><a href="refs/release/2.9.0/s3-index.html">2.9.0</a></td>
-            <td><a href="refs/snapshot/2.x.x/s3-index.html">2.10.0</a></td>
-            <td><a href="refs/release/3.0.14/s3-index.html">3.0.13</a></td>
-            <td><a href="refs/snapshot/main/s3-index.html">3.0.14</a></td>
-        </tr>
-        <tr>
-            <td>Spring Content GCS</td>
-            <td><a href="refs/release/2.9.0/gcs-index.html">2.9.0</a></td>
-            <td><a href="refs/snapshot/2.x.x/gcs-index.html">2.10.0</a></td>
-            <td><a href="refs/release/3.0.14/gcs-index.html">3.0.13</a></td>
-            <td><a href="refs/snapshot/main/gcs-index.html">3.0.14</a></td>
-        </tr>
-        <tr>
-            <td>Spring Content Azure Storage</td>
-            <td><a href="refs/release/2.9.0/azure-index.html">2.9.0</a></td>
-            <td><a href="refs/snapshot/2.x.x/azure-index.html">2.10.0</a></td>
-            <td><a href="refs/release/3.0.14/azure-index.html">3.0.13</a></td>
-            <td><a href="refs/snapshot/main/azure-index.html">3.0.14</a></td>
-        </tr>
-        <tr>
-            <td>Spring Content Filesystem</td>
-            <td><a href="refs/release/2.9.0/fs-index.html">2.9.0</a></td>
-            <td><a href="refs/snapshot/2.x.x/fs-index.html">2.10.0</a></td>
-            <td><a href="refs/release/3.0.14/fs-index.html">3.0.13</a></td>
-            <td><a href="refs/snapshot/main/fs-index.html">3.0.14</a></td>
-        </tr>
-        <tr>
-            <td>Spring Content Mongo (GridFS)</td>
-            <td><a href="refs/release/2.9.0/mongo-index.html">2.9.0</a></td>
-            <td><a href="refs/snapshot/2.x.x/mongo-index.html">2.10.0</a></td>
-            <td><a href="refs/release/3.0.14/mongo-index.html">3.0.13</a></td>
-            <td><a href="refs/snapshot/main/mongo-index.html">3.0.14</a></td>
-        </tr>
-        <tr>
-            <td>Spring Content JPA</td>
-            <td><a href="refs/release/2.9.0/jpa-index.html">2.9.0</a></td>
-            <td><a href="refs/snapshot/2.x.x/jpa-index.html">2.10.0</a></td>
-            <td><a href="refs/release/3.0.14/jpa-index.html">3.0.13</a></td>
-            <td><a href="refs/snapshot/main/jpa-index.html">3.0.14</a></td>
-        </tr>
-        <tr>
-            <th colspan=9>Renditions</th>
-        </tr>
-        <tr>
-            <td>Spring Content Renditions</td>
-            <td><a href="refs/release/2.9.0/renditions-index.html">2.9.0</a></td>
-            <td><a href="refs/snapshot/2.x.x/renditions-index.html">2.10.0</a></td>
-            <td><a href="refs/release/3.0.14/renditions-index.html">3.0.13</a></td>
-            <td><a href="refs/snapshot/main/renditions-index.html">3.0.14</a></td>
-        </tr>
-        <tr>
-            <th colspan=9>Versioning</th>
-        </tr>
-        <tr>
-            <td>Spring Versions JPA</td>
-            <td><a href="refs/release/2.9.0/jpaversions-index.html">2.9.0</a></td>
-            <td><a href="refs/snapshot/2.x.x/jpaversions-index.html">2.10.0</a></td>
-            <td><a href="refs/release/3.0.14/jpaversions-index.html">3.0.13</a></td>
-            <td><a href="refs/snapshot/main/jpaversions-index.html">3.0.14</a></td>
-        </tr>
-        <tr>
-            <th colspan=9>Fulltext Indexing</th>
-        </tr>
-        <tr>
-            <td>Spring Content Solr</td>
-            <td><a href="refs/release/2.9.0/solr-index.html">2.9.0</a></td>
-            <td><a href="refs/snapshot/2.x.x/solr-index.html">2.10.0</a></td>
-            <td><a href="refs/release/3.0.14/solr-index.html">3.0.13</a></td>
-            <td><a href="refs/snapshot/main/solr-index.html">3.0.14</a></td>
-        </tr>
-        <tr>
-            <td>Spring Content Elasticsearch</td>
-            <td><a href="refs/release/2.9.0/elasticsearch-index.html">2.9.0</a></td>
-            <td><a href="refs/snapshot/2.x.x/elasticsearch-index.html">2.10.0</a></td>
-            <td><a href="refs/release/3.0.14/elasticsearch-index.html">3.0.13</a></td>
-            <td><a href="refs/snapshot/main/elasticsearch-index.html">3.0.14</a></td>
-        </tr>
-        <tr>
-            <th colspan=9>APIs</th>
-        </tr>
-        <tr>
-            <td>Spring Content REST</td>
-            <td><a href="refs/release/2.9.0/rest-index.html">2.9.0</a></td>
-            <td><a href="refs/snapshot/2.x.x/rest-index.html">2.10.0</a></td>
-            <td><a href="refs/release/3.0.14/rest-index.html">3.0.13</a></td>
-            <td><a href="refs/snapshot/main/rest-index.html">3.0.14</a></td>
-        </tr>
-        <tr>
-            <td>Spring Content CMIS</td>
-            <td><a href="refs/release/2.9.0/cmis-index.html">2.9.0</a></td>
-            <td><a href="refs/snapshot/2.x.x/cmis-index.html">2.10.0</a></td>
-            <td><a href="refs/release/3.0.14/cmis-index.html">3.0.13</a></td>
-            <td><a href="refs/snapshot/main/cmis-index.html">3.0.14</a></td>
-        </tr>
-    </tbody>
-</table>
+Release links appear after the `4.1.0` tag is published to `gh-pages`; until then use the snapshot column. Builds from
+`develop` also publish under `refs/snapshot/main/` (same 4.1.x sources).

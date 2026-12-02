@@ -14,6 +14,13 @@ if (-not (Get-Command mkdocs -ErrorAction SilentlyContinue)) {
     throw 'mkdocs not on PATH; install with: pip install -r documentation/requirements.txt'
 }
 
+$refsBackup = $null
+$refsInSite = Join-Path $siteDir 'refs'
+if (Test-Path $refsInSite) {
+    $refsBackup = Join-Path $env:TEMP "spring-content-docs-refs-$(Get-Random)"
+    Copy-Item $refsInSite $refsBackup -Recurse -Force
+}
+
 Push-Location $mkdocsRoot
 try {
     mkdocs build --clean
@@ -21,5 +28,18 @@ try {
     Pop-Location
 }
 
+$generatedRefs = Join-Path $repoRoot 'target\generated-docs\refs'
+if ($refsBackup) {
+    Copy-Item $refsBackup (Join-Path $siteDir 'refs') -Recurse -Force
+    Remove-Item $refsBackup -Recurse -Force
+} elseif (Test-Path $generatedRefs) {
+    Copy-Item $generatedRefs (Join-Path $siteDir 'refs') -Recurse -Force
+}
+
+$siteRefs = Join-Path $siteDir 'refs'
+if (Test-Path $siteRefs) {
+    & (Join-Path $PSScriptRoot 'Prune-LegacyDocumentationRefs.ps1') -RefsRoot $siteRefs
+}
+
 Write-Host "MkDocs site written to $siteDir"
-Write-Host "Open index.html locally or run Publish-AsciiDocRefs.ps1 then serve documentation/site"
+Write-Host "Run Publish-AsciiDocRefs.ps1 before building if refs/ are missing; serve documentation/site to preview."

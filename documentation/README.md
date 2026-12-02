@@ -5,11 +5,16 @@ combined tree to the **`gh-pages`** orphan branch (not `docs/` in this repo).
 
 ```powershell
 pip install -r documentation/requirements.txt
+pwsh ./scripts/Publish-AsciiDocRefs.ps1 -BuildType snapshot/release/4.1.0
+pwsh ./scripts/Publish-AsciiDocRefs.ps1 -BuildType release/4.1.0
+# Prune-LegacyDocumentationRefs runs on local merges only (4.x releases kept)
 pwsh ./scripts/Build-MkDocsSite.ps1
-pwsh ./scripts/Publish-AsciiDocRefs.ps1
 # preview: npx --yes serve documentation/site
 ```
 
 Site URL: [vsvyatski.github.io/spring-content](https://vsvyatski.github.io/spring-content/).
 
-Upstream sources were adapted from [paulcwarren/spring-content-docs](https://github.com/paulcwarren/spring-content-docs).
+Guides under `documentation/docs/` were adapted from [Paul Warren's spring-content-docs](https://github.com/paulcwarren/spring-content-docs);
+coordinates, JDK, and reference links target **this** fork (`io.github.vsvyatski`, JDK 17+, Spring Boot 4.1.x). Sample
+trees still come from [spring-content-gettingstarted](https://github.com/paulcwarren/spring-content-gettingstarted) with
+remote includes via `pymdownx.snippets` — swap in the BOM from the site home page when copying `pom.xml` dependencies.

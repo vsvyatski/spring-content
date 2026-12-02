@@ -1,5 +1,10 @@
 # Getting Started with Spring Content and CMIS (Spring Content 2.x only - Deprecated)
 
+!!! warning "Not in this fork"
+    The CMIS module is **not** part of [vsvyatski/spring-content](https://github.com/vsvyatski/spring-content). This page
+    is kept for historical context only; use [Paul Warren's upstream project](https://github.com/paulcwarren/spring-content)
+    if you need CMIS.
+
 ## What you'll build
 
 You'll build a simple document management application using Spring Content and Spring Content CMIS.
@@ -10,9 +15,9 @@ You'll build a simple document management application using Spring Content and S
 
 - A favorite text editor or IDE
 
-- JDK 1.8 or later
+- JDK 17 or later
 
-- Maven 3.0+
+- Maven 3.10+
 
 You can also import the code from this guide as well as view the web page directly into Spring Tool Suite (STS) and work your way through it from there.
 
@@ -51,7 +56,7 @@ In a project directory of your choosing, create the following subdirectory struc
 `pom.xml`
 
 ```
-{snippet: https://raw.githubusercontent.com/paulcwarren/spring-content-gettingstarted/main/spring-content-with-cmis/complete/pom.xml 1-}
+--8<-- "@https://raw.githubusercontent.com/paulcwarren/spring-content-gettingstarted/main/spring-content-with-cmis/complete/pom.xml:1"
 ```
 
 We add several dependencies:-
@@ -79,7 +84,7 @@ We need to initialize various aspects of our application.  First we'll add the u
 `src/main/java/gettingstarted/SpringContentApplication.java`
 
 ```
-{snippet: https://raw.githubusercontent.com/paulcwarren/spring-content-gettingstarted/main/spring-content-with-cmis/complete/src/main/java/gettingstarted/SpringContentApplication.java 1-}
+--8<-- "@https://raw.githubusercontent.com/paulcwarren/spring-content-gettingstarted/main/spring-content-with-cmis/complete/src/main/java/gettingstarted/SpringContentApplication.java:1"
 ```
 
 Let's talk through the annotations:
@@ -107,7 +112,7 @@ they can both inherit from:
 `src/main/java/gettingstarted/BaseObject.java`
 
 ```
-{snippet: https://raw.githubusercontent.com/paulcwarren/spring-content-gettingstarted/main/spring-content-with-cmis/complete/src/main/java/gettingstarted/BaseObject.java 1-}
+--8<-- "@https://raw.githubusercontent.com/paulcwarren/spring-content-gettingstarted/main/spring-content-with-cmis/complete/src/main/java/gettingstarted/BaseObject.java:1"
 ```
 
 As you would expect we created a standard JPA Entity to capture some common metadata; `name` and `description`.  Standard audit 
@@ -125,7 +130,7 @@ documents hierarchically.
 `src/main/java/gettingstarted/Folder.java`
 
 ```
-{snippet: https://raw.githubusercontent.com/paulcwarren/spring-content-gettingstarted/main/spring-content-with-cmis/complete/src/main/java/gettingstarted/Folder.java 1-}
+--8<-- "@https://raw.githubusercontent.com/paulcwarren/spring-content-gettingstarted/main/spring-content-with-cmis/complete/src/main/java/gettingstarted/Folder.java:1"
 ```
 
 Note the `@CmisFolder` annotation that maps this entity to the cmis:folder object type.  Also note the `@CmisReference` annotation instructing Spring Content CMIS that this is the other end of the parent/child relationship.
@@ -137,7 +142,7 @@ Lastly, we'll create the Document entity.
 `src/main/java/gettingstarted/Document.java`
 
 ```
-{snippet: https://raw.githubusercontent.com/paulcwarren/spring-content-gettingstarted/main/spring-content-with-cmis/complete/src/main/java/gettingstarted/Document.java 1-}
+--8<-- "@https://raw.githubusercontent.com/paulcwarren/spring-content-gettingstarted/main/spring-content-with-cmis/complete/src/main/java/gettingstarted/Document.java:1"
 ```
 
 Again, note the `@CmisDocument` that maps this entity to the cmis:document object type.  We also see the standard Spring Versions
@@ -175,7 +180,7 @@ We'll use the CMIS Workbench from the Apache Chemistry project to test the appli
 
 The workbench can be downloaded from [here](https://chemistry.apache.org/java/developing/tools/dev-tools-workbench.html).
 
-Due to [this bug](https://issues.apache.org/jira/browse/CMIS-1062), Java 8 is required.
+Due to [this bug](https://issues.apache.org/jira/browse/CMIS-1062), upstream CMIS samples targeted Java 8. This fork targets **JDK 17+**.
 
 Download and run the workbench; i.e. `./workbench.sh`.  
 
