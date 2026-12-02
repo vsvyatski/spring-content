@@ -87,7 +87,7 @@ Perform a fulltext search using the /searchContent endpoint:
 
 And you should see a response like this:
 
-```
+```json
 {
   "_embedded" : {
     "files" : [ {

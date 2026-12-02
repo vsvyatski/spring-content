@@ -116,8 +116,11 @@ Associate content with that entity:
 
 Get the content id:
 
-```
+```console
 $ curl -X GET -H 'Accept:application/hal+json' http://localhost:8080/files/1
+```
+
+```json
 {
   "name" : null,
   "created" : "2022-12-07T05:47:42.356+00:00",

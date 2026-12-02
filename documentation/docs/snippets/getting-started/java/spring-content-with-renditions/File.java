@@ -35,8 +35,7 @@ public class File {
 	private String contentMimeType;
 
 	@ContentId
-	private
-	UUID renditionId;
+	private UUID renditionId;
 
 	@ContentLength
 	private Long renditionLen;

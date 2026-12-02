@@ -109,7 +109,7 @@ First create an entity:
 
 You should recieve a response back from your service that looks something like the following:
 
-```
+```json
 {
   "name" : null,
   "created" : "2020-10-20T04:17:03.733+0000",
@@ -129,7 +129,7 @@ You should recieve a response back from your service that looks something like t
     }
   }
 }
-``` 
+```
 
 Follow the `content` link relation to add content either using CURL:
 
