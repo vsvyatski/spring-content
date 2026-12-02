@@ -2,7 +2,42 @@ site_name: Content Services for Spring
 site_url: https://vsvyatski.github.io/spring-content/
 repo_url: https://github.com/vsvyatski/spring-content
 repo_name: vsvyatski/spring-content
-theme: bootstrap4
+edit_uri: edit/develop/documentation/docs/
+
+theme:
+  name: material
+  palette:
+    - media: "(prefers-color-scheme: light)"
+      scheme: default
+      primary: green
+      accent: green
+      toggle:
+        icon: material/brightness-7
+        name: Switch to dark mode
+    - media: "(prefers-color-scheme: dark)"
+      scheme: slate
+      primary: green
+      accent: green
+      toggle:
+        icon: material/brightness-4
+        name: Switch to light mode
+  features:
+    - navigation.sections
+    - navigation.expand
+    - navigation.top
+    - search.suggest
+    - search.highlight
+    - content.action.edit
+
+plugins:
+  - search
+
+markdown_extensions:
+  - md_in_html
+  - tables
+  - attr_list
+  - pymdownx.superfences
+
 nav:
   - Home: index.md
   - Guides:
@@ -14,5 +49,3 @@ nav:
       - RBAC: spring-content-with-rbac-docs.md
       - CMIS: spring-content-with-cmis-docs.md
       - Encryption: spring-content-with-encryption-docs.md
-plugins:
-  - search

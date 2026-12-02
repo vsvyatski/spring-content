@@ -11,7 +11,7 @@ $mkdocsRoot = Join-Path $repoRoot 'documentation'
 $siteDir = Join-Path $mkdocsRoot 'site'
 
 if (-not (Get-Command mkdocs -ErrorAction SilentlyContinue)) {
-    throw 'mkdocs not on PATH; install with: pip install mkdocs mkdocs-bootstrap4'
+    throw 'mkdocs not on PATH; install with: pip install -r documentation/requirements.txt'
 }
 
 Push-Location $mkdocsRoot

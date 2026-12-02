@@ -4,7 +4,7 @@ Markdown sources for the public GitHub Pages site. CI builds MkDocs and merges M
 combined tree to the **`gh-pages`** orphan branch (not `docs/` in this repo).
 
 ```powershell
-pip install mkdocs mkdocs-bootstrap4
+pip install -r documentation/requirements.txt
 pwsh ./scripts/Build-MkDocsSite.ps1
 pwsh ./scripts/Publish-AsciiDocRefs.ps1
 # preview: npx --yes serve documentation/site
