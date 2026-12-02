@@ -40,7 +40,7 @@ Also add `org.testcontainers:vault:1.17.6`.  We are going to use vault to provid
 `pom.xml`
 
 ```java
---8<-- "@https://raw.githubusercontent.com/paulcwarren/spring-content-gettingstarted/main/spring-content-with-encryption/complete/pom.xml:1:60"
+--8<-- "https://raw.githubusercontent.com/paulcwarren/spring-content-gettingstarted/main/spring-content-with-encryption/complete/pom.xml"
 ```
 
 ## Vault TestContainer
@@ -49,8 +49,8 @@ First we add a simple class that creates and starts a vault test container upon 
 
 `src/main/java/gettingstarted/VaultContainerSupport.java`
 
-```
---8<-- "@https://raw.githubusercontent.com/paulcwarren/spring-content-gettingstarted/main/spring-content-with-encryption/complete/src/main/java/gettingstarted/VaultContainerSupport.java:1"
+```java
+--8<-- "https://raw.githubusercontent.com/paulcwarren/spring-content-gettingstarted/main/spring-content-with-encryption/complete/src/main/java/gettingstarted/VaultContainerSupport.java"
 ```
 
 
@@ -60,8 +60,8 @@ Next we need to introduce a small `Configuration` class to provide a vault endpo
 
 `src/main/java/gettingstarted/SpringContentApplication.java`
 
-```
---8<-- "@https://raw.githubusercontent.com/paulcwarren/spring-content-gettingstarted/main/spring-content-with-encryption/complete/src/main/java/gettingstarted/SpringContentApplication.java:1"
+```java
+--8<-- "https://raw.githubusercontent.com/paulcwarren/spring-content-gettingstarted/main/spring-content-with-encryption/complete/src/main/java/gettingstarted/SpringContentApplication.java"
 ```
 
 Points to note:
@@ -75,8 +75,8 @@ Update File to add the new content property attribute called `key` that will sto
 
 `src/main/java/gettingstarted/File.java`
 
-```
---8<-- "@https://raw.githubusercontent.com/paulcwarren/spring-content-gettingstarted/main/spring-content-with-encryption/complete/src/main/java/gettingstarted/File.java:1"
+```java
+--8<-- "https://raw.githubusercontent.com/paulcwarren/spring-content-gettingstarted/main/spring-content-with-encryption/complete/src/main/java/gettingstarted/File.java"
 ```
 
 ## Update FileContentStore
@@ -85,8 +85,8 @@ Decorate the `FileContentStore` as an `EncryptingContentStore` to enable encrypt
 
 `src/main/java/gettingstarted/FileContentStore.java`
 
-```
---8<-- "@https://raw.githubusercontent.com/paulcwarren/spring-content-gettingstarted/main/spring-content-with-encryption/complete/src/main/java/gettingstarted/FileContentStore.java:1"
+```java
+--8<-- "https://raw.githubusercontent.com/paulcwarren/spring-content-gettingstarted/main/spring-content-with-encryption/complete/src/main/java/gettingstarted/FileContentStore.java"
 ```
 
 ## Build an executable JAR

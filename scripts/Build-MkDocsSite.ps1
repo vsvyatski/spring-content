@@ -24,6 +24,9 @@ if (Test-Path $refsInSite) {
 Push-Location $mkdocsRoot
 try {
     mkdocs build --clean
+    if ($LASTEXITCODE -ne 0) {
+        throw "mkdocs build failed with exit code $LASTEXITCODE"
+    }
 } finally {
     Pop-Location
 }

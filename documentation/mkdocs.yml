@@ -41,9 +41,13 @@ markdown_extensions:
   - md_in_html
   - tables
   - attr_list
+  - pymdownx.highlight:
+      anchor_linenums: true
   - pymdownx.superfences
   - pymdownx.snippets:
       url_download: true
+      check_paths: true
+      url_timeout: 30
       base_path:
         - docs
         - docs/_includes

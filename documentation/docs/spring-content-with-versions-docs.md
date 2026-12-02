@@ -35,8 +35,8 @@ Add the `io.github.vsvyatski:spring-versions-boot-starter` and `org.springframew
 
 `pom.xml`
 
-```
---8<-- "@https://raw.githubusercontent.com/paulcwarren/spring-content-gettingstarted/main/spring-content-with-versions/complete/pom.xml:1"
+```xml
+--8<-- "https://raw.githubusercontent.com/paulcwarren/spring-content-gettingstarted/main/spring-content-with-versions/complete/pom.xml"
 ```
 
 ## Update File Entity
@@ -45,8 +45,8 @@ Add the following annotations to our Entity.
 
 `src/main/java/gettingstarted/File.java`
 
-```
---8<-- "@https://raw.githubusercontent.com/paulcwarren/spring-content-gettingstarted/main/spring-content-with-versions/complete/src/main/java/gettingstarted/File.java:1"
+```java
+--8<-- "https://raw.githubusercontent.com/paulcwarren/spring-content-gettingstarted/main/spring-content-with-versions/complete/src/main/java/gettingstarted/File.java"
 ```
 
 `@LockOwner`; tracks the current lock owner.  Optional
@@ -64,22 +64,22 @@ So that we can perform version operations on an Entity make your FileRepository 
 
 `src/main/java/gettingstarted/FileRepository.java`
 
-```
---8<-- "@https://raw.githubusercontent.com/paulcwarren/spring-content-gettingstarted/main/spring-content-with-versions/complete/src/main/java/gettingstarted/FileRepository.java:1"
+```java
+--8<-- "https://raw.githubusercontent.com/paulcwarren/spring-content-gettingstarted/main/spring-content-with-versions/complete/src/main/java/gettingstarted/FileRepository.java"
 ```
 
 ## Update Configuratoin
 
 Add a Store configuration to tell Spring Data JPA to look in the package `org.springframework.versions` for the implementation of the `LockingAndVersioningRepository`.  Because of this you will also need to tell Spring Data to find `FileRepository` in the `gettingstarted` package. 
 
-```
---8<-- "@https://raw.githubusercontent.com/paulcwarren/spring-content-gettingstarted/main/spring-content-with-versions/complete/src/main/java/gettingstarted/SpringContentApplication.java:29:32"
+```java
+--8<-- "https://raw.githubusercontent.com/paulcwarren/spring-content-gettingstarted/main/spring-content-with-versions/complete/src/main/java/gettingstarted/SpringContentApplication.java"
 ```
 
 Enable web security and add an anonymous user principal.
 
-```
---8<-- "@https://raw.githubusercontent.com/paulcwarren/spring-content-gettingstarted/main/spring-content-with-versions/complete/src/main/java/gettingstarted/SpringContentApplication.java:34:79"
+```java
+--8<-- "https://raw.githubusercontent.com/paulcwarren/spring-content-gettingstarted/main/spring-content-with-versions/complete/src/main/java/gettingstarted/SpringContentApplication.java"
 ```
 
 ## Build an executable JAR

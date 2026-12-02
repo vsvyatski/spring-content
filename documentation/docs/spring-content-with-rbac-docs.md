@@ -35,15 +35,15 @@ Add `org.springframework.boot:spring-boot-starter-security` dependencies.
 
 `pom.xml`
 
-```
---8<-- "@https://raw.githubusercontent.com/paulcwarren/spring-content-gettingstarted/main/spring-content-with-rbac/complete/pom.xml:1"
+```xml
+--8<-- "https://raw.githubusercontent.com/paulcwarren/spring-content-gettingstarted/main/spring-content-with-rbac/complete/pom.xml"
 ```
 ## Add Security Constraints
 
 Enable web security.
 
-```
---8<-- "@https://raw.githubusercontent.com/paulcwarren/spring-content-gettingstarted/main/spring-content-with-rbac/complete/src/main/java/gettingstarted/SpringSecurityConfig.java:1"
+```java
+--8<-- "https://raw.githubusercontent.com/paulcwarren/spring-content-gettingstarted/main/spring-content-with-rbac/complete/src/main/java/gettingstarted/SpringSecurityConfig.java"
 ```
 
 First, define two users and two roles.  Eric is a content `reader` and Paul is a content `reader` and `author`.
@@ -54,8 +54,8 @@ Second, secure the Spring Content endpoint `/files/**/content` that `GETs` and `
 
 As an alternative secure removing content to the `author` role by using an alternative approach using the `@PreAuthorize` annotation on the FileContentStore's `unset` method.
 
-```
---8<-- "@https://raw.githubusercontent.com/paulcwarren/spring-content-gettingstarted/main/spring-content-with-rbac/complete/src/main/java/gettingstarted/FileContentStore.java:1"
+```java
+--8<-- "https://raw.githubusercontent.com/paulcwarren/spring-content-gettingstarted/main/spring-content-with-rbac/complete/src/main/java/gettingstarted/FileContentStore.java"
 ```
 
 ## Build an executable JAR

@@ -55,8 +55,8 @@ In a project directory of your choosing, create the following subdirectory struc
 
 `pom.xml`
 
-```
---8<-- "@https://raw.githubusercontent.com/paulcwarren/spring-content-gettingstarted/main/spring-content-with-cmis/complete/pom.xml:1"
+```xml
+--8<-- "https://raw.githubusercontent.com/paulcwarren/spring-content-gettingstarted/main/spring-content-with-cmis/complete/pom.xml"
 ```
 
 We add several dependencies:-
@@ -83,8 +83,8 @@ We need to initialize various aspects of our application.  First we'll add the u
 
 `src/main/java/gettingstarted/SpringContentApplication.java`
 
-```
---8<-- "@https://raw.githubusercontent.com/paulcwarren/spring-content-gettingstarted/main/spring-content-with-cmis/complete/src/main/java/gettingstarted/SpringContentApplication.java:1"
+```java
+--8<-- "https://raw.githubusercontent.com/paulcwarren/spring-content-gettingstarted/main/spring-content-with-cmis/complete/src/main/java/gettingstarted/SpringContentApplication.java"
 ```
 
 Let's talk through the annotations:
@@ -111,8 +111,8 @@ they can both inherit from:
 
 `src/main/java/gettingstarted/BaseObject.java`
 
-```
---8<-- "@https://raw.githubusercontent.com/paulcwarren/spring-content-gettingstarted/main/spring-content-with-cmis/complete/src/main/java/gettingstarted/BaseObject.java:1"
+```java
+--8<-- "https://raw.githubusercontent.com/paulcwarren/spring-content-gettingstarted/main/spring-content-with-cmis/complete/src/main/java/gettingstarted/BaseObject.java"
 ```
 
 As you would expect we created a standard JPA Entity to capture some common metadata; `name` and `description`.  Standard audit 
@@ -129,8 +129,8 @@ documents hierarchically.
 
 `src/main/java/gettingstarted/Folder.java`
 
-```
---8<-- "@https://raw.githubusercontent.com/paulcwarren/spring-content-gettingstarted/main/spring-content-with-cmis/complete/src/main/java/gettingstarted/Folder.java:1"
+```java
+--8<-- "https://raw.githubusercontent.com/paulcwarren/spring-content-gettingstarted/main/spring-content-with-cmis/complete/src/main/java/gettingstarted/Folder.java"
 ```
 
 Note the `@CmisFolder` annotation that maps this entity to the cmis:folder object type.  Also note the `@CmisReference` annotation instructing Spring Content CMIS that this is the other end of the parent/child relationship.
@@ -141,8 +141,8 @@ Lastly, we'll create the Document entity.
 
 `src/main/java/gettingstarted/Document.java`
 
-```
---8<-- "@https://raw.githubusercontent.com/paulcwarren/spring-content-gettingstarted/main/spring-content-with-cmis/complete/src/main/java/gettingstarted/Document.java:1"
+```java
+--8<-- "https://raw.githubusercontent.com/paulcwarren/spring-content-gettingstarted/main/spring-content-with-cmis/complete/src/main/java/gettingstarted/Document.java"
 ```
 
 Again, note the `@CmisDocument` that maps this entity to the cmis:document object type.  We also see the standard Spring Versions

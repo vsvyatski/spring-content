@@ -35,8 +35,8 @@ Add the `io.github.vsvyatski:spring-content-renditions-boot-starter` dependency.
 
 `pom.xml`
 
-```
---8<-- "@https://raw.githubusercontent.com/paulcwarren/spring-content-gettingstarted/main/spring-content-with-renditions/complete/pom.xml:1"
+```xml
+--8<-- "https://raw.githubusercontent.com/paulcwarren/spring-content-gettingstarted/main/spring-content-with-renditions/complete/pom.xml"
 ```
 
 ## Update File
@@ -47,8 +47,8 @@ will be by Spring Content REST.
 
 `src/main/java/gettingstarted/File.java`
 
-```
---8<-- "@https://raw.githubusercontent.com/paulcwarren/spring-content-gettingstarted/main/spring-content-with-renditions/complete/src/main/java/gettingstarted/File.java:1:33"
+```java
+--8<-- "https://raw.githubusercontent.com/paulcwarren/spring-content-gettingstarted/main/spring-content-with-renditions/complete/src/main/java/gettingstarted/File.java"
 ```
 
 ## Update FileContentStore
@@ -57,8 +57,8 @@ So that we can fetch renditions make your FileContentStore extend `Renderable`.
 
 `src/main/java/gettingstarted/FileContentStore.java`
 
-```
---8<-- "@https://raw.githubusercontent.com/paulcwarren/spring-content-gettingstarted/main/spring-content-with-renditions/complete/src/main/java/gettingstarted/FileContentStore.java:1"
+```java
+--8<-- "https://raw.githubusercontent.com/paulcwarren/spring-content-gettingstarted/main/spring-content-with-renditions/complete/src/main/java/gettingstarted/FileContentStore.java"
 ```
 
 ## Build an executable JAR
@@ -113,8 +113,8 @@ Add a second content property to store the rendition.
 
 `src/main/java/gettingstarted/File.java`
 
-```
---8<-- "@https://raw.githubusercontent.com/paulcwarren/spring-content-gettingstarted/main/spring-content-with-renditions/complete/src/main/java/gettingstarted/File.java:1"
+```java
+--8<-- "https://raw.githubusercontent.com/paulcwarren/spring-content-gettingstarted/main/spring-content-with-renditions/complete/src/main/java/gettingstarted/File.java"
 ```
 
 ### Add Event Handler
@@ -124,16 +124,16 @@ it in the second content property we just created.  Then remove it again when th
 
 `src/main/java/gettingstarted/StoredRenditionsEventHandler.java`
 
-```
---8<-- "@https://raw.githubusercontent.com/paulcwarren/spring-content-gettingstarted/main/spring-content-with-renditions/complete/src/main/java/gettingstarted/StoredRenditionsEventHandler.java:1"
+```java
+--8<-- "https://raw.githubusercontent.com/paulcwarren/spring-content-gettingstarted/main/spring-content-with-renditions/complete/src/main/java/gettingstarted/StoredRenditionsEventHandler.java"
 ```
 
 and register it.
 
 `src/main/java/gettingstarted/SpringContentApplication.java`
 
-```
---8<-- "@https://raw.githubusercontent.com/paulcwarren/spring-content-gettingstarted/main/spring-content-with-renditions/complete/src/main/java/gettingstarted/SpringContentApplication.java:1"
+```java
+--8<-- "https://raw.githubusercontent.com/paulcwarren/spring-content-gettingstarted/main/spring-content-with-renditions/complete/src/main/java/gettingstarted/SpringContentApplication.java"
 ```
 
 ## Test Store Renditions

@@ -38,8 +38,8 @@ Add the `io.github.vsvyatski:spring-content-rest-boot-starter` dependency.
 
 `pom.xml`
 
-```
---8<-- "@https://raw.githubusercontent.com/paulcwarren/spring-content-gettingstarted/main/spring-content-rest/complete/pom.xml:1"
+```xml
+--8<-- "https://raw.githubusercontent.com/paulcwarren/spring-content-gettingstarted/main/spring-content-rest/complete/pom.xml"
 ```
 
 ## Update File Entity
@@ -48,8 +48,8 @@ Add the `@MimeType` marker annotation to our Entity.
 
 `src/main/java/gettingstarted/File.java`
 
-```
---8<-- "@https://raw.githubusercontent.com/paulcwarren/spring-content-gettingstarted/main/spring-content-rest/complete/src/main/java/gettingstarted/File.java:1"
+```java
+--8<-- "https://raw.githubusercontent.com/paulcwarren/spring-content-gettingstarted/main/spring-content-rest/complete/src/main/java/gettingstarted/File.java"
 ```
 
 The `contentMimeType` attribute is updated with the Spring Content  `@MimeType`
@@ -63,8 +63,8 @@ API, update our `FileContentStore` by annotating it with the
 
 `src/main/java/gettingstarted/FileContentStore.java`
 
-```
---8<-- "@https://raw.githubusercontent.com/paulcwarren/spring-content-gettingstarted/main/spring-content-rest/complete/src/main/java/gettingstarted/FileContentStore.java:1"
+```java
+--8<-- "https://raw.githubusercontent.com/paulcwarren/spring-content-gettingstarted/main/spring-content-rest/complete/src/main/java/gettingstarted/FileContentStore.java"
 ```
 
 ## Remove FileContentController

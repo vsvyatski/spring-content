@@ -5,6 +5,9 @@ combined tree to the **`gh-pages`** orphan branch (not `docs/` in this repo).
 
 ```powershell
 pip install -r documentation/requirements.txt
+
+MkDocs pulls guide code from Paul Warren's getting-started repo via `pymdownx.snippets` (`url_download`); the build
+machine needs outbound HTTPS to `raw.githubusercontent.com`.
 pwsh ./scripts/Publish-AsciiDocRefs.ps1 -BuildType snapshot/release/4.1.0
 pwsh ./scripts/Publish-AsciiDocRefs.ps1 -BuildType release/4.1.0
 # Prune-LegacyDocumentationRefs runs on local merges only (4.x releases kept)
