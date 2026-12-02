@@ -440,8 +440,8 @@ body.book #toc,body.book #preamble,body.book h1.sect0,body.book .sect1>h2{page-b
 <h1>Spring Content REST - Reference Documentation</h1>
 <div class="details">
 <span id="author" class="author">Paul Warren, Peter Blum, Jeff Pak</span><br>
-<span id="revnumber">version 3.0.17-SNAPSHOT,</span>
-<span id="revdate">2025-06-04</span>
+<span id="revnumber">version 4.1.0-SNAPSHOT,</span>
+<span id="revdate">2026-12-02</span>
 </div>
 </div>
 <div id="content">
@@ -558,10 +558,10 @@ Copies of this document may be made for your own use and for distribution to oth
 <div class="ulist">
 <ul>
 <li>
-<p>Version control - <a href="http://github.com/paulcwarren/spring-content/" class="bare">http://github.com/paulcwarren/spring-content/</a></p>
+<p>Version control - <a href="https://github.com/vsvyatski/spring-content" class="bare">https://github.com/vsvyatski/spring-content</a></p>
 </li>
 <li>
-<p>Bugtracker - <a href="http://github.com/paulcwarren/spring-content/issues" class="bare">http://github.com/paulcwarren/spring-content/issues</a></p>
+<p>Bugtracker - <a href="https://github.com/vsvyatski/spring-content/issues" class="bare">https://github.com/vsvyatski/spring-content/issues</a></p>
 </li>
 <li>
 <p>Release repository - <a href="https://repo1.maven.org/maven2/" class="bare">https://repo1.maven.org/maven2/</a></p>
@@ -588,22 +588,22 @@ Copies of this document may be made for your own use and for distribution to oth
 <div class="ulist">
 <ul>
 <li>
-<p><a href="https://github.com/paulcwarren/spring-content/spring-content-fs">Spring Content Filesystem</a></p>
+<p><a href="https://github.com/vsvyatski/spring-content/tree/main/spring-content-fs">Spring Content File System</a></p>
 </li>
 <li>
-<p><a href="https://github.com/paulcwarren/spring-content/spring-content-s3">Spring Content S3</a></p>
+<p><a href="https://github.com/vsvyatski/spring-content/tree/main/spring-content-s3">Spring Content S3</a></p>
 </li>
 <li>
-<p><a href="https://github.com/paulcwarren/spring-content/spring-content-mongo">Spring Content Mongo</a></p>
+<p><a href="https://github.com/vsvyatski/spring-content/tree/main/spring-content-mongo">Spring Content Mongo</a></p>
 </li>
 <li>
-<p><a href="https://github.com/paulcwarren/spring-content/spring-content-jpa">Spring Content JPA</a></p>
+<p><a href="https://github.com/vsvyatski/spring-content/tree/main/spring-content-jpa">Spring Content JPA</a></p>
 </li>
 <li>
-<p><a href="https://github.com/paulcwarren/spring-content/spring-content-gcs">Spring Content GCS</a></p>
+<p><a href="https://github.com/vsvyatski/spring-content/tree/main/spring-content-gcs">Spring Content GCS</a></p>
 </li>
 <li>
-<p><a href="https://github.com/paulcwarren/spring-content/spring-content-azure-storage">Spring Content Azure Storage</a></p>
+<p><a href="https://github.com/vsvyatski/spring-content/tree/main/spring-content-azure-storage">Spring Content Azure Storage</a></p>
 </li>
 </ul>
 </div>
@@ -626,7 +626,7 @@ Copies of this document may be made for your own use and for distribution to oth
 <div class="listingblock">
 <div class="content">
 <pre class="highlight"><code class="language-xml" data-lang="xml">&lt;dependency&gt;
-    &lt;groupId&gt;com.github.paulcwarren&lt;/groupId&gt;
+    &lt;groupId&gt;io.github.vsvyatski&lt;/groupId&gt;
     &lt;artifactId&gt;spring-content-rest&lt;/artifactId&gt;
 &lt;/dependency&gt;</code></pre>
 </div>
@@ -637,7 +637,7 @@ Copies of this document may be made for your own use and for distribution to oth
 <div class="listingblock">
 <div class="content">
 <pre class="highlight"><code class="language-xml" data-lang="xml">&lt;dependency&gt;
-    &lt;groupId&gt;com.github.paulcwarren&lt;/groupId&gt;
+    &lt;groupId&gt;io.github.vsvyatski&lt;/groupId&gt;
     &lt;artifactId&gt;spring-content-bom&lt;/artifactId&gt;
     &lt;version&gt;${spring-content-version}&lt;/version&gt;
     &lt;type&gt;pom&lt;/type&gt;
@@ -658,7 +658,7 @@ Copies of this document may be made for your own use and for distribution to oth
 <div class="content">
 <pre class="highlight"><code class="language-java" data-lang="java">dependencies {
     ...
-    compile("com.github.paulcwarren:spring-content-rest-boot-starter:${version}")
+    implementation("io.github.vsvyatski:spring-content-rest-boot-starter:${version}")
 	...
 }</code></pre>
 </div>
@@ -673,7 +673,7 @@ Copies of this document may be made for your own use and for distribution to oth
 <pre class="highlight"><code class="language-java" data-lang="java"> &lt;dependencies&gt;
 	...
     &lt;dependency&gt;
-      &lt;groupId&gt;com.github.paulcwarren&lt;/groupId&gt;
+      &lt;groupId&gt;io.github.vsvyatski&lt;/groupId&gt;
       &lt;artifactId&gt;spring-content-rest-boot-starter&lt;/artifactId&gt;
       &lt;version&gt;${version}&lt;/version&gt;
     &lt;/dependency&gt;
@@ -698,7 +698,7 @@ Copies of this document may be made for your own use and for distribution to oth
 <div class="content">
 <pre class="highlight"><code class="language-java" data-lang="java">dependencies {
     ...
-    compile("com.github.paulcwarren:spring-content-rest:${version}")
+    implementation("io.github.vsvyatski:spring-content-rest:${version}")
 	...
 }</code></pre>
 </div>
@@ -718,7 +718,7 @@ Copies of this document may be made for your own use and for distribution to oth
 <pre class="highlight"><code class="language-java" data-lang="java"> &lt;dependencies&gt;
 	...
     &lt;dependency&gt;
-      &lt;groupId&gt;com.github.paulcwarren&lt;/groupId&gt;
+      &lt;groupId&gt;io.github.vsvyatski&lt;/groupId&gt;
       &lt;artifactId&gt;spring-content-rest&lt;/artifactId&gt;
       &lt;version&gt;${version}&lt;/version&gt;
     &lt;/dependency&gt;
@@ -741,7 +741,8 @@ Copies of this document may be made for your own use and for distribution to oth
 <div class="title">Important</div>
 </td>
 <td class="content">
-This step is unnecessary if you are using Spring Boot’s auto-configuration. Spring Boot will automatically enable Spring Content REST when you include <code>com.github.paulcwarren:spring-content-rest-boot-starter</code> and your app is flagged as a <code>@SpringBootApplication</code>.
+This step is unnecessary if you are using Spring Boot’s auto-configuration. Spring Boot will automatically enable Spring Content REST when you include <code>io.github.vsvyatski:spring-content-rest-boot-starter</code> on your application&#8217;s classpath and your app is
+flagged as a <code>@SpringBootApplication</code>.
 </td>
 </tr>
 </table>
@@ -817,7 +818,7 @@ the Resource <code>/comedy/monty_pythons_flying_circus.mp4</code>.</p>
   	@MimeType
   	private String contentType;
 
-    @OiginalFileName
+    @OriginalFileName
     private String contentName;
   }
 
@@ -866,7 +867,7 @@ and is re-used on subsequent GET request responses</p>
 </li>
 <li>
 <p><code>@OriginalFileName</code>; captures the filename sent by POST/PUT requests,
-if available, and is re-used to set the content dispostion attachment filename
+if available, and is re-used to set the content disposition attachment filename
 on subsequent GET requests</p>
 </li>
 </ul>
@@ -893,7 +894,7 @@ public class Dvd {
 	private @ContentLength Long videoLen;
 	private @MimeType String videoType;
 
-	// Content property 'image' storing the Dvd's image
+	// Content property 'image' storing the DVD image
 	private @ContentId UUID imageId;
 	private @ContentLength Long imageLen;
 	private @MimeType String imageType;
@@ -1140,7 +1141,7 @@ Resources links for both into the HAL responses created by Spring Data REST.</p>
 <div class="sect2">
 <h3 id="_the_store_resource">3.2. The Store Resource</h3>
 <div class="paragraph">
-<p>Spring Content REST exports Store Resources to <code>/{store}/**</code>.  The resource path and linkrel can be customized using the
+<p>Spring Content REST exports Store Resources to <code>/{store}/**</code>.  The resource path and linkRel can be customized using the
 <code>@StoreRestResource</code> annotation on the Store interface.</p>
 </div>
 <div class="sect3">
@@ -1201,7 +1202,7 @@ to all shortcut requests, forcing full qualified requests only.  Note, this is l
 in future versions of Spring Content REST.</p>
 </div>
 <div class="paragraph">
-<p>With Spring Boot 1.2 and later, you can customize the exclusions or disable shortcut requests entirely by
+<p>With Spring Boot, you can customize the exclusions or disable shortcut requests entirely by
 setting either of the following properties in application.properties:</p>
 </div>
 <div class="exampleblock">
@@ -1390,7 +1391,7 @@ method.  This is a custom <code>findAll</code> method that accepts a single <cod
 </div>
 <div class="listingblock">
 <div class="content">
-<pre class="highlight"><code>    public interface MyRepository extends CrudRepository&lt;MyEntity, Long&gt; {
+<pre class="highlight"><code class="language-java" data-lang="java">    public interface MyRepository extends CrudRepository&lt;MyEntity, Long&gt; {
 
         @FulltextEntityLookupQuery
         List&lt;MyEntity&gt; findAllByContentIdIn(@Param("contentIds") List&lt;UUID&gt; contentIds);
@@ -1612,7 +1613,7 @@ methods with a max age of 3600 seconds.</p>
 <h4 id="_global_cors_configuration">5.1.2. Global CORS Configuration</h4>
 <div class="paragraph">
 <p>In addition to fine-grained, annotation-based configuration, you probably want to define some global CORS configuration
-as well. This is similar to Spring Web MVC’S CORS configuration but can be declared within Spring Content REST and
+as well. This is similar to the CORS configuration of Spring Web MVC, but can be declared within Spring Content REST and
 combined with fine-grained @CrossOrigin configuration. By default, all origins and GET, HEAD, and POST methods are
 allowed.</p>
 </div>
@@ -1652,7 +1653,7 @@ public class SpringContentRestCustomization {
 <p>By default, Spring Content REST serves up REST resources at the root URI, '/'.</p>
 </div>
 <div class="paragraph">
-<p>With Spring Boot 1.2 and later versions, you can change the base URI by setting a single property in application.properties, as follows:</p>
+<p>With Spring Boot, you can change the base URI by setting a single property in <code>application.properties</code>, as follows:</p>
 </div>
 <div class="exampleblock">
 <div class="content">
@@ -1693,14 +1694,10 @@ class CustomContentRestMvcConfiguration {
 <div class="sect2">
 <h3 id="_cache_control">5.3. Cache Control</h3>
 <div class="paragraph">
-<p>By using cache control headers effectively, we can instruct the
-browser to cache resources and avoid network hops. This decreases
-latency, and also the load on our applications.</p>
+<p>By using cache control headers effectively, we can instruct the browser to cache resources and avoid network hops. This decreases latency, and also the load on our applications.</p>
 </div>
 <div class="paragraph">
-<p>Spring Content REST allows us to control these headers by configuring
-a set of cache control rules applied, in the order they are defined,
-to all GET requests for content.</p>
+<p>Spring Content REST allows us to control these headers by configuring a set of cache control rules applied, in the order they are defined, to all GET requests for content.</p>
 </div>
 <div class="paragraph">
 <p>One, or more, rules can be configured as follows:</p>
@@ -1718,9 +1715,9 @@ class CustomContentRestMvcConfiguration {
        return new ContentRestConfigurer() {
            @Override
            public void configure(RestConfiguration config) {
-               config
-                   .cacheControl()
-                       .antMatcher("/testEntities/*", CacheControl.maxAge(Duration.ofSeconds(60)));
+               config.cacheControl().antMatcher(
+               "/uuidSingleContentEntities/*/content", CacheControl.maxAge(Duration.ofSeconds(60))
+               );
            }
        };
    }
@@ -1791,26 +1788,26 @@ Spring Data REST HAL response.</p>
 </div>
 </div>
 <div class="paragraph">
-<p>Where the linkrel is named after the content property and the link URI is the fully-qualified URI of that content property.</p>
+<p>Where the linkRel is named after the content property and the link URI is the fully-qualified URI of that content property.</p>
 </div>
 <div class="sect3">
 <h4 id="_customizing_the_link_relation">5.4.1. Customizing the link relation</h4>
 <div class="paragraph">
-<p>Sometimes it can be useful to configure the linkrel for a content property.  This is done by specifying the <code>linkRel</code> attribute on
+<p>Sometimes it can be useful to configure the linkRel for a content property.  This is done by specifying the <code>linkRel</code> attribute on
 the StoreRestResource, as follows:</p>
 </div>
 <div class="exampleblock">
 <div class="content">
 <div class="listingblock">
 <div class="content">
-<pre class="highlight"><code class="language-java" data-lang="java">  @StoreRestResource(linkRel="custom-linkrel")
+<pre class="highlight"><code class="language-java" data-lang="java">  @StoreRestResource(linkRel="custom-linkRel")
   public interface DvdStore extends ContentStore&lt;Dvd, UUID&gt; {}</code></pre>
 </div>
 </div>
 </div>
 </div>
 <div class="paragraph">
-<p>This will result in the following linkrel instead:</p>
+<p>This will result in the following linkRel instead:</p>
 </div>
 <div class="exampleblock">
 <div class="content">
@@ -1823,7 +1820,7 @@ the StoreRestResource, as follows:</p>
     "dvd" : {
       ...
     },
-    "custom-linkrel/video" : {
+    "custom-linkRel/video" : {
       "href" : "http://localhost:8080/dvds/1/video"
     }
   }</code></pre>
@@ -1832,7 +1829,7 @@ the StoreRestResource, as follows:</p>
 </div>
 </div>
 <div class="paragraph">
-<p>The linkrel can be further customized by specifying the <code>linkRel</code> attribute on
+<p>The linkRel can be further customized by specifying the <code>linkRel</code> attribute on
 the <code>@RestResource</code> placed on any field contributing to the path up-to and including the
 @ContentId field, as follows:</p>
 </div>
@@ -1861,14 +1858,14 @@ the <code>@RestResource</code> placed on any field contributing to the path up-t
 
   public interface DvdRepository extends CrudRepository&lt;Dvd, Long&gt; {}
 
-  @StoreRestResource(linkRel="custom-linkrel")
+  @StoreRestResource(linkRel="custom-linkRel")
   public interface DvdStore extends ContentStore&lt;Dvd, UUID&gt; {}</code></pre>
 </div>
 </div>
 </div>
 </div>
 <div class="paragraph">
-<p>Resulting in the following lnkrel:-</p>
+<p>Resulting in the following linkRel:-</p>
 </div>
 <div class="exampleblock">
 <div class="content">
@@ -1881,7 +1878,7 @@ the <code>@RestResource</code> placed on any field contributing to the path up-t
     "dvd" : {
       ...
     },
-    "custom-linkrel/movie" : {
+    "custom-linkRel/movie" : {
       "href" : "http://localhost:8080/dvds/1/video"
     }
   }</code></pre>
@@ -1922,7 +1919,7 @@ the <code>@RestResource</code> placed on any field contributing to the path up-t
 
   public interface DvdRepository extends CrudRepository&lt;Dvd, Long&gt; {}
 
-  @StoreRestResource(linkRel="custom-linkrel")
+  @StoreRestResource(linkRel="custom-linkRel")
   public interface DvdStore extends ContentStore&lt;Dvd, UUID&gt; {}</code></pre>
 </div>
 </div>
@@ -1942,7 +1939,7 @@ the <code>@RestResource</code> placed on any field contributing to the path up-t
     "dvd" : {
       ...
     },
-    "custom-linkrel/movie" : {
+    "custom-linkRel/movie" : {
       "href" : "http://localhost:8080/dvds/1/movie"
     }
   }</code></pre>
@@ -1967,11 +1964,11 @@ with multiple stores that make this impossible.</p>
 <div class="listingblock">
 <div class="content">
 <pre class="highlight"><code class="language-java" data-lang="java">public interface S3ExampleStore extends S3ContentStore&lt;Example, UUID&gt;{}
-public interface FSExampleStore extends FilesystemContentStore&lt;Example, UUID&gt;{}     <b class="conum">(1)</b>
+public interface FSExampleStore extends FileSystemContentStore&lt;Example, UUID&gt;{}     <b class="conum">(1)</b>
 
 @Configuration
 @EnableS3Stores
-@EnableFilesystemStores
+@EnableFileSystemStores
 public static class ApplicationConfig {
 
     @Bean
@@ -2082,13 +2079,9 @@ public static class ApplicationConfig {
            @Override
            public void configure(RestConfiguration config) {
 
-               config.forDomainType(TestEntity.class).setSetContentResolver(new Resolver&lt;Method, HttpHeaders&gt;(){
-
-                @Override
-                public boolean resolve(Method method, HttpHeaders context) {
-
+               config.forDomainType(Example.class).setContentResolver((method, headers) -&gt; {
                     return // your logic here
-               }});
+               });
            }
        };
    }
@@ -2106,14 +2099,20 @@ public static class ApplicationConfig {
 <div class="paragraph">
 <p>Using the <code>spring.content.rest.set-content-disposition=CreateNew</code> and <code>spring.content.rest.unset-content-disposition=Keep</code> properties this behavior can be changed to preserve the old content.  Please note that as far as Spring Content is concerned this old content is then orphaned from the application and must be managed out-of-band.  This behavior change is application-wide.</p>
 </div>
+<div class="paragraph">
+<p>When configuring <code>RestConfiguration</code> in Java, use <code>SetContentParams.ContentDisposition</code> and <code>UnsetContentParams.Disposition</code> from
+<code>spring-content-commons</code> (<code>org.springframework.content.commons.store</code>). The REST-local types
+<code>org.springframework.content.rest.config.SetContentDisposition</code> and <code>UnsetContentDisposition</code> were removed in favor of those
+commons enums. Property names and enum constant names are unchanged.</p>
+</div>
 </div>
 </div>
 </div>
 </div>
 <div id="footer">
 <div id="footer-text">
-Version 3.0.17-SNAPSHOT<br>
-Last updated 2025-06-04 04:14:06 UTC
+Version 4.1.0-SNAPSHOT<br>
+Last updated 2026-12-02 00:35:09 +0300
 </div>
 </div>
 </body>

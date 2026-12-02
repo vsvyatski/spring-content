@@ -5,7 +5,7 @@
 <meta http-equiv="X-UA-Compatible" content="IE=edge">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <meta name="generator" content="Asciidoctor 2.0.23">
-<title>Filesystem Content Stores</title>
+<title>File System Content Stores</title>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css?family=Open+Sans:300,300italic,400,400italic,600,600italic%7CNoto+Serif:400,400italic,700,700italic%7CDroid+Sans+Mono:400,700">
 <style>
 /*! Asciidoctor default stylesheet | MIT License | https://asciidoctor.org */
@@ -436,7 +436,7 @@ body.book #toc,body.book #preamble,body.book h1.sect0,body.book .sect1>h2{page-b
 </head>
 <body class="book">
 <div id="header">
-<h1>Filesystem Content Stores</h1>
+<h1>File System Content Stores</h1>
 </div>
 <div id="content">
 <div class="sect1">
@@ -448,7 +448,7 @@ body.book #toc,body.book #preamble,body.book h1.sect0,body.book .sect1>h2{page-b
 <div class="listingblock">
 <div class="content">
 <pre class="highlight"><code class="language-xml" data-lang="xml">&lt;dependency&gt;
-    &lt;groupId&gt;com.github.paulcwarren&lt;/groupId&gt;
+    &lt;groupId&gt;io.github.vsvyatski&lt;/groupId&gt;
     &lt;artifactId&gt;spring-content-fs&lt;/artifactId&gt;
 &lt;/dependency&gt;</code></pre>
 </div>
@@ -459,7 +459,7 @@ body.book #toc,body.book #preamble,body.book h1.sect0,body.book .sect1>h2{page-b
 <div class="listingblock">
 <div class="content">
 <pre class="highlight"><code class="language-xml" data-lang="xml">&lt;dependency&gt;
-    &lt;groupId&gt;com.github.paulcwarren&lt;/groupId&gt;
+    &lt;groupId&gt;io.github.vsvyatski&lt;/groupId&gt;
     &lt;artifactId&gt;spring-content-bom&lt;/artifactId&gt;
     &lt;version&gt;${spring-content-version}&lt;/version&gt;
     &lt;type&gt;pom&lt;/type&gt;
@@ -473,15 +473,15 @@ body.book #toc,body.book #preamble,body.book h1.sect0,body.book .sect1>h2{page-b
 <h2 id="_annotation_based_configuration">Annotation-based Configuration</h2>
 <div class="sectionbody">
 <div class="paragraph">
-<p>Spring Content Filesystem Stores are enabled with the following Java Config.</p>
+<p>Spring Content File System Stores are enabled with the following Java Config.</p>
 </div>
 <div class="exampleblock">
-<div class="title">Example 1. Spring Content Filesystem Stores using Java Config</div>
+<div class="title">Example 1. Spring Content File System Stores using Java Config</div>
 <div class="content">
 <div class="listingblock">
 <div class="content">
 <pre class="highlight"><code class="language-java" data-lang="java">@Configuration
-@EnableFilesystemStores
+@EnableFileSystemStores
 public static class ApplicationConfig {
 
     @Bean
@@ -511,7 +511,7 @@ public static class ApplicationConfig {
 <h2 id="_spring_boot_configuration">Spring Boot Configuration</h2>
 <div class="sectionbody">
 <div class="paragraph">
-<p>When using <code>spring-content-fs-boot-starter</code> (or <code>content-fs-spring-boot-starter</code>) the root for all file system stores will be a randomly chosen folder (at application start-up) under <code>java.io.tmdir</code>.</p>
+<p>When using <code>spring-content-fs-boot-starter</code> the root for all file system stores will be a randomly chosen folder (at application start-up) under <code>java.io.tmpdir</code>.</p>
 </div>
 <div class="paragraph">
 <p>The following configuration properties (prefix <code>spring.content.fs</code>) are supported.</p>
@@ -542,18 +542,18 @@ public static class ApplicationConfig {
 <div class="sect2">
 <h3 id="_signature_types">Signature Types</h3>
 <div id="signature_types" class="paragraph">
-<p>Filesystem Storage supports the following signature types:</p>
+<p>File System Storage supports the following signature types:</p>
 </div>
 <div class="ulist">
 <ul>
 <li>
-<p><code>org.springframework.content.fs.store.FilesystemStore</code></p>
+<p><code>org.springframework.content.fs.store.FileSystemStore</code></p>
 </li>
 <li>
-<p><code>org.springframework.content.fs.store.FilesystemAssociativeStore</code></p>
+<p><code>org.springframework.content.fs.store.FileSystemAssociativeStore</code></p>
 </li>
 <li>
-<p><code>org.springframework.content.fs.store.FilesystemContentStore</code></p>
+<p><code>org.springframework.content.fs.store.FileSystemContentStore</code></p>
 </li>
 </ul>
 </div>
@@ -564,7 +564,7 @@ public static class ApplicationConfig {
 <div class="sect2">
 <h3 id="_loading_spring_resources_from_a_store_or_associativestore">Loading Spring Resources from a Store or AssociativeStore</h3>
 <div class="paragraph">
-<p>Resources returned by Filesystem Storage are standard Spring Resources implementing the following interfaces:</p>
+<p>Resources returned by File System Storage are standard Spring Resources implementing the following interfaces:</p>
 </div>
 <div class="ulist">
 <ul>
@@ -575,7 +575,7 @@ public static class ApplicationConfig {
 <p><code>org.springframework.core.io.WriteableResource</code></p>
 </li>
 <li>
-<p><code>org.springframework.content.commons.io.DeleteableResoure</code></p>
+<p><code>org.springframework.content.commons.io.DeletableResource</code></p>
 </li>
 </ul>
 </div>
@@ -647,7 +647,7 @@ convert the value to a String location.</p>
 <div class="sect2">
 <h3 id="_storage_customization">Storage Customization</h3>
 <div id="configuring_converters" class="paragraph">
-<p>By default, the Filesystem Store Module will store all content at the root of the backing store.  Usually, this
+<p>By default, the File System Store Module will store all content at the root of the backing store.  Usually, this
 is sufficient.</p>
 </div>
 <div class="paragraph">
@@ -685,15 +685,15 @@ public class Document {
 <p>The first option is a converter that converts from the <code>@ContentId</code> type, in this case UUID, to String.</p>
 </div>
 <div class="exampleblock">
-<div class="title">Example 2. Spring Content Filesystem Stores customizing storage customization by <code>@ContentId</code> type</div>
+<div class="title">Example 2. Spring Content File System Stores customizing storage customization by <code>@ContentId</code> type</div>
 <div class="content">
 <div class="listingblock">
 <div class="content">
 <pre class="highlight"><code class="language-java" data-lang="java">@Configuration
-public class FilesystemStoreConfiguration  {
+public class FileSystemStoreConfiguration  {
 
    	public Converter&lt;UUID,String&gt; converter() {
-		return new FilesystemStoreConverter&lt;UUID,String&gt;() {
+		return new FileSystemStoreConverter&lt;UUID,String&gt;() {
 
 			@Override
 			public String convert(UUID source) {
@@ -703,11 +703,11 @@ public class FilesystemStoreConfiguration  {
 	}
 
 	@Bean
-	public FilesystemStoreConfigurer configurer() {
-		return new FilesystemStoreConfigurer() {
+	public FileSystemStoreConfigurer configurer() {
+		return new FileSystemStoreConfigurer() {
 
 			@Override
-			public void configureFilesystemStoreConverters(ConverterRegistry registry) {
+			public void configureStorageConverters(ConverterRegistry registry) {
 				registry.addConverter(converter());
 			}
 		};
@@ -728,18 +728,18 @@ backing store at <code>/ec39f99b/5de3/4dc5/9753/a97c26f809c2</code>.</p>
 <p>The second option is a converter that converts from the Entity type to String.</p>
 </div>
 <div class="exampleblock">
-<div class="title">Example 3. Spring Content Filesystem Stores customizing storage customization by Entity type</div>
+<div class="title">Example 3. Spring Content File System Stores customizing storage customization by Entity type</div>
 <div class="content">
 <div class="listingblock">
 <div class="content">
 <pre class="highlight"><code class="language-java" data-lang="java">@Configuration
 public static class StoreConfig {
     @Bean
-    public FilesystemStoreConfigurer configurer() {
-        return new FilesystemStoreConfigurer() {
+    public FileSystemStoreConfigurer configurer() {
+        return new FileSystemStoreConfigurer() {
 
             @Override
-            public void configureFilesystemStoreConverters(ConverterRegistry registry) {
+            public void configureStorageConverters(ConverterRegistry registry) {
                 registry.addConverter(new Converter&lt;Document, String&gt;() {
 
                     @Override
@@ -752,11 +752,11 @@ public static class StoreConfig {
     }
 
 	@Bean
-	public FilesystemStoreConfigurer configurer() {
-		return new FilesystemStoreConfigurer() {
+	public FileSystemStoreConfigurer configurer() {
+		return new FileSystemStoreConfigurer() {
 
 			@Override
-			public void configureFilesystemStoreConverters(ConverterRegistry registry) {
+			public void configureStorageConverters(ConverterRegistry registry) {
 				registry.addConverter(converter());
 			}
 		};
@@ -779,7 +779,7 @@ backing store at <code>/path/to/my-file</code>.</p>
 </div>
 <div id="footer">
 <div id="footer-text">
-Last updated 2025-06-04 04:14:06 UTC
+Last updated 2026-12-02 00:35:08 +0300
 </div>
 </div>
 </body>

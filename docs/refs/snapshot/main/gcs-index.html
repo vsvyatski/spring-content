@@ -440,8 +440,8 @@ body.book #toc,body.book #preamble,body.book h1.sect0,body.book .sect1>h2{page-b
 <h1>Spring Content GCS - Reference Documentation</h1>
 <div class="details">
 <span id="author" class="author">Paul Warren</span><br>
-<span id="revnumber">version 3.0.17-SNAPSHOT,</span>
-<span id="revdate">2025-06-04</span>
+<span id="revnumber">version 4.1.0-SNAPSHOT,</span>
+<span id="revdate">2026-12-02</span>
 </div>
 </div>
 <div id="content">
@@ -511,10 +511,10 @@ Copies of this document may be made for your own use and for distribution to oth
 <div class="ulist">
 <ul>
 <li>
-<p>Version control - <a href="http://github.com/paulcwarren/spring-content/" class="bare">http://github.com/paulcwarren/spring-content/</a></p>
+<p>Version control - <a href="https://github.com/vsvyatski/spring-content" class="bare">https://github.com/vsvyatski/spring-content</a></p>
 </li>
 <li>
-<p>Bugtracker - <a href="http://github.com/paulcwarren/spring-content/issues" class="bare">http://github.com/paulcwarren/spring-content/issues</a></p>
+<p>Bugtracker - <a href="https://github.com/vsvyatski/spring-content/issues" class="bare">https://github.com/vsvyatski/spring-content/issues</a></p>
 </li>
 <li>
 <p>Release repository - <a href="https://repo1.maven.org/maven2/" class="bare">https://repo1.maven.org/maven2/</a></p>
@@ -590,7 +590,7 @@ Spring Data entities.</p>
 <div class="paragraph">
 <p><code>AssociativeStore</code> extends from <code>Store</code> allowing Spring Resource&#8217;s to be associated with JPA Entities.</p>
 </div>
-<div id="content-repositories.associativestore" class="exampleblock">
+<div id="content-repositories.associativeStore" class="exampleblock">
 <div class="title">Example 2. AssociativeStore interface</div>
 <div class="content">
 <div class="listingblock">
@@ -659,25 +659,25 @@ public class Application {
 	}
 
 	@Bean
-	public CommandLineRunner demo(UserRespository repo, PictureStore store) {
+	public CommandLineRunner demo(UserRepository repo, PictureStore store) {
 		return (args) -&gt; {
 			// create a new user
-			User jbauer = new User("jbauer");
+			User jBauer = new User("JBauer");
 
 			// store a picture
 			WritableResource r = (WritableResource)store.getResource("/some/picture.jpeg");
 
-			try (InputStream is = new FileInputStream("/tmp/jbauer.jpg")) {
+			try (InputStream is = new FileInputStream("/tmp/JBauer.jpg")) {
 				try (OutputStream os = ((WritableResource)r).getOutputStream()) {
 					IOUtils.copyLarge(is, os);
 				}
 			}
 
 			// associate the Resource with the Entity
-			store.associate(jbauer, PropertyPath.from("profilePicture"), "/some/picture.jpeg");
+			store.associate(jBauer, PropertyPath.from("profilePicture"), "/some/picture.jpeg");
 
 			// save the user
-			repository.save(jbauer);
+			repository.save(jBauer);
 		};
 	}
 }</code></pre>
@@ -692,7 +692,7 @@ public class Application {
 <div class="paragraph">
 <p><code>ContentStore</code> extends AssociativeStore and provides a more convenient API for managing associated content based on java <code>Stream</code>, rather than <code>Resource</code>.</p>
 </div>
-<div id="content-repositories.contentstore" class="exampleblock">
+<div id="content-repositories.contentStore" class="exampleblock">
 <div class="title">Example 4. ContentStore interface</div>
 <div class="content">
 <div class="listingblock">
@@ -760,13 +760,13 @@ public class Application {
 	public CommandLineRunner demo(UserRepository repository, ProfilePictureStore store) {
 		return (args) -&gt; {
 			// create a new user
-			User jbauer = new User("jbauer");
+			User jBauer = new User("JBauer");
 
 			// store profile picture
-			store.setContent(jbauer, PropertyPath.from("profilePicture"), new FileInputStream("/tmp/jbauer.jpg"));
+			store.setContent(jBauer, PropertyPath.from("profilePicture"), new FileInputStream("/tmp/JBauer.jpg"));
 
 			// save the user
-			repository.save(jbauer);
+			repository.save(jBauer);
 		};
 	}
 }</code></pre>
@@ -781,7 +781,7 @@ public class Application {
 <p><code>ReactiveContentStore</code> is an experimental Store that provides a reactive API for managing associated content based on
 Mono and Flux reactive API.</p>
 </div>
-<div id="content-repositories.reactivecontentstore" class="exampleblock">
+<div id="content-repositories.reactiveContentStore" class="exampleblock">
 <div class="title">Example 6. ReactiveContentStore interface</div>
 <div class="content">
 <div class="listingblock">
@@ -849,18 +849,18 @@ public class Application {
     public CommandLineRunner demo(UserRepository repository, ProfilePictureStore store) {
         return (args) -&gt; {
             // create a new user
-            User jbauer = new User("jbauer");
+            User jBauer = new User("JBauer");
 
             // store profile picture
-            FileInputStream fis = new FileInputStream("/tmp/jbauer.jpg");
+            FileInputStream fis = new FileInputStream("/tmp/JBauer.jpg");
             int len = fis.available();
             ByteBuffer byteBuffer = ByteBuffer.allocate(len);
             Channels.newChannel(fis).read(byteBuffer);
 
-            store.setContent(jbauer, PropertyPath.from("profilePicture"), len, Flux.just(byteBuffer)))
-                .doOnSuccess(updatedJbauer -&gt; {
+            store.setContent(jBauer, PropertyPath.from("profilePicture"), len, Flux.just(byteBuffer)))
+                .doOnSuccess(updatedJBauer -&gt; {
                     // save the user
-                    repository.save(updatedJbauer).block(Duration.ofSeconds(10));
+                    repository.save(updatedJBauer).block(Duration.ofSeconds(10));
                 }).block(Duration.ofSeconds(10));
         };
     }
@@ -876,12 +876,12 @@ public class Application {
 <div class="sect2">
 <h3 id="_content_properties">1.4. Content Properties</h3>
 <div class="paragraph">
-<p>As we can see above content is "associated" by adding additional metadata about the content to the Entity.  This additional metadata is annotated with Spring Content annotations.  There are several.  The only mandatory annotation is <code>@ContentId</code>.  Other optional annotations include <code>@ContentLength</code>, <code>@MimeType</code> and <code>@OriginalFileName</code>.  These may be added to your entities when you need to capture this additional infomation about your associated content.</p>
+<p>As we can see above content is "associated" by adding additional metadata about the content to the Entity.  This additional metadata is annotated with Spring Content annotations.  There are several.  The only mandatory annotation is <code>@ContentId</code>.  Other optional annotations include <code>@ContentLength</code>, <code>@MimeType</code> and <code>@OriginalFileName</code>.  These may be added to your entities when you need to capture this additional information about your associated content.</p>
 </div>
 <div class="paragraph">
 <p>When adding these optional annotations it is highly recommended that you correlate the field&#8217;s name creating a "content property".  This allows for multiple pieces of content to be associated with the same entity, as shown in the following example.  When associating a single piece of content this is not necessary but still recommended.</p>
 </div>
-<div id="content-repositories.contentproperty" class="exampleblock">
+<div id="content-repositories.contentProperty" class="exampleblock">
 <div class="title">Example 8. Content Property</div>
 <div class="content">
 <div class="listingblock">
@@ -949,7 +949,7 @@ store.setContent(user, PropertyPath.from("avatar"), avatarStream);</code></pre>
 <div class="paragraph">
 <p>If desired content properties can also be nested, as the following JPA example shows:</p>
 </div>
-<div id="content-repositories.nestedcontentproperty" class="exampleblock">
+<div id="content-repositories.nestedContentProperty" class="exampleblock">
 <div class="title">Example 9. Nested Content Properties</div>
 <div class="content">
 <div class="listingblock">
@@ -1224,8 +1224,8 @@ declare an instance of your annotated bean in your ApplicationContext.</p>
 public class ContentStoreConfiguration {
 
 	@Bean
-	ExampeAnnotatedEventHandler exampleEventHandler() {
-		return new ExampeAnnotatedEventHandler();
+	ExampleAnnotatedEventHandler exampleEventHandler() {
+		return new ExampleAnnotatedEventHandler();
 	}
 }</code></pre>
 </div>
@@ -1441,7 +1441,7 @@ public class SomeClass {
 		InputStream content = contentStore.getContent(sopDocument);
 		...
 
-		List&lt;SopDocument&gt; docs = doc.findAllByContentId(contentStore.findKeyword("interesting"));
+		List&lt;SopDocument&gt; docs = doc.findAllByContentId(contentStore.search("interesting"));
 		...
 
 	}
@@ -1474,7 +1474,7 @@ public class SomeClass {
 <div class="listingblock">
 <div class="content">
 <pre class="highlight"><code class="language-xml" data-lang="xml">&lt;dependency&gt;
-    &lt;groupId&gt;com.github.paulcwarren&lt;/groupId&gt;
+    &lt;groupId&gt;io.github.vsvyatski&lt;/groupId&gt;
     &lt;artifactId&gt;spring-content-gcs&lt;/artifactId&gt;
 &lt;/dependency&gt;</code></pre>
 </div>
@@ -1485,7 +1485,7 @@ public class SomeClass {
 <div class="listingblock">
 <div class="content">
 <pre class="highlight"><code class="language-xml" data-lang="xml">&lt;dependency&gt;
-    &lt;groupId&gt;com.github.paulcwarren&lt;/groupId&gt;
+    &lt;groupId&gt;io.github.vsvyatski&lt;/groupId&gt;
     &lt;artifactId&gt;spring-content-bom&lt;/artifactId&gt;
     &lt;version&gt;${spring-content-version}&lt;/version&gt;
     &lt;type&gt;pom&lt;/type&gt;
@@ -1588,7 +1588,7 @@ of buckets or objects in buckets.</p>
 <p>Resources returned by Google Cloud Storage are standard Spring Resources implementing the following interfaces:
 - <code>org.springframework.core.io.Resource</code>
 - <code>org.springframework.core.io.WriteableResource</code>
-- <code>org.springframework.content.commons.io.DeleteableResoure</code></p>
+- <code>org.springframework.content.commons.io.DeletableResource</code></p>
 </div>
 <div class="paragraph">
 <p>When a Resource is loaded from the Store the following rules are used to determine the identify the <code>BlobId</code> of the
@@ -1686,7 +1686,7 @@ public class GCSStoreConfiguration  {
         return new GCPStorageConfigurer() {
 
             @Override
-            public void configureGCPStorageConverters(ConverterRegistry registry) {
+            public void configureStorageConverters(ConverterRegistry registry) {
                 registry.addConverter(new Converter&lt;TestEntity, BlobId&gt;() {
                     @Override
                     public BlobId convert(TestEntity entity) {
@@ -1723,15 +1723,11 @@ public class GCSStoreConfiguration  {
 <div class="content">
 <div class="listingblock">
 <div class="content">
-<pre class="highlight"><code class="language-java" data-lang="java">	&lt;dependency&gt;
+<pre class="highlight"><code class="language-xml" data-lang="xml">	&lt;dependency&gt;
 		&lt;groupId&gt;org.apache.solr&lt;/groupId&gt;
 		&lt;artifactId&gt;solr-solrj&lt;/artifactId&gt;
-		&lt;version&gt;5.5.3&lt;/version&gt;			<b class="conum">(1)</b>
+		&lt;version&gt;10.1.0&lt;/version&gt;			&lt;!--<b class="conum">(1)</b>--&gt;
 		&lt;exclusions&gt;
-			&lt;exclusion&gt;
-				&lt;groupId&gt;org.codehaus.woodstox&lt;/groupId&gt;
-				&lt;artifactId&gt;wstx-asl&lt;/artifactId&gt;
-			&lt;/exclusion&gt;
 			&lt;exclusion&gt;
 				&lt;artifactId&gt;log4j&lt;/artifactId&gt;
 				&lt;groupId&gt;log4j&lt;/groupId&gt;
@@ -1803,8 +1799,8 @@ public class GCSStoreConfiguration  {
 </div>
 <div id="footer">
 <div id="footer-text">
-Version 3.0.17-SNAPSHOT<br>
-Last updated 2025-06-04 04:14:06 UTC
+Version 4.1.0-SNAPSHOT<br>
+Last updated 2026-12-02 00:41:26 +0300
 </div>
 </div>
 </body>

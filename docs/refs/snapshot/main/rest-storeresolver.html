@@ -454,11 +454,11 @@ with multiple stores that make this impossible.</p>
 <div class="listingblock">
 <div class="content">
 <pre class="highlight"><code class="language-java" data-lang="java">public interface S3ExampleStore extends S3ContentStore&lt;Example, UUID&gt;{}
-public interface FSExampleStore extends FilesystemContentStore&lt;Example, UUID&gt;{}     <b class="conum">(1)</b>
+public interface FSExampleStore extends FileSystemContentStore&lt;Example, UUID&gt;{}     <b class="conum">(1)</b>
 
 @Configuration
 @EnableS3Stores
-@EnableFilesystemStores
+@EnableFileSystemStores
 public static class ApplicationConfig {
 
     @Bean
@@ -496,7 +496,7 @@ on request context.</p>
 </div>
 <div id="footer">
 <div id="footer-text">
-Last updated 2025-06-04 04:14:06 UTC
+Last updated 2026-12-02 00:35:09 +0300
 </div>
 </div>
 </body>

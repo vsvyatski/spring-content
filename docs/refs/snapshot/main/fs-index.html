@@ -6,7 +6,7 @@
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <meta name="generator" content="Asciidoctor 2.0.23">
 <meta name="author" content="Paul Warren, Peter Blum, Jeff Pak">
-<title>Spring Content Filesystem - Reference Documentation</title>
+<title>Spring Content File System - Reference Documentation</title>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css?family=Open+Sans:300,300italic,400,400italic,600,600italic%7CNoto+Serif:400,400italic,700,700italic%7CDroid+Sans+Mono:400,700">
 <style>
 /*! Asciidoctor default stylesheet | MIT License | https://asciidoctor.org */
@@ -437,11 +437,11 @@ body.book #toc,body.book #preamble,body.book h1.sect0,body.book .sect1>h2{page-b
 </head>
 <body class="book">
 <div id="header">
-<h1>Spring Content Filesystem - Reference Documentation</h1>
+<h1>Spring Content File System - Reference Documentation</h1>
 <div class="details">
 <span id="author" class="author">Paul Warren, Peter Blum, Jeff Pak</span><br>
-<span id="revnumber">version 3.0.17-SNAPSHOT,</span>
-<span id="revdate">2025-06-04</span>
+<span id="revnumber">version 4.1.0-SNAPSHOT,</span>
+<span id="revdate">2026-12-02</span>
 </div>
 </div>
 <div id="content">
@@ -482,7 +482,7 @@ Copies of this document may be made for your own use and for distribution to oth
 <li><a href="#content-repositories.creation">1.10. Creating Content Store Instances</a></li>
 </ul>
 </li>
-<li><a href="#_filesystem_content_stores">2. Filesystem Content Stores</a>
+<li><a href="#_file_system_content_stores">2. File System Content Stores</a>
 <ul class="sectlevel2">
 <li><a href="#_maven_central_coordinates">2.1. Maven Central Coordinates</a></li>
 <li><a href="#_annotation_based_configuration">2.2. Annotation-based Configuration</a></li>
@@ -511,10 +511,10 @@ Copies of this document may be made for your own use and for distribution to oth
 <div class="ulist">
 <ul>
 <li>
-<p>Version control - <a href="http://github.com/paulcwarren/spring-content/" class="bare">http://github.com/paulcwarren/spring-content/</a></p>
+<p>Version control - <a href="https://github.com/vsvyatski/spring-content" class="bare">https://github.com/vsvyatski/spring-content</a></p>
 </li>
 <li>
-<p>Bugtracker - <a href="http://github.com/paulcwarren/spring-content/issues" class="bare">http://github.com/paulcwarren/spring-content/issues</a></p>
+<p>Bugtracker - <a href="https://github.com/vsvyatski/spring-content/issues" class="bare">https://github.com/vsvyatski/spring-content/issues</a></p>
 </li>
 <li>
 <p>Release repository - <a href="https://repo1.maven.org/maven2/" class="bare">https://repo1.maven.org/maven2/</a></p>
@@ -590,7 +590,7 @@ Spring Data entities.</p>
 <div class="paragraph">
 <p><code>AssociativeStore</code> extends from <code>Store</code> allowing Spring Resource&#8217;s to be associated with JPA Entities.</p>
 </div>
-<div id="content-repositories.associativestore" class="exampleblock">
+<div id="content-repositories.associativeStore" class="exampleblock">
 <div class="title">Example 2. AssociativeStore interface</div>
 <div class="content">
 <div class="listingblock">
@@ -659,25 +659,25 @@ public class Application {
 	}
 
 	@Bean
-	public CommandLineRunner demo(UserRespository repo, PictureStore store) {
+	public CommandLineRunner demo(UserRepository repo, PictureStore store) {
 		return (args) -&gt; {
 			// create a new user
-			User jbauer = new User("jbauer");
+			User jBauer = new User("JBauer");
 
 			// store a picture
 			WritableResource r = (WritableResource)store.getResource("/some/picture.jpeg");
 
-			try (InputStream is = new FileInputStream("/tmp/jbauer.jpg")) {
+			try (InputStream is = new FileInputStream("/tmp/JBauer.jpg")) {
 				try (OutputStream os = ((WritableResource)r).getOutputStream()) {
 					IOUtils.copyLarge(is, os);
 				}
 			}
 
 			// associate the Resource with the Entity
-			store.associate(jbauer, PropertyPath.from("profilePicture"), "/some/picture.jpeg");
+			store.associate(jBauer, PropertyPath.from("profilePicture"), "/some/picture.jpeg");
 
 			// save the user
-			repository.save(jbauer);
+			repository.save(jBauer);
 		};
 	}
 }</code></pre>
@@ -692,7 +692,7 @@ public class Application {
 <div class="paragraph">
 <p><code>ContentStore</code> extends AssociativeStore and provides a more convenient API for managing associated content based on java <code>Stream</code>, rather than <code>Resource</code>.</p>
 </div>
-<div id="content-repositories.contentstore" class="exampleblock">
+<div id="content-repositories.contentStore" class="exampleblock">
 <div class="title">Example 4. ContentStore interface</div>
 <div class="content">
 <div class="listingblock">
@@ -760,13 +760,13 @@ public class Application {
 	public CommandLineRunner demo(UserRepository repository, ProfilePictureStore store) {
 		return (args) -&gt; {
 			// create a new user
-			User jbauer = new User("jbauer");
+			User jBauer = new User("JBauer");
 
 			// store profile picture
-			store.setContent(jbauer, PropertyPath.from("profilePicture"), new FileInputStream("/tmp/jbauer.jpg"));
+			store.setContent(jBauer, PropertyPath.from("profilePicture"), new FileInputStream("/tmp/JBauer.jpg"));
 
 			// save the user
-			repository.save(jbauer);
+			repository.save(jBauer);
 		};
 	}
 }</code></pre>
@@ -781,7 +781,7 @@ public class Application {
 <p><code>ReactiveContentStore</code> is an experimental Store that provides a reactive API for managing associated content based on
 Mono and Flux reactive API.</p>
 </div>
-<div id="content-repositories.reactivecontentstore" class="exampleblock">
+<div id="content-repositories.reactiveContentStore" class="exampleblock">
 <div class="title">Example 6. ReactiveContentStore interface</div>
 <div class="content">
 <div class="listingblock">
@@ -849,18 +849,18 @@ public class Application {
     public CommandLineRunner demo(UserRepository repository, ProfilePictureStore store) {
         return (args) -&gt; {
             // create a new user
-            User jbauer = new User("jbauer");
+            User jBauer = new User("JBauer");
 
             // store profile picture
-            FileInputStream fis = new FileInputStream("/tmp/jbauer.jpg");
+            FileInputStream fis = new FileInputStream("/tmp/JBauer.jpg");
             int len = fis.available();
             ByteBuffer byteBuffer = ByteBuffer.allocate(len);
             Channels.newChannel(fis).read(byteBuffer);
 
-            store.setContent(jbauer, PropertyPath.from("profilePicture"), len, Flux.just(byteBuffer)))
-                .doOnSuccess(updatedJbauer -&gt; {
+            store.setContent(jBauer, PropertyPath.from("profilePicture"), len, Flux.just(byteBuffer)))
+                .doOnSuccess(updatedJBauer -&gt; {
                     // save the user
-                    repository.save(updatedJbauer).block(Duration.ofSeconds(10));
+                    repository.save(updatedJBauer).block(Duration.ofSeconds(10));
                 }).block(Duration.ofSeconds(10));
         };
     }
@@ -876,12 +876,12 @@ public class Application {
 <div class="sect2">
 <h3 id="_content_properties">1.4. Content Properties</h3>
 <div class="paragraph">
-<p>As we can see above content is "associated" by adding additional metadata about the content to the Entity.  This additional metadata is annotated with Spring Content annotations.  There are several.  The only mandatory annotation is <code>@ContentId</code>.  Other optional annotations include <code>@ContentLength</code>, <code>@MimeType</code> and <code>@OriginalFileName</code>.  These may be added to your entities when you need to capture this additional infomation about your associated content.</p>
+<p>As we can see above content is "associated" by adding additional metadata about the content to the Entity.  This additional metadata is annotated with Spring Content annotations.  There are several.  The only mandatory annotation is <code>@ContentId</code>.  Other optional annotations include <code>@ContentLength</code>, <code>@MimeType</code> and <code>@OriginalFileName</code>.  These may be added to your entities when you need to capture this additional information about your associated content.</p>
 </div>
 <div class="paragraph">
 <p>When adding these optional annotations it is highly recommended that you correlate the field&#8217;s name creating a "content property".  This allows for multiple pieces of content to be associated with the same entity, as shown in the following example.  When associating a single piece of content this is not necessary but still recommended.</p>
 </div>
-<div id="content-repositories.contentproperty" class="exampleblock">
+<div id="content-repositories.contentProperty" class="exampleblock">
 <div class="title">Example 8. Content Property</div>
 <div class="content">
 <div class="listingblock">
@@ -949,7 +949,7 @@ store.setContent(user, PropertyPath.from("avatar"), avatarStream);</code></pre>
 <div class="paragraph">
 <p>If desired content properties can also be nested, as the following JPA example shows:</p>
 </div>
-<div id="content-repositories.nestedcontentproperty" class="exampleblock">
+<div id="content-repositories.nestedContentProperty" class="exampleblock">
 <div class="title">Example 9. Nested Content Properties</div>
 <div class="content">
 <div class="listingblock">
@@ -1224,8 +1224,8 @@ declare an instance of your annotated bean in your ApplicationContext.</p>
 public class ContentStoreConfiguration {
 
 	@Bean
-	ExampeAnnotatedEventHandler exampleEventHandler() {
-		return new ExampeAnnotatedEventHandler();
+	ExampleAnnotatedEventHandler exampleEventHandler() {
+		return new ExampleAnnotatedEventHandler();
 	}
 }</code></pre>
 </div>
@@ -1441,7 +1441,7 @@ public class SomeClass {
 		InputStream content = contentStore.getContent(sopDocument);
 		...
 
-		List&lt;SopDocument&gt; docs = doc.findAllByContentId(contentStore.findKeyword("interesting"));
+		List&lt;SopDocument&gt; docs = doc.findAllByContentId(contentStore.search("interesting"));
 		...
 
 	}
@@ -1464,7 +1464,7 @@ public class SomeClass {
 </div>
 </div>
 <div class="sect1">
-<h2 id="_filesystem_content_stores">2. Filesystem Content Stores</h2>
+<h2 id="_file_system_content_stores">2. File System Content Stores</h2>
 <div class="sectionbody">
 <div class="sect2">
 <h3 id="_maven_central_coordinates">2.1. Maven Central Coordinates</h3>
@@ -1474,7 +1474,7 @@ public class SomeClass {
 <div class="listingblock">
 <div class="content">
 <pre class="highlight"><code class="language-xml" data-lang="xml">&lt;dependency&gt;
-    &lt;groupId&gt;com.github.paulcwarren&lt;/groupId&gt;
+    &lt;groupId&gt;io.github.vsvyatski&lt;/groupId&gt;
     &lt;artifactId&gt;spring-content-fs&lt;/artifactId&gt;
 &lt;/dependency&gt;</code></pre>
 </div>
@@ -1485,7 +1485,7 @@ public class SomeClass {
 <div class="listingblock">
 <div class="content">
 <pre class="highlight"><code class="language-xml" data-lang="xml">&lt;dependency&gt;
-    &lt;groupId&gt;com.github.paulcwarren&lt;/groupId&gt;
+    &lt;groupId&gt;io.github.vsvyatski&lt;/groupId&gt;
     &lt;artifactId&gt;spring-content-bom&lt;/artifactId&gt;
     &lt;version&gt;${spring-content-version}&lt;/version&gt;
     &lt;type&gt;pom&lt;/type&gt;
@@ -1497,15 +1497,15 @@ public class SomeClass {
 <div class="sect2">
 <h3 id="_annotation_based_configuration">2.2. Annotation-based Configuration</h3>
 <div class="paragraph">
-<p>Spring Content Filesystem Stores are enabled with the following Java Config.</p>
+<p>Spring Content File System Stores are enabled with the following Java Config.</p>
 </div>
 <div class="exampleblock">
-<div class="title">Example 17. Spring Content Filesystem Stores using Java Config</div>
+<div class="title">Example 17. Spring Content File System Stores using Java Config</div>
 <div class="content">
 <div class="listingblock">
 <div class="content">
 <pre class="highlight"><code class="language-java" data-lang="java">@Configuration
-@EnableFilesystemStores
+@EnableFileSystemStores
 public static class ApplicationConfig {
 
     @Bean
@@ -1533,7 +1533,7 @@ public static class ApplicationConfig {
 <div class="sect2">
 <h3 id="_spring_boot_configuration">2.3. Spring Boot Configuration</h3>
 <div class="paragraph">
-<p>When using <code>spring-content-fs-boot-starter</code> (or <code>content-fs-spring-boot-starter</code>) the root for all file system stores will be a randomly chosen folder (at application start-up) under <code>java.io.tmdir</code>.</p>
+<p>When using <code>spring-content-fs-boot-starter</code> the root for all file system stores will be a randomly chosen folder (at application start-up) under <code>java.io.tmpdir</code>.</p>
 </div>
 <div class="paragraph">
 <p>The following configuration properties (prefix <code>spring.content.fs</code>) are supported.</p>
@@ -1562,18 +1562,18 @@ public static class ApplicationConfig {
 <div class="sect3">
 <h4 id="_signature_types">2.4.1. Signature Types</h4>
 <div id="signature_types" class="paragraph">
-<p>Filesystem Storage supports the following signature types:</p>
+<p>File System Storage supports the following signature types:</p>
 </div>
 <div class="ulist">
 <ul>
 <li>
-<p><code>org.springframework.content.fs.store.FilesystemStore</code></p>
+<p><code>org.springframework.content.fs.store.FileSystemStore</code></p>
 </li>
 <li>
-<p><code>org.springframework.content.fs.store.FilesystemAssociativeStore</code></p>
+<p><code>org.springframework.content.fs.store.FileSystemAssociativeStore</code></p>
 </li>
 <li>
-<p><code>org.springframework.content.fs.store.FilesystemContentStore</code></p>
+<p><code>org.springframework.content.fs.store.FileSystemContentStore</code></p>
 </li>
 </ul>
 </div>
@@ -1584,7 +1584,7 @@ public static class ApplicationConfig {
 <div class="sect3">
 <h4 id="_loading_spring_resources_from_a_store_or_associativestore">2.4.2. Loading Spring Resources from a Store or AssociativeStore</h4>
 <div class="paragraph">
-<p>Resources returned by Filesystem Storage are standard Spring Resources implementing the following interfaces:</p>
+<p>Resources returned by File System Storage are standard Spring Resources implementing the following interfaces:</p>
 </div>
 <div class="ulist">
 <ul>
@@ -1595,7 +1595,7 @@ public static class ApplicationConfig {
 <p><code>org.springframework.core.io.WriteableResource</code></p>
 </li>
 <li>
-<p><code>org.springframework.content.commons.io.DeleteableResoure</code></p>
+<p><code>org.springframework.content.commons.io.DeletableResource</code></p>
 </li>
 </ul>
 </div>
@@ -1667,7 +1667,7 @@ convert the value to a String location.</p>
 <div class="sect3">
 <h4 id="_storage_customization">2.4.6. Storage Customization</h4>
 <div id="configuring_converters" class="paragraph">
-<p>By default, the Filesystem Store Module will store all content at the root of the backing store.  Usually, this
+<p>By default, the File System Store Module will store all content at the root of the backing store.  Usually, this
 is sufficient.</p>
 </div>
 <div class="paragraph">
@@ -1705,15 +1705,15 @@ public class Document {
 <p>The first option is a converter that converts from the <code>@ContentId</code> type, in this case UUID, to String.</p>
 </div>
 <div class="exampleblock">
-<div class="title">Example 18. Spring Content Filesystem Stores customizing storage customization by <code>@ContentId</code> type</div>
+<div class="title">Example 18. Spring Content File System Stores customizing storage customization by <code>@ContentId</code> type</div>
 <div class="content">
 <div class="listingblock">
 <div class="content">
 <pre class="highlight"><code class="language-java" data-lang="java">@Configuration
-public class FilesystemStoreConfiguration  {
+public class FileSystemStoreConfiguration  {
 
    	public Converter&lt;UUID,String&gt; converter() {
-		return new FilesystemStoreConverter&lt;UUID,String&gt;() {
+		return new FileSystemStoreConverter&lt;UUID,String&gt;() {
 
 			@Override
 			public String convert(UUID source) {
@@ -1723,11 +1723,11 @@ public class FilesystemStoreConfiguration  {
 	}
 
 	@Bean
-	public FilesystemStoreConfigurer configurer() {
-		return new FilesystemStoreConfigurer() {
+	public FileSystemStoreConfigurer configurer() {
+		return new FileSystemStoreConfigurer() {
 
 			@Override
-			public void configureFilesystemStoreConverters(ConverterRegistry registry) {
+			public void configureStorageConverters(ConverterRegistry registry) {
 				registry.addConverter(converter());
 			}
 		};
@@ -1748,18 +1748,18 @@ backing store at <code>/ec39f99b/5de3/4dc5/9753/a97c26f809c2</code>.</p>
 <p>The second option is a converter that converts from the Entity type to String.</p>
 </div>
 <div class="exampleblock">
-<div class="title">Example 19. Spring Content Filesystem Stores customizing storage customization by Entity type</div>
+<div class="title">Example 19. Spring Content File System Stores customizing storage customization by Entity type</div>
 <div class="content">
 <div class="listingblock">
 <div class="content">
 <pre class="highlight"><code class="language-java" data-lang="java">@Configuration
 public static class StoreConfig {
     @Bean
-    public FilesystemStoreConfigurer configurer() {
-        return new FilesystemStoreConfigurer() {
+    public FileSystemStoreConfigurer configurer() {
+        return new FileSystemStoreConfigurer() {
 
             @Override
-            public void configureFilesystemStoreConverters(ConverterRegistry registry) {
+            public void configureStorageConverters(ConverterRegistry registry) {
                 registry.addConverter(new Converter&lt;Document, String&gt;() {
 
                     @Override
@@ -1772,11 +1772,11 @@ public static class StoreConfig {
     }
 
 	@Bean
-	public FilesystemStoreConfigurer configurer() {
-		return new FilesystemStoreConfigurer() {
+	public FileSystemStoreConfigurer configurer() {
+		return new FileSystemStoreConfigurer() {
 
 			@Override
-			public void configureFilesystemStoreConverters(ConverterRegistry registry) {
+			public void configureStorageConverters(ConverterRegistry registry) {
 				registry.addConverter(converter());
 			}
 		};
@@ -1815,15 +1815,11 @@ backing store at <code>/path/to/my-file</code>.</p>
 <div class="content">
 <div class="listingblock">
 <div class="content">
-<pre class="highlight"><code class="language-java" data-lang="java">	&lt;dependency&gt;
+<pre class="highlight"><code class="language-xml" data-lang="xml">	&lt;dependency&gt;
 		&lt;groupId&gt;org.apache.solr&lt;/groupId&gt;
 		&lt;artifactId&gt;solr-solrj&lt;/artifactId&gt;
-		&lt;version&gt;5.5.3&lt;/version&gt;			<b class="conum">(1)</b>
+		&lt;version&gt;10.1.0&lt;/version&gt;			&lt;!--<b class="conum">(1)</b>--&gt;
 		&lt;exclusions&gt;
-			&lt;exclusion&gt;
-				&lt;groupId&gt;org.codehaus.woodstox&lt;/groupId&gt;
-				&lt;artifactId&gt;wstx-asl&lt;/artifactId&gt;
-			&lt;/exclusion&gt;
 			&lt;exclusion&gt;
 				&lt;artifactId&gt;log4j&lt;/artifactId&gt;
 				&lt;groupId&gt;log4j&lt;/groupId&gt;
@@ -1895,8 +1891,8 @@ backing store at <code>/path/to/my-file</code>.</p>
 </div>
 <div id="footer">
 <div id="footer-text">
-Version 3.0.17-SNAPSHOT<br>
-Last updated 2025-06-04 04:14:06 UTC
+Version 4.1.0-SNAPSHOT<br>
+Last updated 2026-12-02 00:40:57 +0300
 </div>
 </div>
 </body>

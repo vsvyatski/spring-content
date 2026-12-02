@@ -448,7 +448,7 @@ body.book #toc,body.book #preamble,body.book h1.sect0,body.book .sect1>h2{page-b
 <div class="listingblock">
 <div class="content">
 <pre class="highlight"><code class="language-xml" data-lang="xml">&lt;dependency&gt;
-    &lt;groupId&gt;com.github.paulcwarren&lt;/groupId&gt;
+    &lt;groupId&gt;io.github.vsvyatski&lt;/groupId&gt;
     &lt;artifactId&gt;spring-content-s3&lt;/artifactId&gt;
 &lt;/dependency&gt;</code></pre>
 </div>
@@ -459,7 +459,7 @@ body.book #toc,body.book #preamble,body.book h1.sect0,body.book .sect1>h2{page-b
 <div class="listingblock">
 <div class="content">
 <pre class="highlight"><code class="language-xml" data-lang="xml">&lt;dependency&gt;
-    &lt;groupId&gt;com.github.paulcwarren&lt;/groupId&gt;
+    &lt;groupId&gt;io.github.vsvyatski&lt;/groupId&gt;
     &lt;artifactId&gt;spring-content-bom&lt;/artifactId&gt;
     &lt;version&gt;${spring-content-version}&lt;/version&gt;
     &lt;type&gt;pom&lt;/type&gt;
@@ -662,19 +662,13 @@ public class S3StoreConfiguration  {
         return new S3StoreConfigurer() {
 
             @Override
-            public void configureS3StoreConverters(ConverterRegistry registry) {
+            public void configureStorageConverters(ConverterRegistry registry) {
                 registry.addConverter(new Converter&lt;TestEntity, S3ObjectId&gt;() {
                     @Override
                     public S3ObjectId convert(TestEntity entity) {
                         return new S3ObjectId(entity.getCustomBucketField(), entity.getCustomContentIdField());
                     }
                 });
-            }
-
-
-            @Override
-            public void configureS3ObjectIdResolvers(S3ObjectIdResolvers resolvers) {
-                // deprecated
             }
         }
 	}
@@ -712,7 +706,7 @@ public class S3StoreConfiguration  {
         return new S3StoreConfigurer() {
 
             @Override
-            public void configureS3StoreConverters(ConverterRegistry registry) {
+            public void configureStorageConverters(ConverterRegistry registry) {
 
                 registry.addConverter(new Converter&lt;UUID,String&gt;() {
                     @Override
@@ -720,11 +714,6 @@ public class S3StoreConfiguration  {
                         return String.format("/%s", source.toString().replaceAll("-", "/"));
                     }
                 });
-            }
-
-            @Override
-            public void configureS3ObjectIdResolvers(S3ObjectIdResolvers resolvers) {
-                // deprecated
             }
         }
 	}
@@ -770,7 +759,7 @@ public class S3StoreConfiguration  {
 </div>
 <div id="footer">
 <div id="footer-text">
-Last updated 2025-06-04 04:14:06 UTC
+Last updated 2026-12-02 00:35:09 +0300
 </div>
 </div>
 </body>

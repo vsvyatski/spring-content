@@ -440,8 +440,8 @@ body.book #toc,body.book #preamble,body.book h1.sect0,body.book .sect1>h2{page-b
 <h1>Spring Versions JPA - Reference Documentation</h1>
 <div class="details">
 <span id="author" class="author">Paul Warren</span><br>
-<span id="revnumber">version 3.0.17-SNAPSHOT,</span>
-<span id="revdate">2025-06-04</span>
+<span id="revnumber">version 4.1.0-SNAPSHOT,</span>
+<span id="revdate">2026-12-02</span>
 </div>
 </div>
 <div id="content">
@@ -505,10 +505,10 @@ Copies of this document may be made for your own use and for distribution to oth
 <div class="ulist">
 <ul>
 <li>
-<p>Version control - <a href="http://github.com/paulcwarren/spring-content/" class="bare">http://github.com/paulcwarren/spring-content/</a></p>
+<p>Version control - <a href="https://github.com/vsvyatski/spring-content" class="bare">https://github.com/vsvyatski/spring-content</a></p>
 </li>
 <li>
-<p>Bugtracker - <a href="http://github.com/paulcwarren/spring-content/issues" class="bare">http://github.com/paulcwarren/spring-content/issues</a></p>
+<p>Bugtracker - <a href="https://github.com/vsvyatski/spring-content/issues" class="bare">https://github.com/vsvyatski/spring-content/issues</a></p>
 </li>
 <li>
 <p>Release repository - <a href="https://repo1.maven.org/maven2/" class="bare">https://repo1.maven.org/maven2/</a></p>
@@ -533,10 +533,10 @@ module provides these capabilities.</p>
 <div class="ulist">
 <ul>
 <li>
-<p><a href="https://github.com/paulcwarren/spring-content/spring-content-fs">Spring Content Filesystem</a></p>
+<p><a href="https://github.com/vsvyatski/spring-content/tree/main/spring-content-fs">Spring Content File System</a></p>
 </li>
 <li>
-<p><a href="https://github.com/paulcwarren/spring-content/spring-content-s3">Spring Content S3</a></p>
+<p><a href="https://github.com/vsvyatski/spring-content/tree/main/spring-content-s3">Spring Content S3</a></p>
 </li>
 </ul>
 </div>
@@ -551,7 +551,7 @@ module provides these capabilities.</p>
 <p>Spring Versions are enhancements to Spring Data that extend the existing optimistic locking semantics of Entities to
 any associated Spring Content Resources and also adds user-facing pessimistic locking and versioning semantics to
 Entities and their Content through a new <code>LockingAndVersioningRepository</code> interface defined in the base module
-<a href="https://github.com/paulcwarren/spring-content/spring-versions-jpa">Spring Version Commons</a>.</p>
+<a href="https://github.com/vsvyatski/spring-content/tree/main/spring-versions-commons">Spring Versions Commons</a>.</p>
 </div>
 <div class="paragraph">
 <p>Spring Versions JPA is the JPA-based implementation of these enhancements.</p>
@@ -570,7 +570,7 @@ with a Spring Boot application.  Add the <code>spring-versions-jpa-boot-starter<
 <div class="content">
 <pre class="highlight"><code class="language-java" data-lang="java">dependencies {
     ...
-    compile("com.github.paulcwarren:spring-versions-jpa-boot-starter:${version}")
+    implementation("io.github.vsvyatski:spring-versions-jpa-boot-starter:${version}")
 	...
 }</code></pre>
 </div>
@@ -585,7 +585,7 @@ with a Spring Boot application.  Add the <code>spring-versions-jpa-boot-starter<
 <pre class="highlight"><code class="language-java" data-lang="java"> &lt;dependencies&gt;
 	...
     &lt;dependency&gt;
-      &lt;groupId&gt;com.github.paulcwarren&lt;/groupId&gt;
+      &lt;groupId&gt;io.github.vsvyatski&lt;/groupId&gt;
       &lt;artifactId&gt;spring-versions-jpa-boot-starter&lt;/artifactId&gt;
       &lt;version&gt;${version}&lt;/version&gt;
     &lt;/dependency&gt;
@@ -609,7 +609,7 @@ Spring Versions JPA to a non-Spring Boot project, add the <code>spring-versions-
 <div class="content">
 <pre class="highlight"><code class="language-java" data-lang="java">dependencies {
     ...
-    compile("com.github.paulcwarren:spring-versions-jpa:${version}")
+    implementation("io.github.vsvyatski:spring-versions-jpa:${version}")
 	...
 }</code></pre>
 </div>
@@ -624,7 +624,7 @@ Spring Versions JPA to a non-Spring Boot project, add the <code>spring-versions-
 <pre class="highlight"><code class="language-java" data-lang="java"> &lt;dependencies&gt;
 	...
     &lt;dependency&gt;
-      &lt;groupId&gt;com.github.paulcwarren&lt;/groupId&gt;
+      &lt;groupId&gt;io.github.vsvyatski&lt;/groupId&gt;
       &lt;artifactId&gt;spring-versions-jpa&lt;/artifactId&gt;
       &lt;version&gt;${version}&lt;/version&gt;
     &lt;/dependency&gt;
@@ -683,7 +683,7 @@ public class LockingAndVersioningConfig {
 <div class="colist arabic">
 <ol>
 <li>
-<p>Replace with schema resources for database.  Supported databases; H2, HSQL, MySQL, Postgres and SQL Server.</p>
+<p>Replace with schema resources for database.  Supported databases; H2, HSQL, MariaDB, Postgres and SQL Server.</p>
 </li>
 </ol>
 </div>
@@ -697,7 +697,7 @@ public class LockingAndVersioningConfig {
 </td>
 <td class="content">
 This step is unnecessary if you are using Spring Boot as it will automatically enable Spring Versions JPA
-when you place <code>com.github.paulcwarren:spring-versions-jpa-boot-starter</code> on your application&#8217;s classpath and your application
+when you place <code>io.github.vsvyatski:spring-versions-jpa-boot-starter</code> on your application&#8217;s classpath and your application
 is annotated as a <code>@SpringBootApplication</code>.
 </td>
 </tr>
@@ -720,7 +720,7 @@ public class Application {
 
     @Configuration
     @EnableJpaRepositories(basePackages={"tests.versioning", "org.springframework.versions"})	// <b class="conum">(1)</b>
-    @EnableFilesystemStores(basePackages = "tests.versioning")
+    @EnableFileSystemStores(basePackages = "tests.versioning")
     public static class ApplicationConfiguration {
     }
 }</code></pre>
@@ -752,12 +752,13 @@ Entities and associated Spring Content Resources.</p>
 <h3 id="_optimistic_locking">3.2. Optimistic Locking</h3>
 <div class="paragraph">
 <p>Once configured (see Configuring Spring Versions JPA) optimistic locking semantics are automatically extended to Spring
-Content Resource&#8217;s associated with <a href="https://docs.oracle.com/javaee/7/tutorial/persistence-locking001.htm">@Version</a>ed
+Content Resource&#8217;s associated with
+<a href="https://jakarta.ee/specifications/persistence/3.2/jakarta-persistence-spec-3.2.html#locking-optimistic">@Version</a>ed
 Spring Data Entities.</p>
 </div>
 <div class="paragraph">
 <p>As a result any <code>ContentStore</code> operation that is attempted on an out-of-date Entity, that with an out-of-date @Version
-value, will throw <code>javax.persistence.OptimisticLockException</code>.</p>
+value, will throw <code>jakarta.persistence.OptimisticLockException</code>.</p>
 </div>
 <div class="paragraph">
 <p>In addition, any <code>ContentStore</code> operation on an up-to-date Entity&#8217;s content will cause the @Version value to be
@@ -944,7 +945,7 @@ Entity class that is the subject of <code>LockingAndVersioningRepository</code>:
     private Long id;
 
     @Version
-    private Long vstamp;
+    private Long vStamp;
 
     @ContentId
     private UUID contentId;
@@ -1135,8 +1136,8 @@ Not Allowed</code>.</p>
 </div>
 <div id="footer">
 <div id="footer-text">
-Version 3.0.17-SNAPSHOT<br>
-Last updated 2025-06-04 04:14:06 UTC
+Version 4.1.0-SNAPSHOT<br>
+Last updated 2026-12-02 00:35:09 +0300
 </div>
 </div>
 </body>

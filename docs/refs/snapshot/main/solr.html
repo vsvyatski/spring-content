@@ -448,8 +448,8 @@ body.book #toc,body.book #preamble,body.book h1.sect0,body.book .sect1>h2{page-b
 <div class="listingblock">
 <div class="content">
 <pre class="highlight"><code class="language-xml" data-lang="xml">&lt;dependency&gt;
-    &lt;groupId&gt;com.github.paulcwarren&lt;/groupId&gt;
-    &lt;artifactId&gt;spring-content-solra&lt;/artifactId&gt;
+    &lt;groupId&gt;io.github.vsvyatski&lt;/groupId&gt;
+    &lt;artifactId&gt;spring-content-solr&lt;/artifactId&gt;
 &lt;/dependency&gt;</code></pre>
 </div>
 </div>
@@ -459,7 +459,7 @@ body.book #toc,body.book #preamble,body.book h1.sect0,body.book .sect1>h2{page-b
 <div class="listingblock">
 <div class="content">
 <pre class="highlight"><code class="language-xml" data-lang="xml">&lt;dependency&gt;
-    &lt;groupId&gt;com.github.paulcwarren&lt;/groupId&gt;
+    &lt;groupId&gt;io.github.vsvyatski&lt;/groupId&gt;
     &lt;artifactId&gt;spring-content-bom&lt;/artifactId&gt;
     &lt;version&gt;${spring-content-version}&lt;/version&gt;
     &lt;type&gt;pom&lt;/type&gt;
@@ -485,7 +485,7 @@ body.book #toc,body.book #preamble,body.book h1.sect0,body.book .sect1>h2{page-b
 cluster that you wish to use for indexing.</p>
 </div>
 <div class="paragraph">
-<p>Solr is therefore enabled with following depedencies:</p>
+<p>Solr is therefore enabled with following dependencies:</p>
 </div>
 <div class="exampleblock">
 <div class="content">
@@ -494,12 +494,8 @@ cluster that you wish to use for indexing.</p>
 <pre class="highlight"><code class="language-xml" data-lang="xml">	&lt;dependency&gt;
 		&lt;groupId&gt;org.apache.solr&lt;/groupId&gt;
 		&lt;artifactId&gt;solr-solrj&lt;/artifactId&gt;
-		&lt;version&gt;7.2.1&lt;/version&gt;                <b class="conum">(1)</b>
+		&lt;version&gt;10.1.0&lt;/version&gt;			&lt;!--<b class="conum">(1)</b>--&gt;
 		&lt;exclusions&gt;
-			&lt;exclusion&gt;
-				&lt;groupId&gt;org.codehaus.woodstox&lt;/groupId&gt;
-				&lt;artifactId&gt;wstx-asl&lt;/artifactId&gt;
-			&lt;/exclusion&gt;
 			&lt;exclusion&gt;
 				&lt;artifactId&gt;log4j&lt;/artifactId&gt;
 				&lt;groupId&gt;log4j&lt;/groupId&gt;
@@ -528,7 +524,7 @@ version must be compatible with this.</p>
 <div class="content">
 <pre class="highlight"><code class="language-java" data-lang="java">@Configuration
 @EnableFullTextSolrIndexing                 <b class="conum">(1)</b>
-@EnableFilesystemStores                     <b class="conum">(2)</b>
+@EnableFileSystemStores                     <b class="conum">(2)</b>
 public static class ApplicationConfig {
 
     @Bean                                   <b class="conum">(3)</b>
@@ -616,7 +612,8 @@ or for efficiently populating search results (removing the need to perform addit
 primary domain model).</p>
 </div>
 <div class="paragraph">
-<p>Add a bean that implements <code>AttributeProvider</code> to your application&#8217;s configuration:</p>
+<p>Add a bean that implements <code>org.springframework.content.commons.search.AttributeProvider</code> to your application&#8217;s
+configuration:</p>
 </div>
 <div class="exampleblock">
 <div class="content">
@@ -645,8 +642,8 @@ primary domain model).</p>
 you would like to be indexed.</p>
 </div>
 <div class="paragraph">
-<p>To customize the query that gets executed when a Store&#8217;s Searchable method is invoked add a <code>FilterQueryProvider</code> bean to your
-application&#8217;s configuration:</p>
+<p>To customize the query that gets executed when a Store&#8217;s Searchable method is invoked add a
+<code>org.springframework.content.commons.search.FilterQueryProvider</code> bean to your application&#8217;s configuration:</p>
 </div>
 <div class="exampleblock">
 <div class="content">
@@ -654,14 +651,7 @@ application&#8217;s configuration:</p>
 <div class="content">
 <pre class="highlight"><code class="language-java" data-lang="java">    @Bean
     public FilterQueryProvider fqProvider() {
-        return new FilterQueryProvider() {
-
-            @Override
-            public String[] filterQueries(Class&lt;?&gt; entity) {
-
-                return new String[] {"author:foo@bar.com"};
-            }
-        };
+        return entity -&gt; Map.of("author", "foo@bar.com");
     }</code></pre>
 </div>
 </div>
@@ -748,7 +738,7 @@ that highlighters usually analyze the stored field value so you may have to ensu
 </div>
 <div id="footer">
 <div id="footer-text">
-Last updated 2025-06-04 04:14:06 UTC
+Last updated 2026-12-02 00:35:09 +0300
 </div>
 </div>
 </body>

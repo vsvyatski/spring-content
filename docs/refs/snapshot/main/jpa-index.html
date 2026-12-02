@@ -440,8 +440,8 @@ body.book #toc,body.book #preamble,body.book h1.sect0,body.book .sect1>h2{page-b
 <h1>Spring Content JPA - Reference Documentation</h1>
 <div class="details">
 <span id="author" class="author">Paul Warren, Peter Blum, Jeff Pak</span><br>
-<span id="revnumber">version 3.0.17-SNAPSHOT,</span>
-<span id="revdate">2025-06-04</span>
+<span id="revnumber">version 4.1.0-SNAPSHOT,</span>
+<span id="revdate">2026-12-02</span>
 </div>
 </div>
 <div id="content">
@@ -511,10 +511,10 @@ Copies of this document may be made for your own use and for distribution to oth
 <div class="ulist">
 <ul>
 <li>
-<p>Version control - <a href="http://github.com/paulcwarren/spring-content/" class="bare">http://github.com/paulcwarren/spring-content/</a></p>
+<p>Version control - <a href="https://github.com/vsvyatski/spring-content" class="bare">https://github.com/vsvyatski/spring-content</a></p>
 </li>
 <li>
-<p>Bugtracker - <a href="http://github.com/paulcwarren/spring-content/issues" class="bare">http://github.com/paulcwarren/spring-content/issues</a></p>
+<p>Bugtracker - <a href="https://github.com/vsvyatski/spring-content/issues" class="bare">https://github.com/vsvyatski/spring-content/issues</a></p>
 </li>
 <li>
 <p>Release repository - <a href="https://repo1.maven.org/maven2/" class="bare">https://repo1.maven.org/maven2/</a></p>
@@ -590,7 +590,7 @@ Spring Data entities.</p>
 <div class="paragraph">
 <p><code>AssociativeStore</code> extends from <code>Store</code> allowing Spring Resource&#8217;s to be associated with JPA Entities.</p>
 </div>
-<div id="content-repositories.associativestore" class="exampleblock">
+<div id="content-repositories.associativeStore" class="exampleblock">
 <div class="title">Example 2. AssociativeStore interface</div>
 <div class="content">
 <div class="listingblock">
@@ -659,25 +659,25 @@ public class Application {
 	}
 
 	@Bean
-	public CommandLineRunner demo(UserRespository repo, PictureStore store) {
+	public CommandLineRunner demo(UserRepository repo, PictureStore store) {
 		return (args) -&gt; {
 			// create a new user
-			User jbauer = new User("jbauer");
+			User jBauer = new User("JBauer");
 
 			// store a picture
 			WritableResource r = (WritableResource)store.getResource("/some/picture.jpeg");
 
-			try (InputStream is = new FileInputStream("/tmp/jbauer.jpg")) {
+			try (InputStream is = new FileInputStream("/tmp/JBauer.jpg")) {
 				try (OutputStream os = ((WritableResource)r).getOutputStream()) {
 					IOUtils.copyLarge(is, os);
 				}
 			}
 
 			// associate the Resource with the Entity
-			store.associate(jbauer, PropertyPath.from("profilePicture"), "/some/picture.jpeg");
+			store.associate(jBauer, PropertyPath.from("profilePicture"), "/some/picture.jpeg");
 
 			// save the user
-			repository.save(jbauer);
+			repository.save(jBauer);
 		};
 	}
 }</code></pre>
@@ -692,7 +692,7 @@ public class Application {
 <div class="paragraph">
 <p><code>ContentStore</code> extends AssociativeStore and provides a more convenient API for managing associated content based on java <code>Stream</code>, rather than <code>Resource</code>.</p>
 </div>
-<div id="content-repositories.contentstore" class="exampleblock">
+<div id="content-repositories.contentStore" class="exampleblock">
 <div class="title">Example 4. ContentStore interface</div>
 <div class="content">
 <div class="listingblock">
@@ -760,13 +760,13 @@ public class Application {
 	public CommandLineRunner demo(UserRepository repository, ProfilePictureStore store) {
 		return (args) -&gt; {
 			// create a new user
-			User jbauer = new User("jbauer");
+			User jBauer = new User("JBauer");
 
 			// store profile picture
-			store.setContent(jbauer, PropertyPath.from("profilePicture"), new FileInputStream("/tmp/jbauer.jpg"));
+			store.setContent(jBauer, PropertyPath.from("profilePicture"), new FileInputStream("/tmp/JBauer.jpg"));
 
 			// save the user
-			repository.save(jbauer);
+			repository.save(jBauer);
 		};
 	}
 }</code></pre>
@@ -781,7 +781,7 @@ public class Application {
 <p><code>ReactiveContentStore</code> is an experimental Store that provides a reactive API for managing associated content based on
 Mono and Flux reactive API.</p>
 </div>
-<div id="content-repositories.reactivecontentstore" class="exampleblock">
+<div id="content-repositories.reactiveContentStore" class="exampleblock">
 <div class="title">Example 6. ReactiveContentStore interface</div>
 <div class="content">
 <div class="listingblock">
@@ -849,18 +849,18 @@ public class Application {
     public CommandLineRunner demo(UserRepository repository, ProfilePictureStore store) {
         return (args) -&gt; {
             // create a new user
-            User jbauer = new User("jbauer");
+            User jBauer = new User("JBauer");
 
             // store profile picture
-            FileInputStream fis = new FileInputStream("/tmp/jbauer.jpg");
+            FileInputStream fis = new FileInputStream("/tmp/JBauer.jpg");
             int len = fis.available();
             ByteBuffer byteBuffer = ByteBuffer.allocate(len);
             Channels.newChannel(fis).read(byteBuffer);
 
-            store.setContent(jbauer, PropertyPath.from("profilePicture"), len, Flux.just(byteBuffer)))
-                .doOnSuccess(updatedJbauer -&gt; {
+            store.setContent(jBauer, PropertyPath.from("profilePicture"), len, Flux.just(byteBuffer)))
+                .doOnSuccess(updatedJBauer -&gt; {
                     // save the user
-                    repository.save(updatedJbauer).block(Duration.ofSeconds(10));
+                    repository.save(updatedJBauer).block(Duration.ofSeconds(10));
                 }).block(Duration.ofSeconds(10));
         };
     }
@@ -876,12 +876,12 @@ public class Application {
 <div class="sect2">
 <h3 id="_content_properties">1.4. Content Properties</h3>
 <div class="paragraph">
-<p>As we can see above content is "associated" by adding additional metadata about the content to the Entity.  This additional metadata is annotated with Spring Content annotations.  There are several.  The only mandatory annotation is <code>@ContentId</code>.  Other optional annotations include <code>@ContentLength</code>, <code>@MimeType</code> and <code>@OriginalFileName</code>.  These may be added to your entities when you need to capture this additional infomation about your associated content.</p>
+<p>As we can see above content is "associated" by adding additional metadata about the content to the Entity.  This additional metadata is annotated with Spring Content annotations.  There are several.  The only mandatory annotation is <code>@ContentId</code>.  Other optional annotations include <code>@ContentLength</code>, <code>@MimeType</code> and <code>@OriginalFileName</code>.  These may be added to your entities when you need to capture this additional information about your associated content.</p>
 </div>
 <div class="paragraph">
 <p>When adding these optional annotations it is highly recommended that you correlate the field&#8217;s name creating a "content property".  This allows for multiple pieces of content to be associated with the same entity, as shown in the following example.  When associating a single piece of content this is not necessary but still recommended.</p>
 </div>
-<div id="content-repositories.contentproperty" class="exampleblock">
+<div id="content-repositories.contentProperty" class="exampleblock">
 <div class="title">Example 8. Content Property</div>
 <div class="content">
 <div class="listingblock">
@@ -949,7 +949,7 @@ store.setContent(user, PropertyPath.from("avatar"), avatarStream);</code></pre>
 <div class="paragraph">
 <p>If desired content properties can also be nested, as the following JPA example shows:</p>
 </div>
-<div id="content-repositories.nestedcontentproperty" class="exampleblock">
+<div id="content-repositories.nestedContentProperty" class="exampleblock">
 <div class="title">Example 9. Nested Content Properties</div>
 <div class="content">
 <div class="listingblock">
@@ -1224,8 +1224,8 @@ declare an instance of your annotated bean in your ApplicationContext.</p>
 public class ContentStoreConfiguration {
 
 	@Bean
-	ExampeAnnotatedEventHandler exampleEventHandler() {
-		return new ExampeAnnotatedEventHandler();
+	ExampleAnnotatedEventHandler exampleEventHandler() {
+		return new ExampleAnnotatedEventHandler();
 	}
 }</code></pre>
 </div>
@@ -1441,7 +1441,7 @@ public class SomeClass {
 		InputStream content = contentStore.getContent(sopDocument);
 		...
 
-		List&lt;SopDocument&gt; docs = doc.findAllByContentId(contentStore.findKeyword("interesting"));
+		List&lt;SopDocument&gt; docs = doc.findAllByContentId(contentStore.search("interesting"));
 		...
 
 	}
@@ -1474,7 +1474,7 @@ public class SomeClass {
 <div class="listingblock">
 <div class="content">
 <pre class="highlight"><code class="language-xml" data-lang="xml">&lt;dependency&gt;
-    &lt;groupId&gt;com.github.paulcwarren&lt;/groupId&gt;
+    &lt;groupId&gt;io.github.vsvyatski&lt;/groupId&gt;
     &lt;artifactId&gt;spring-content-jpa&lt;/artifactId&gt;
 &lt;/dependency&gt;</code></pre>
 </div>
@@ -1485,7 +1485,7 @@ public class SomeClass {
 <div class="listingblock">
 <div class="content">
 <pre class="highlight"><code class="language-xml" data-lang="xml">&lt;dependency&gt;
-    &lt;groupId&gt;com.github.paulcwarren&lt;/groupId&gt;
+    &lt;groupId&gt;io.github.vsvyatski&lt;/groupId&gt;
     &lt;artifactId&gt;spring-content-bom&lt;/artifactId&gt;
     &lt;version&gt;${spring-content-version}&lt;/version&gt;
     &lt;type&gt;pom&lt;/type&gt;
@@ -1564,11 +1564,24 @@ public static class ApplicationConfig {
 <p>This configuration class sets up an embedded HSQL database.  The first three beans are standard for any spring JPA application; <code>dataSource</code>, <code>entityManageFactory</code> and <code>transactionManager</code>.</p>
 </div>
 <div class="paragraph">
-<p>The last bean prepares the database to be able to store content by creating database schema.  Replace the <code>dropRepositoryTables</code> and <code>createRepositoryTables</code> resources with the appropriate ones for your database (<code>h2</code>, <code>hsqldb</code>, <code>mysql</code>, <code>oracle</code>, <code>postgresql</code>, <code>sqlserver</code>).  Creating this bean manually is only requires when using <code>spring-content-jpa</code> directly.  The spring-content-jpa boot starter will create this bean if not present.</p>
+<p>The last bean prepares the database to be able to store content by creating database schema.  Replace the <code>dropRepositoryTables</code> and <code>createRepositoryTables</code> resources with the appropriate ones for your database (<code>h2</code>, <code>hsqldb</code>, <code>mariadb</code>, <code>postgresql</code>, <code>sqlserver</code>).  Creating this bean manually is only requires when using <code>spring-content-jpa</code> directly.  The spring-content-jpa boot starter will create this bean if not present.</p>
 </div>
 <div class="paragraph">
 <p>We activate Spring Data JPA repositories using the <code>@EnableJpaRepositories</code> annotation.  We activate Spring Content JPA
 stores using <code>@EnableJpaStores</code> (also only required when not using the boot starter) and enable transaction management with the <code>@EnableTransactionManagement</code> annotation.</p>
+</div>
+<div class="sect3">
+<h4 id="_content_table">2.2.1. Content table</h4>
+<div class="paragraph">
+<p>Binary content rows are stored in a single JDBC table named <code>SPRING_CONTENT_BLOBS</code>
+(<code>org.springframework.content.jpa.JpaContentBlob#TABLE_NAME</code> in Java).  The bundled <code>schema-*.sql</code> scripts create this
+table; column types for <code>content</code> differ by database (for example <code>oid</code> on Postgres).</p>
+</div>
+<div class="paragraph">
+<p>Upgrading from older releases that used a table named <code>BLOBS</code>: stop the application, rename the existing table to
+<code>SPRING_CONTENT_BLOBS</code> (for example <code>ALTER TABLE BLOBS RENAME TO SPRING_CONTENT_BLOBS</code> on Postgres), then deploy.  The
+shipped <code>schema-drop-*.sql</code> scripts drop only <code>SPRING_CONTENT_BLOBS</code>; they do not remove a legacy <code>BLOBS</code> table.</p>
+</div>
 </div>
 </div>
 <div class="sect2">
@@ -1596,26 +1609,17 @@ stores using <code>@EnableJpaStores</code> (also only required when not using th
 the entire BLOB into memory.  In order to do this the following database-specific implementation are used.</p>
 </div>
 <div class="sect4">
-<h5 id="_mysql">MySQL</h5>
+<h5 id="_mariadb">MariaDB</h5>
 <div class="paragraph">
-<p>Despite the JDBC API that returns <code>InputStream</code>'s for streaming BLOBs.  By default the MySQL JConnector JDBC Driver
-will load the entire BLOB into the memory-space of the JVM running the JDBC client.  This risks <code>OutOfMemoryException</code>'s
-being thrown, the likelihood of which increase as the size of the BLOBs being stored increase.</p>
-</div>
-<div class="paragraph">
-<p>However, a feature called "locator emulation" switches the implementation that is used for the getBlob() JDBC API to one
-that actually does stream the content properly (i.e. in reasonable size chunks) through the memory-space of the JVM.</p>
-</div>
-<div class="paragraph">
-<p>Spring Content JPA is designed to be used with this feature and therefore you must add the property
-<code>emulateLocators=true</code> to your <a href="https://dev.mysql.com/doc/connector-j/8.0/en/connector-j-reference-implementation-notes.html">JDBC Connection string URL</a></p>
+<p>MariaDB uses the same BLOB streaming approach as the former MySQL support: <code>MariaDbBlobResource</code> loads content with a
+plain JDBC query.  Use the MariaDB JDBC driver and InnoDB tables as shown in <code>schema-mariadb.sql</code>.</p>
 </div>
 </div>
 </div>
 <div class="sect3">
 <h4 id="_postgresql">2.3.3. Postgresql</h4>
 <div class="paragraph">
-<p>The Postgresql implementation uses the OID field type and the Large Object API.  Whilst this provides properly chuncked
+<p>The Postgresql implementation uses the OID field type and the Large Object API.  Whilst this provides properly chunked
 streams it does come with a significant performance disadvantage over bytea fields.</p>
 </div>
 <div class="paragraph">
@@ -1629,16 +1633,6 @@ therefore the transaction must be handled by the consumer.</p>
 <div class="paragraph">
 <p>The SQL Server implementation uses <a href="https://docs.microsoft.com/en-us/sql/connect/jdbc/using-adaptive-buffering?view=sql-server-2017#setting-adaptive-buffering">adaptive buffering</a>
 to serve BLOBs in a memory efficient way.</p>
-</div>
-</div>
-<div class="sect3">
-<h4 id="_oracle">2.3.5. Oracle</h4>
-<div class="paragraph">
-<p>The oracle implementation relies on the ability of the Oracle JDBC driver to perform chunked operations on the
-streams. This functionality has been tested against the com.oracle.database.jdbc ojdbc instance at version 12.2.0.1,
-where the default prefetch size is 4000 bytes. Whilst the driver supports the ability to modify this prefetch size
-for tuning performance, there currently is no way to over-ride this setting via the spring-content API, so the default
-of whatever driver version is in use will apply.</p>
 </div>
 </div>
 </div>
@@ -1695,15 +1689,11 @@ of whatever driver version is in use will apply.</p>
 <div class="content">
 <div class="listingblock">
 <div class="content">
-<pre class="highlight"><code class="language-java" data-lang="java">	&lt;dependency&gt;
+<pre class="highlight"><code class="language-xml" data-lang="xml">	&lt;dependency&gt;
 		&lt;groupId&gt;org.apache.solr&lt;/groupId&gt;
 		&lt;artifactId&gt;solr-solrj&lt;/artifactId&gt;
-		&lt;version&gt;5.5.3&lt;/version&gt;			<b class="conum">(1)</b>
+		&lt;version&gt;10.1.0&lt;/version&gt;			&lt;!--<b class="conum">(1)</b>--&gt;
 		&lt;exclusions&gt;
-			&lt;exclusion&gt;
-				&lt;groupId&gt;org.codehaus.woodstox&lt;/groupId&gt;
-				&lt;artifactId&gt;wstx-asl&lt;/artifactId&gt;
-			&lt;/exclusion&gt;
 			&lt;exclusion&gt;
 				&lt;artifactId&gt;log4j&lt;/artifactId&gt;
 				&lt;groupId&gt;log4j&lt;/groupId&gt;
@@ -1775,8 +1765,8 @@ of whatever driver version is in use will apply.</p>
 </div>
 <div id="footer">
 <div id="footer-text">
-Version 3.0.17-SNAPSHOT<br>
-Last updated 2025-06-04 04:14:06 UTC
+Version 4.1.0-SNAPSHOT<br>
+Last updated 2026-12-02 00:41:42 +0300
 </div>
 </div>
 </body>

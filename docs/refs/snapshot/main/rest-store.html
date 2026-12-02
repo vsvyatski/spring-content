@@ -453,22 +453,22 @@ body.book #toc,body.book #preamble,body.book h1.sect0,body.book .sect1>h2{page-b
 <div class="ulist">
 <ul>
 <li>
-<p><a href="https://github.com/paulcwarren/spring-content/spring-content-fs">Spring Content Filesystem</a></p>
+<p><a href="https://github.com/vsvyatski/spring-content/tree/main/spring-content-fs">Spring Content File System</a></p>
 </li>
 <li>
-<p><a href="https://github.com/paulcwarren/spring-content/spring-content-s3">Spring Content S3</a></p>
+<p><a href="https://github.com/vsvyatski/spring-content/tree/main/spring-content-s3">Spring Content S3</a></p>
 </li>
 <li>
-<p><a href="https://github.com/paulcwarren/spring-content/spring-content-mongo">Spring Content Mongo</a></p>
+<p><a href="https://github.com/vsvyatski/spring-content/tree/main/spring-content-mongo">Spring Content Mongo</a></p>
 </li>
 <li>
-<p><a href="https://github.com/paulcwarren/spring-content/spring-content-jpa">Spring Content JPA</a></p>
+<p><a href="https://github.com/vsvyatski/spring-content/tree/main/spring-content-jpa">Spring Content JPA</a></p>
 </li>
 <li>
-<p><a href="https://github.com/paulcwarren/spring-content/spring-content-gcs">Spring Content GCS</a></p>
+<p><a href="https://github.com/vsvyatski/spring-content/tree/main/spring-content-gcs">Spring Content GCS</a></p>
 </li>
 <li>
-<p><a href="https://github.com/paulcwarren/spring-content/spring-content-azure-storage">Spring Content Azure Storage</a></p>
+<p><a href="https://github.com/vsvyatski/spring-content/tree/main/spring-content-azure-storage">Spring Content Azure Storage</a></p>
 </li>
 </ul>
 </div>
@@ -492,7 +492,7 @@ body.book #toc,body.book #preamble,body.book h1.sect0,body.book .sect1>h2{page-b
 <div class="listingblock">
 <div class="content">
 <pre class="highlight"><code class="language-xml" data-lang="xml">&lt;dependency&gt;
-    &lt;groupId&gt;com.github.paulcwarren&lt;/groupId&gt;
+    &lt;groupId&gt;io.github.vsvyatski&lt;/groupId&gt;
     &lt;artifactId&gt;spring-content-rest&lt;/artifactId&gt;
 &lt;/dependency&gt;</code></pre>
 </div>
@@ -503,7 +503,7 @@ body.book #toc,body.book #preamble,body.book h1.sect0,body.book .sect1>h2{page-b
 <div class="listingblock">
 <div class="content">
 <pre class="highlight"><code class="language-xml" data-lang="xml">&lt;dependency&gt;
-    &lt;groupId&gt;com.github.paulcwarren&lt;/groupId&gt;
+    &lt;groupId&gt;io.github.vsvyatski&lt;/groupId&gt;
     &lt;artifactId&gt;spring-content-bom&lt;/artifactId&gt;
     &lt;version&gt;${spring-content-version}&lt;/version&gt;
     &lt;type&gt;pom&lt;/type&gt;
@@ -526,7 +526,7 @@ body.book #toc,body.book #preamble,body.book h1.sect0,body.book .sect1>h2{page-b
 <div class="content">
 <pre class="highlight"><code class="language-java" data-lang="java">dependencies {
     ...
-    compile("com.github.paulcwarren:spring-content-rest-boot-starter:${version}")
+    implementation("io.github.vsvyatski:spring-content-rest-boot-starter:${version}")
 	...
 }</code></pre>
 </div>
@@ -541,7 +541,7 @@ body.book #toc,body.book #preamble,body.book h1.sect0,body.book .sect1>h2{page-b
 <pre class="highlight"><code class="language-java" data-lang="java"> &lt;dependencies&gt;
 	...
     &lt;dependency&gt;
-      &lt;groupId&gt;com.github.paulcwarren&lt;/groupId&gt;
+      &lt;groupId&gt;io.github.vsvyatski&lt;/groupId&gt;
       &lt;artifactId&gt;spring-content-rest-boot-starter&lt;/artifactId&gt;
       &lt;version&gt;${version}&lt;/version&gt;
     &lt;/dependency&gt;
@@ -568,7 +568,7 @@ body.book #toc,body.book #preamble,body.book h1.sect0,body.book .sect1>h2{page-b
 <div class="content">
 <pre class="highlight"><code class="language-java" data-lang="java">dependencies {
     ...
-    compile("com.github.paulcwarren:spring-content-rest:${version}")
+    implementation("io.github.vsvyatski:spring-content-rest:${version}")
 	...
 }</code></pre>
 </div>
@@ -590,7 +590,7 @@ body.book #toc,body.book #preamble,body.book h1.sect0,body.book .sect1>h2{page-b
 <pre class="highlight"><code class="language-java" data-lang="java"> &lt;dependencies&gt;
 	...
     &lt;dependency&gt;
-      &lt;groupId&gt;com.github.paulcwarren&lt;/groupId&gt;
+      &lt;groupId&gt;io.github.vsvyatski&lt;/groupId&gt;
       &lt;artifactId&gt;spring-content-rest&lt;/artifactId&gt;
       &lt;version&gt;${version}&lt;/version&gt;
     &lt;/dependency&gt;
@@ -615,7 +615,8 @@ body.book #toc,body.book #preamble,body.book h1.sect0,body.book .sect1>h2{page-b
 <div class="title">Important</div>
 </td>
 <td class="content">
-This step is unnecessary if you are using Spring Boot’s auto-configuration. Spring Boot will automatically enable Spring Content REST when you include <code>com.github.paulcwarren:spring-content-rest-boot-starter</code> and your app is flagged as a <code>@SpringBootApplication</code>.
+This step is unnecessary if you are using Spring Boot’s auto-configuration. Spring Boot will automatically enable Spring Content REST when you include <code>io.github.vsvyatski:spring-content-rest-boot-starter</code> on your application&#8217;s classpath and your app is
+flagged as a <code>@SpringBootApplication</code>.
 </td>
 </tr>
 </table>
@@ -689,7 +690,7 @@ the Resource <code>/comedy/monty_pythons_flying_circus.mp4</code>.</p>
   	@MimeType
   	private String contentType;
 
-    @OiginalFileName
+    @OriginalFileName
     private String contentName;
   }
 
@@ -738,7 +739,7 @@ and is re-used on subsequent GET request responses</p>
 </li>
 <li>
 <p><code>@OriginalFileName</code>; captures the filename sent by POST/PUT requests,
-if available, and is re-used to set the content dispostion attachment filename
+if available, and is re-used to set the content disposition attachment filename
 on subsequent GET requests</p>
 </li>
 </ul>
@@ -765,7 +766,7 @@ public class Dvd {
 	private @ContentLength Long videoLen;
 	private @MimeType String videoType;
 
-	// Content property 'image' storing the Dvd's image
+	// Content property 'image' storing the DVD image
 	private @ContentId UUID imageId;
 	private @ContentLength Long imageLen;
 	private @MimeType String imageType;
@@ -1014,7 +1015,7 @@ Resources links for both into the HAL responses created by Spring Data REST.</p>
 <h2 id="_the_store_resource">The Store Resource</h2>
 <div class="sectionbody">
 <div class="paragraph">
-<p>Spring Content REST exports Store Resources to <code>/{store}/**</code>.  The resource path and linkrel can be customized using the
+<p>Spring Content REST exports Store Resources to <code>/{store}/**</code>.  The resource path and linkRel can be customized using the
 <code>@StoreRestResource</code> annotation on the Store interface.</p>
 </div>
 <div class="sect2">
@@ -1077,7 +1078,7 @@ to all shortcut requests, forcing full qualified requests only.  Note, this is l
 in future versions of Spring Content REST.</p>
 </div>
 <div class="paragraph">
-<p>With Spring Boot 1.2 and later, you can customize the exclusions or disable shortcut requests entirely by
+<p>With Spring Boot, you can customize the exclusions or disable shortcut requests entirely by
 setting either of the following properties in application.properties:</p>
 </div>
 <div class="exampleblock">
@@ -1185,7 +1186,7 @@ Allowed</code>.</p>
 </div>
 <div id="footer">
 <div id="footer-text">
-Last updated 2025-06-04 04:14:06 UTC
+Last updated 2026-12-02 00:35:09 +0300
 </div>
 </div>
 </body>

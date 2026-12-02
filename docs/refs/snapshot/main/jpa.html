@@ -448,7 +448,7 @@ body.book #toc,body.book #preamble,body.book h1.sect0,body.book .sect1>h2{page-b
 <div class="listingblock">
 <div class="content">
 <pre class="highlight"><code class="language-xml" data-lang="xml">&lt;dependency&gt;
-    &lt;groupId&gt;com.github.paulcwarren&lt;/groupId&gt;
+    &lt;groupId&gt;io.github.vsvyatski&lt;/groupId&gt;
     &lt;artifactId&gt;spring-content-jpa&lt;/artifactId&gt;
 &lt;/dependency&gt;</code></pre>
 </div>
@@ -459,7 +459,7 @@ body.book #toc,body.book #preamble,body.book h1.sect0,body.book .sect1>h2{page-b
 <div class="listingblock">
 <div class="content">
 <pre class="highlight"><code class="language-xml" data-lang="xml">&lt;dependency&gt;
-    &lt;groupId&gt;com.github.paulcwarren&lt;/groupId&gt;
+    &lt;groupId&gt;io.github.vsvyatski&lt;/groupId&gt;
     &lt;artifactId&gt;spring-content-bom&lt;/artifactId&gt;
     &lt;version&gt;${spring-content-version}&lt;/version&gt;
     &lt;type&gt;pom&lt;/type&gt;
@@ -540,11 +540,24 @@ public static class ApplicationConfig {
 <p>This configuration class sets up an embedded HSQL database.  The first three beans are standard for any spring JPA application; <code>dataSource</code>, <code>entityManageFactory</code> and <code>transactionManager</code>.</p>
 </div>
 <div class="paragraph">
-<p>The last bean prepares the database to be able to store content by creating database schema.  Replace the <code>dropRepositoryTables</code> and <code>createRepositoryTables</code> resources with the appropriate ones for your database (<code>h2</code>, <code>hsqldb</code>, <code>mysql</code>, <code>oracle</code>, <code>postgresql</code>, <code>sqlserver</code>).  Creating this bean manually is only requires when using <code>spring-content-jpa</code> directly.  The spring-content-jpa boot starter will create this bean if not present.</p>
+<p>The last bean prepares the database to be able to store content by creating database schema.  Replace the <code>dropRepositoryTables</code> and <code>createRepositoryTables</code> resources with the appropriate ones for your database (<code>h2</code>, <code>hsqldb</code>, <code>mariadb</code>, <code>postgresql</code>, <code>sqlserver</code>).  Creating this bean manually is only requires when using <code>spring-content-jpa</code> directly.  The spring-content-jpa boot starter will create this bean if not present.</p>
 </div>
 <div class="paragraph">
 <p>We activate Spring Data JPA repositories using the <code>@EnableJpaRepositories</code> annotation.  We activate Spring Content JPA
 stores using <code>@EnableJpaStores</code> (also only required when not using the boot starter) and enable transaction management with the <code>@EnableTransactionManagement</code> annotation.</p>
+</div>
+<div class="sect2">
+<h3 id="_content_table">Content table</h3>
+<div class="paragraph">
+<p>Binary content rows are stored in a single JDBC table named <code>SPRING_CONTENT_BLOBS</code>
+(<code>org.springframework.content.jpa.JpaContentBlob#TABLE_NAME</code> in Java).  The bundled <code>schema-*.sql</code> scripts create this
+table; column types for <code>content</code> differ by database (for example <code>oid</code> on Postgres).</p>
+</div>
+<div class="paragraph">
+<p>Upgrading from older releases that used a table named <code>BLOBS</code>: stop the application, rename the existing table to
+<code>SPRING_CONTENT_BLOBS</code> (for example <code>ALTER TABLE BLOBS RENAME TO SPRING_CONTENT_BLOBS</code> on Postgres), then deploy.  The
+shipped <code>schema-drop-*.sql</code> scripts drop only <code>SPRING_CONTENT_BLOBS</code>; they do not remove a legacy <code>BLOBS</code> table.</p>
+</div>
 </div>
 </div>
 </div>
@@ -574,26 +587,17 @@ stores using <code>@EnableJpaStores</code> (also only required when not using th
 the entire BLOB into memory.  In order to do this the following database-specific implementation are used.</p>
 </div>
 <div class="sect3">
-<h4 id="_mysql">MySQL</h4>
+<h4 id="_mariadb">MariaDB</h4>
 <div class="paragraph">
-<p>Despite the JDBC API that returns <code>InputStream</code>'s for streaming BLOBs.  By default the MySQL JConnector JDBC Driver
-will load the entire BLOB into the memory-space of the JVM running the JDBC client.  This risks <code>OutOfMemoryException</code>'s
-being thrown, the likelihood of which increase as the size of the BLOBs being stored increase.</p>
-</div>
-<div class="paragraph">
-<p>However, a feature called "locator emulation" switches the implementation that is used for the getBlob() JDBC API to one
-that actually does stream the content properly (i.e. in reasonable size chunks) through the memory-space of the JVM.</p>
-</div>
-<div class="paragraph">
-<p>Spring Content JPA is designed to be used with this feature and therefore you must add the property
-<code>emulateLocators=true</code> to your <a href="https://dev.mysql.com/doc/connector-j/8.0/en/connector-j-reference-implementation-notes.html">JDBC Connection string URL</a></p>
+<p>MariaDB uses the same BLOB streaming approach as the former MySQL support: <code>MariaDbBlobResource</code> loads content with a
+plain JDBC query.  Use the MariaDB JDBC driver and InnoDB tables as shown in <code>schema-mariadb.sql</code>.</p>
 </div>
 </div>
 </div>
 <div class="sect2">
 <h3 id="_postgresql">Postgresql</h3>
 <div class="paragraph">
-<p>The Postgresql implementation uses the OID field type and the Large Object API.  Whilst this provides properly chuncked
+<p>The Postgresql implementation uses the OID field type and the Large Object API.  Whilst this provides properly chunked
 streams it does come with a significant performance disadvantage over bytea fields.</p>
 </div>
 <div class="paragraph">
@@ -607,16 +611,6 @@ therefore the transaction must be handled by the consumer.</p>
 <div class="paragraph">
 <p>The SQL Server implementation uses <a href="https://docs.microsoft.com/en-us/sql/connect/jdbc/using-adaptive-buffering?view=sql-server-2017#setting-adaptive-buffering">adaptive buffering</a>
 to serve BLOBs in a memory efficient way.</p>
-</div>
-</div>
-<div class="sect2">
-<h3 id="_oracle">Oracle</h3>
-<div class="paragraph">
-<p>The oracle implementation relies on the ability of the Oracle JDBC driver to perform chunked operations on the
-streams. This functionality has been tested against the com.oracle.database.jdbc ojdbc instance at version 12.2.0.1,
-where the default prefetch size is 4000 bytes. Whilst the driver supports the ability to modify this prefetch size
-for tuning performance, there currently is no way to over-ride this setting via the spring-content API, so the default
-of whatever driver version is in use will apply.</p>
 </div>
 </div>
 </div>
@@ -659,7 +653,7 @@ of whatever driver version is in use will apply.</p>
 </div>
 <div id="footer">
 <div id="footer-text">
-Last updated 2025-06-04 04:14:06 UTC
+Last updated 2026-12-02 00:35:08 +0300
 </div>
 </div>
 </body>

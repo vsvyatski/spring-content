@@ -442,14 +442,10 @@ body.book #toc,body.book #preamble,body.book h1.sect0,body.book .sect1>h2{page-b
 <h2 id="_cache_control">Cache Control</h2>
 <div class="sectionbody">
 <div class="paragraph">
-<p>By using cache control headers effectively, we can instruct the
-browser to cache resources and avoid network hops. This decreases
-latency, and also the load on our applications.</p>
+<p>By using cache control headers effectively, we can instruct the browser to cache resources and avoid network hops. This decreases latency, and also the load on our applications.</p>
 </div>
 <div class="paragraph">
-<p>Spring Content REST allows us to control these headers by configuring
-a set of cache control rules applied, in the order they are defined,
-to all GET requests for content.</p>
+<p>Spring Content REST allows us to control these headers by configuring a set of cache control rules applied, in the order they are defined, to all GET requests for content.</p>
 </div>
 <div class="paragraph">
 <p>One, or more, rules can be configured as follows:</p>
@@ -467,9 +463,9 @@ class CustomContentRestMvcConfiguration {
        return new ContentRestConfigurer() {
            @Override
            public void configure(RestConfiguration config) {
-               config
-                   .cacheControl()
-                       .antMatcher("/testEntities/*", CacheControl.maxAge(Duration.ofSeconds(60)));
+               config.cacheControl().antMatcher(
+               "/uuidSingleContentEntities/*/content", CacheControl.maxAge(Duration.ofSeconds(60))
+               );
            }
        };
    }
@@ -483,7 +479,7 @@ class CustomContentRestMvcConfiguration {
 </div>
 <div id="footer">
 <div id="footer-text">
-Last updated 2025-06-04 04:14:06 UTC
+Last updated 2026-12-02 00:35:09 +0300
 </div>
 </div>
 </body>

@@ -447,12 +447,18 @@ body.book #toc,body.book #preamble,body.book h1.sect0,body.book .sect1>h2{page-b
 <div class="paragraph">
 <p>Using the <code>spring.content.rest.set-content-disposition=CreateNew</code> and <code>spring.content.rest.unset-content-disposition=Keep</code> properties this behavior can be changed to preserve the old content.  Please note that as far as Spring Content is concerned this old content is then orphaned from the application and must be managed out-of-band.  This behavior change is application-wide.</p>
 </div>
+<div class="paragraph">
+<p>When configuring <code>RestConfiguration</code> in Java, use <code>SetContentParams.ContentDisposition</code> and <code>UnsetContentParams.Disposition</code> from
+<code>spring-content-commons</code> (<code>org.springframework.content.commons.store</code>). The REST-local types
+<code>org.springframework.content.rest.config.SetContentDisposition</code> and <code>UnsetContentDisposition</code> were removed in favor of those
+commons enums. Property names and enum constant names are unchanged.</p>
+</div>
 </div>
 </div>
 </div>
 <div id="footer">
 <div id="footer-text">
-Last updated 2025-06-04 04:14:06 UTC
+Last updated 2026-12-02 00:44:31 +0300
 </div>
 </div>
 </body>

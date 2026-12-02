@@ -440,8 +440,8 @@ body.book #toc,body.book #preamble,body.book h1.sect0,body.book .sect1>h2{page-b
 <h1>Spring Content Encryption (beta) - Reference Documentation</h1>
 <div class="details">
 <span id="author" class="author">Paul Warren, Peter Blum, Jeff Pak</span><br>
-<span id="revnumber">version 3.0.17-SNAPSHOT,</span>
-<span id="revdate">2025-06-04</span>
+<span id="revnumber">version 4.1.0-SNAPSHOT,</span>
+<span id="revdate">2026-12-02</span>
 </div>
 </div>
 <div id="content">
@@ -503,10 +503,10 @@ Copies of this document may be made for your own use and for distribution to oth
 <div class="ulist">
 <ul>
 <li>
-<p>Version control - <a href="http://github.com/paulcwarren/spring-content/" class="bare">http://github.com/paulcwarren/spring-content/</a></p>
+<p>Version control - <a href="https://github.com/vsvyatski/spring-content" class="bare">https://github.com/vsvyatski/spring-content</a></p>
 </li>
 <li>
-<p>Bugtracker - <a href="http://github.com/paulcwarren/spring-content/issues" class="bare">http://github.com/paulcwarren/spring-content/issues</a></p>
+<p>Bugtracker - <a href="https://github.com/vsvyatski/spring-content/issues" class="bare">https://github.com/vsvyatski/spring-content/issues</a></p>
 </li>
 <li>
 <p>Release repository - <a href="https://repo1.maven.org/maven2/" class="bare">https://repo1.maven.org/maven2/</a></p>
@@ -582,7 +582,7 @@ Spring Data entities.</p>
 <div class="paragraph">
 <p><code>AssociativeStore</code> extends from <code>Store</code> allowing Spring Resource&#8217;s to be associated with JPA Entities.</p>
 </div>
-<div id="content-repositories.associativestore" class="exampleblock">
+<div id="content-repositories.associativeStore" class="exampleblock">
 <div class="title">Example 2. AssociativeStore interface</div>
 <div class="content">
 <div class="listingblock">
@@ -651,25 +651,25 @@ public class Application {
 	}
 
 	@Bean
-	public CommandLineRunner demo(UserRespository repo, PictureStore store) {
+	public CommandLineRunner demo(UserRepository repo, PictureStore store) {
 		return (args) -&gt; {
 			// create a new user
-			User jbauer = new User("jbauer");
+			User jBauer = new User("JBauer");
 
 			// store a picture
 			WritableResource r = (WritableResource)store.getResource("/some/picture.jpeg");
 
-			try (InputStream is = new FileInputStream("/tmp/jbauer.jpg")) {
+			try (InputStream is = new FileInputStream("/tmp/JBauer.jpg")) {
 				try (OutputStream os = ((WritableResource)r).getOutputStream()) {
 					IOUtils.copyLarge(is, os);
 				}
 			}
 
 			// associate the Resource with the Entity
-			store.associate(jbauer, PropertyPath.from("profilePicture"), "/some/picture.jpeg");
+			store.associate(jBauer, PropertyPath.from("profilePicture"), "/some/picture.jpeg");
 
 			// save the user
-			repository.save(jbauer);
+			repository.save(jBauer);
 		};
 	}
 }</code></pre>
@@ -684,7 +684,7 @@ public class Application {
 <div class="paragraph">
 <p><code>ContentStore</code> extends AssociativeStore and provides a more convenient API for managing associated content based on java <code>Stream</code>, rather than <code>Resource</code>.</p>
 </div>
-<div id="content-repositories.contentstore" class="exampleblock">
+<div id="content-repositories.contentStore" class="exampleblock">
 <div class="title">Example 4. ContentStore interface</div>
 <div class="content">
 <div class="listingblock">
@@ -752,13 +752,13 @@ public class Application {
 	public CommandLineRunner demo(UserRepository repository, ProfilePictureStore store) {
 		return (args) -&gt; {
 			// create a new user
-			User jbauer = new User("jbauer");
+			User jBauer = new User("JBauer");
 
 			// store profile picture
-			store.setContent(jbauer, PropertyPath.from("profilePicture"), new FileInputStream("/tmp/jbauer.jpg"));
+			store.setContent(jBauer, PropertyPath.from("profilePicture"), new FileInputStream("/tmp/JBauer.jpg"));
 
 			// save the user
-			repository.save(jbauer);
+			repository.save(jBauer);
 		};
 	}
 }</code></pre>
@@ -773,7 +773,7 @@ public class Application {
 <p><code>ReactiveContentStore</code> is an experimental Store that provides a reactive API for managing associated content based on
 Mono and Flux reactive API.</p>
 </div>
-<div id="content-repositories.reactivecontentstore" class="exampleblock">
+<div id="content-repositories.reactiveContentStore" class="exampleblock">
 <div class="title">Example 6. ReactiveContentStore interface</div>
 <div class="content">
 <div class="listingblock">
@@ -841,18 +841,18 @@ public class Application {
     public CommandLineRunner demo(UserRepository repository, ProfilePictureStore store) {
         return (args) -&gt; {
             // create a new user
-            User jbauer = new User("jbauer");
+            User jBauer = new User("JBauer");
 
             // store profile picture
-            FileInputStream fis = new FileInputStream("/tmp/jbauer.jpg");
+            FileInputStream fis = new FileInputStream("/tmp/JBauer.jpg");
             int len = fis.available();
             ByteBuffer byteBuffer = ByteBuffer.allocate(len);
             Channels.newChannel(fis).read(byteBuffer);
 
-            store.setContent(jbauer, PropertyPath.from("profilePicture"), len, Flux.just(byteBuffer)))
-                .doOnSuccess(updatedJbauer -&gt; {
+            store.setContent(jBauer, PropertyPath.from("profilePicture"), len, Flux.just(byteBuffer)))
+                .doOnSuccess(updatedJBauer -&gt; {
                     // save the user
-                    repository.save(updatedJbauer).block(Duration.ofSeconds(10));
+                    repository.save(updatedJBauer).block(Duration.ofSeconds(10));
                 }).block(Duration.ofSeconds(10));
         };
     }
@@ -868,12 +868,12 @@ public class Application {
 <div class="sect2">
 <h3 id="_content_properties">1.4. Content Properties</h3>
 <div class="paragraph">
-<p>As we can see above content is "associated" by adding additional metadata about the content to the Entity.  This additional metadata is annotated with Spring Content annotations.  There are several.  The only mandatory annotation is <code>@ContentId</code>.  Other optional annotations include <code>@ContentLength</code>, <code>@MimeType</code> and <code>@OriginalFileName</code>.  These may be added to your entities when you need to capture this additional infomation about your associated content.</p>
+<p>As we can see above content is "associated" by adding additional metadata about the content to the Entity.  This additional metadata is annotated with Spring Content annotations.  There are several.  The only mandatory annotation is <code>@ContentId</code>.  Other optional annotations include <code>@ContentLength</code>, <code>@MimeType</code> and <code>@OriginalFileName</code>.  These may be added to your entities when you need to capture this additional information about your associated content.</p>
 </div>
 <div class="paragraph">
 <p>When adding these optional annotations it is highly recommended that you correlate the field&#8217;s name creating a "content property".  This allows for multiple pieces of content to be associated with the same entity, as shown in the following example.  When associating a single piece of content this is not necessary but still recommended.</p>
 </div>
-<div id="content-repositories.contentproperty" class="exampleblock">
+<div id="content-repositories.contentProperty" class="exampleblock">
 <div class="title">Example 8. Content Property</div>
 <div class="content">
 <div class="listingblock">
@@ -941,7 +941,7 @@ store.setContent(user, PropertyPath.from("avatar"), avatarStream);</code></pre>
 <div class="paragraph">
 <p>If desired content properties can also be nested, as the following JPA example shows:</p>
 </div>
-<div id="content-repositories.nestedcontentproperty" class="exampleblock">
+<div id="content-repositories.nestedContentProperty" class="exampleblock">
 <div class="title">Example 9. Nested Content Properties</div>
 <div class="content">
 <div class="listingblock">
@@ -1216,8 +1216,8 @@ declare an instance of your annotated bean in your ApplicationContext.</p>
 public class ContentStoreConfiguration {
 
 	@Bean
-	ExampeAnnotatedEventHandler exampleEventHandler() {
-		return new ExampeAnnotatedEventHandler();
+	ExampleAnnotatedEventHandler exampleEventHandler() {
+		return new ExampleAnnotatedEventHandler();
 	}
 }</code></pre>
 </div>
@@ -1433,7 +1433,7 @@ public class SomeClass {
 		InputStream content = contentStore.getContent(sopDocument);
 		...
 
-		List&lt;SopDocument&gt; docs = doc.findAllByContentId(contentStore.findKeyword("interesting"));
+		List&lt;SopDocument&gt; docs = doc.findAllByContentId(contentStore.search("interesting"));
 		...
 
 	}
@@ -1466,7 +1466,7 @@ public class SomeClass {
 <div class="listingblock">
 <div class="content">
 <pre class="highlight"><code class="language-xml" data-lang="xml">&lt;dependency&gt;
-    &lt;groupId&gt;com.github.paulcwarren&lt;/groupId&gt;
+    &lt;groupId&gt;io.github.vsvyatski&lt;/groupId&gt;
     &lt;artifactId&gt;spring-content-encryption&lt;/artifactId&gt;
 &lt;/dependency&gt;</code></pre>
 </div>
@@ -1477,7 +1477,7 @@ public class SomeClass {
 <div class="listingblock">
 <div class="content">
 <pre class="highlight"><code class="language-xml" data-lang="xml">&lt;dependency&gt;
-    &lt;groupId&gt;com.github.paulcwarren&lt;/groupId&gt;
+    &lt;groupId&gt;io.github.vsvyatski&lt;/groupId&gt;
     &lt;artifactId&gt;spring-content-bom&lt;/artifactId&gt;
     &lt;version&gt;${spring-content-version}&lt;/version&gt;
     &lt;type&gt;pom&lt;/type&gt;
@@ -1510,7 +1510,7 @@ is then storied on the domain object.  Any user with authorization to decrypt th
 <div class="listingblock">
 <div class="content">
 <pre class="highlight"><code class="language-xml" data-lang="xml">&lt;dependency&gt;
-    &lt;groupId&gt;com.github.paulcwarren&lt;/groupId&gt;
+    &lt;groupId&gt;io.github.vsvyatski&lt;/groupId&gt;
     &lt;artifactId&gt;spring-content-encryption&lt;/artifactId&gt;
     &lt;version&gt;${spring-content-version}&lt;/version&gt;
 &lt;/dependency&gt;</code></pre>
@@ -1527,14 +1527,14 @@ is then storied on the domain object.  Any user with authorization to decrypt th
 <div class="listingblock">
 <div class="content">
 <pre class="highlight"><code class="language-java" data-lang="java">@Configuration
-@EnableFilesystemStores
+@EnableFileSystemStores
 public static class Config {
 
     @Bean
-    public EncryptingContentStoreConfigurer&lt;FileContentStore&gt; config() {                              (1)
-        return new EncryptingContentStoreConfigurer&lt;FileContentStore&gt;() {
+    public EncryptingContentStoreConfigurer&lt;FileStore&gt; config() {                              <b class="conum">(1)</b>
+        return new EncryptingContentStoreConfigurer&lt;FileStore&gt;() {
             @Override
-            public void configure(EncryptingContentStoreConfiguration&lt;FileContentStore&gt; config) {
+            public void configure(EncryptingContentStoreConfiguration&lt;FileStore&gt; config) {
                 config.encryptionKeyContentProperty("key");
             }
         };
@@ -1545,7 +1545,7 @@ public static class Config {
 <div class="olist arabic">
 <ol class="arabic">
 <li>
-<p>The <code>config</code> configures the encryption for the <code>FileContentStore</code> with the property to use to store the encryption key</p>
+<p>The <code>config</code> bean configures encryption for the <code>FileStore</code> with the property used to store the encryption key</p>
 </li>
 </ol>
 </div>
@@ -1597,7 +1597,7 @@ public static class File {
 <div class="content">
 <div class="listingblock">
 <div class="content">
-<pre class="highlight"><code class="language-java" data-lang="java">public interface FileContentStore extends ContentStore&lt;File, UUID&gt;, EncryptingContentStore&lt;File, UUID&gt; {}</code></pre>
+<pre class="highlight"><code class="language-java" data-lang="java">public interface FileStore extends FileSystemContentStore&lt;File, UUID&gt;, EncryptingContentStore&lt;File&gt; {}</code></pre>
 </div>
 </div>
 </div>
@@ -1628,7 +1628,7 @@ public static class File {
 <div class="content">
 <div class="listingblock">
 <div class="content">
-<pre class="highlight"><code class="language-java" data-lang="java">@EnableFilesystemStores
+<pre class="highlight"><code class="language-java" data-lang="java">@EnableFileSystemStores
 public static class Config {
 
     @Bean
@@ -1637,13 +1637,14 @@ public static class Config {
     }
 
     @Bean
-    public EncryptingContentStoreConfigurer&lt;FileContentStore&gt; config(VaultDataEncryptionKeyWrapper keyWrapper) {
-        return new EncryptingContentStoreConfigurer&lt;FileContentStore&gt;() {
+    public EncryptingContentStoreConfigurer&lt;FileStore&gt; config(VaultDataEncryptionKeyWrapper keyWrapper) {
+        return new EncryptingContentStoreConfigurer&lt;FileStore&gt;() {
             @Override
-            public void configure(EncryptingContentStoreConfiguration&lt;FileContentStore&gt; config) {
+            public void configure(EncryptingContentStoreConfiguration&lt;FileStore&gt; config) {
                 config.encryptionKeyContentProperty("key")                                          (1)
                     .contentEncryptionMethod(ContentEncryptionMethod.AES_CTR_256)                   (2)
                     .dataEncryptionKeyWrappers(List.of(keyWrapper))                                 (3)
+                    .configureConverters(registry -&gt; { /* custom StoredDataEncryptionKey converters */ })  (4)
                     ;
             }
         };
@@ -1654,13 +1655,16 @@ public static class Config {
 <div class="olist arabic">
 <ol class="arabic">
 <li>
-<p>Configures the <code>FileContentStore</code> with the property to use to store the encryption key</p>
+<p>Configures the <code>FileStore</code> with the property used to store the encryption key</p>
 </li>
 <li>
 <p>Use AES-CTR with 256 bit keys for encrypting content</p>
 </li>
 <li>
 <p>Use Hashicorp Vault to wrap (encrypt) the content-encryption key</p>
+</li>
+<li>
+<p>Optionally register extra <code>Converter</code> instances when a custom <code>StoredDataEncryptionKey</code> type needs them</p>
 </li>
 </ol>
 </div>
@@ -1682,7 +1686,7 @@ However, it depends on the type of backing storage how that happens exactly.</p>
 byte range need be decrypted before serving.  This is very efficient.</p>
 </div>
 <div class="paragraph">
-<p>With storage that does not yet support byte ranges.  Filesystem for example.  The
+<p>With storage that does not yet support byte ranges.  File System for example.  The
 byte range cannot be forwarded and the entire content is fetched and decrypted before
 serving just the byte range.  This is less efficient but works and can be useful when, for
 example, S3 storage is used in production, but filesystem is used in test.</p>
@@ -1691,7 +1695,9 @@ example, S3 storage is used in production, but filesystem is used in test.</p>
 <div class="sect2">
 <h3 id="_getting_started">2.4. Getting Started</h3>
 <div class="paragraph">
-<p>For a working example please refer to the getting started guide <a href="http://https://paulcwarren.github.io/spring-content/spring-content-with-encryption-docs/">here</a>.
+<p>For working examples, see
+<a href="https://github.com/vsvyatski/spring-content/tree/main/spring-content-encryption/src/test/java/org/springframework/content/encryption/fs/EncryptionIT.java"><code>EncryptionIT</code></a>
+(FS) and the sibling <code>encryption.s3</code> package in the same module.
 :leveloffset: -1</p>
 </div>
 </div>
@@ -1700,8 +1706,8 @@ example, S3 storage is used in production, but filesystem is used in test.</p>
 </div>
 <div id="footer">
 <div id="footer-text">
-Version 3.0.17-SNAPSHOT<br>
-Last updated 2025-06-04 04:14:06 UTC
+Version 4.1.0-SNAPSHOT<br>
+Last updated 2026-12-02 00:35:08 +0300
 </div>
 </div>
 </body>

@@ -448,7 +448,7 @@ body.book #toc,body.book #preamble,body.book h1.sect0,body.book .sect1>h2{page-b
 <div class="listingblock">
 <div class="content">
 <pre class="highlight"><code class="language-xml" data-lang="xml">&lt;dependency&gt;
-    &lt;groupId&gt;com.github.paulcwarren&lt;/groupId&gt;
+    &lt;groupId&gt;io.github.vsvyatski&lt;/groupId&gt;
     &lt;artifactId&gt;spring-content-encryption&lt;/artifactId&gt;
 &lt;/dependency&gt;</code></pre>
 </div>
@@ -459,7 +459,7 @@ body.book #toc,body.book #preamble,body.book h1.sect0,body.book .sect1>h2{page-b
 <div class="listingblock">
 <div class="content">
 <pre class="highlight"><code class="language-xml" data-lang="xml">&lt;dependency&gt;
-    &lt;groupId&gt;com.github.paulcwarren&lt;/groupId&gt;
+    &lt;groupId&gt;io.github.vsvyatski&lt;/groupId&gt;
     &lt;artifactId&gt;spring-content-bom&lt;/artifactId&gt;
     &lt;version&gt;${spring-content-version}&lt;/version&gt;
     &lt;type&gt;pom&lt;/type&gt;
@@ -494,7 +494,7 @@ is then storied on the domain object.  Any user with authorization to decrypt th
 <div class="listingblock">
 <div class="content">
 <pre class="highlight"><code class="language-xml" data-lang="xml">&lt;dependency&gt;
-    &lt;groupId&gt;com.github.paulcwarren&lt;/groupId&gt;
+    &lt;groupId&gt;io.github.vsvyatski&lt;/groupId&gt;
     &lt;artifactId&gt;spring-content-encryption&lt;/artifactId&gt;
     &lt;version&gt;${spring-content-version}&lt;/version&gt;
 &lt;/dependency&gt;</code></pre>
@@ -511,14 +511,14 @@ is then storied on the domain object.  Any user with authorization to decrypt th
 <div class="listingblock">
 <div class="content">
 <pre class="highlight"><code class="language-java" data-lang="java">@Configuration
-@EnableFilesystemStores
+@EnableFileSystemStores
 public static class Config {
 
     @Bean
-    public EncryptingContentStoreConfigurer&lt;FileContentStore&gt; config() {                              (1)
-        return new EncryptingContentStoreConfigurer&lt;FileContentStore&gt;() {
+    public EncryptingContentStoreConfigurer&lt;FileStore&gt; config() {                              <b class="conum">(1)</b>
+        return new EncryptingContentStoreConfigurer&lt;FileStore&gt;() {
             @Override
-            public void configure(EncryptingContentStoreConfiguration&lt;FileContentStore&gt; config) {
+            public void configure(EncryptingContentStoreConfiguration&lt;FileStore&gt; config) {
                 config.encryptionKeyContentProperty("key");
             }
         };
@@ -529,7 +529,7 @@ public static class Config {
 <div class="olist arabic">
 <ol class="arabic">
 <li>
-<p>The <code>config</code> configures the encryption for the <code>FileContentStore</code> with the property to use to store the encryption key</p>
+<p>The <code>config</code> bean configures encryption for the <code>FileStore</code> with the property used to store the encryption key</p>
 </li>
 </ol>
 </div>
@@ -581,7 +581,7 @@ public static class File {
 <div class="content">
 <div class="listingblock">
 <div class="content">
-<pre class="highlight"><code class="language-java" data-lang="java">public interface FileContentStore extends ContentStore&lt;File, UUID&gt;, EncryptingContentStore&lt;File, UUID&gt; {}</code></pre>
+<pre class="highlight"><code class="language-java" data-lang="java">public interface FileStore extends FileSystemContentStore&lt;File, UUID&gt;, EncryptingContentStore&lt;File&gt; {}</code></pre>
 </div>
 </div>
 </div>
@@ -612,7 +612,7 @@ public static class File {
 <div class="content">
 <div class="listingblock">
 <div class="content">
-<pre class="highlight"><code class="language-java" data-lang="java">@EnableFilesystemStores
+<pre class="highlight"><code class="language-java" data-lang="java">@EnableFileSystemStores
 public static class Config {
 
     @Bean
@@ -621,13 +621,14 @@ public static class Config {
     }
 
     @Bean
-    public EncryptingContentStoreConfigurer&lt;FileContentStore&gt; config(VaultDataEncryptionKeyWrapper keyWrapper) {
-        return new EncryptingContentStoreConfigurer&lt;FileContentStore&gt;() {
+    public EncryptingContentStoreConfigurer&lt;FileStore&gt; config(VaultDataEncryptionKeyWrapper keyWrapper) {
+        return new EncryptingContentStoreConfigurer&lt;FileStore&gt;() {
             @Override
-            public void configure(EncryptingContentStoreConfiguration&lt;FileContentStore&gt; config) {
+            public void configure(EncryptingContentStoreConfiguration&lt;FileStore&gt; config) {
                 config.encryptionKeyContentProperty("key")                                          (1)
                     .contentEncryptionMethod(ContentEncryptionMethod.AES_CTR_256)                   (2)
                     .dataEncryptionKeyWrappers(List.of(keyWrapper))                                 (3)
+                    .configureConverters(registry -&gt; { /* custom StoredDataEncryptionKey converters */ })  (4)
                     ;
             }
         };
@@ -638,13 +639,16 @@ public static class Config {
 <div class="olist arabic">
 <ol class="arabic">
 <li>
-<p>Configures the <code>FileContentStore</code> with the property to use to store the encryption key</p>
+<p>Configures the <code>FileStore</code> with the property used to store the encryption key</p>
 </li>
 <li>
 <p>Use AES-CTR with 256 bit keys for encrypting content</p>
 </li>
 <li>
 <p>Use Hashicorp Vault to wrap (encrypt) the content-encryption key</p>
+</li>
+<li>
+<p>Optionally register extra <code>Converter</code> instances when a custom <code>StoredDataEncryptionKey</code> type needs them</p>
 </li>
 </ol>
 </div>
@@ -668,7 +672,7 @@ However, it depends on the type of backing storage how that happens exactly.</p>
 byte range need be decrypted before serving.  This is very efficient.</p>
 </div>
 <div class="paragraph">
-<p>With storage that does not yet support byte ranges.  Filesystem for example.  The
+<p>With storage that does not yet support byte ranges.  File System for example.  The
 byte range cannot be forwarded and the entire content is fetched and decrypted before
 serving just the byte range.  This is less efficient but works and can be useful when, for
 example, S3 storage is used in production, but filesystem is used in test.</p>
@@ -679,14 +683,16 @@ example, S3 storage is used in production, but filesystem is used in test.</p>
 <h2 id="_getting_started">Getting Started</h2>
 <div class="sectionbody">
 <div class="paragraph">
-<p>For a working example please refer to the getting started guide <a href="http://https://paulcwarren.github.io/spring-content/spring-content-with-encryption-docs/">here</a>.</p>
+<p>For working examples, see
+<a href="https://github.com/vsvyatski/spring-content/tree/main/spring-content-encryption/src/test/java/org/springframework/content/encryption/fs/EncryptionIT.java"><code>EncryptionIT</code></a>
+(FS) and the sibling <code>encryption.s3</code> package in the same module.</p>
 </div>
 </div>
 </div>
 </div>
 <div id="footer">
 <div id="footer-text">
-Last updated 2025-06-04 04:14:06 UTC
+Last updated 2026-12-02 00:35:14 +0300
 </div>
 </div>
 </body>

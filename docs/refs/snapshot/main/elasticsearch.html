@@ -456,7 +456,7 @@ body.book #toc,body.book #preamble,body.book h1.sect0,body.book .sect1>h2{page-b
 <div class="listingblock">
 <div class="content">
 <pre class="highlight"><code class="language-xml" data-lang="xml">&lt;dependency&gt;
-    &lt;groupId&gt;com.github.paulcwarren&lt;/groupId&gt;
+    &lt;groupId&gt;io.github.vsvyatski&lt;/groupId&gt;
     &lt;artifactId&gt;spring-content-elasticsearch&lt;/artifactId&gt;
 &lt;/dependency&gt;</code></pre>
 </div>
@@ -467,7 +467,7 @@ body.book #toc,body.book #preamble,body.book h1.sect0,body.book .sect1>h2{page-b
 <div class="listingblock">
 <div class="content">
 <pre class="highlight"><code class="language-xml" data-lang="xml">&lt;dependency&gt;
-    &lt;groupId&gt;com.github.paulcwarren&lt;/groupId&gt;
+    &lt;groupId&gt;io.github.vsvyatski&lt;/groupId&gt;
     &lt;artifactId&gt;spring-content-bom&lt;/artifactId&gt;
     &lt;version&gt;${spring-content-version}&lt;/version&gt;
     &lt;type&gt;pom&lt;/type&gt;
@@ -481,7 +481,7 @@ body.book #toc,body.book #preamble,body.book h1.sect0,body.book .sect1>h2{page-b
 <h2 id="_annotation_based_configuration">Annotation-based Configuration</h2>
 <div class="sectionbody">
 <div class="paragraph">
-<p>Spring Content Elasticsearch requires a <code>RestHighLevelClient</code> bean that is used as the connection to your Elasticsearch
+<p>Spring Content Elasticsearch requires an <code>ElasticsearchClient</code> bean that is used as the connection to your Elasticsearch
 cluster.</p>
 </div>
 <div class="paragraph">
@@ -494,12 +494,13 @@ cluster.</p>
 <div class="content">
 <pre class="highlight"><code class="language-java" data-lang="java">@Configuration
 @EnableElasticsearchFulltextIndexing        <b class="conum">(1)</b>
-@EnableFilesystemStores                     <b class="conum">(2)</b>
+@EnableFileSystemStores                     <b class="conum">(2)</b>
 public static class ApplicationConfig {
 
                                             <b class="conum">(3)</b>
-    public RestHighLevelClient client() {
-        return new RestHighLevelClient(RestClient.builder(new HttpHost("localhost", 9200, "http")));
+    public ElasticsearchClient client() {
+        Rest5Client restClient = Rest5Client.builder(URI.create("http://localhost:9200")).build();
+        return new ElasticsearchClient(new Rest5ClientTransport(restClient, new JacksonJsonpMapper()));
     }
 
 }</code></pre>
@@ -514,7 +515,7 @@ public static class ApplicationConfig {
 <p>Spring Content Elasticsearch works with any Spring Content Store module</p>
 </li>
 <li>
-<p>Ensure a <code>RestHighLevelClient</code> bean is instantiated somewhere within your <code>@Configuration</code></p>
+<p>Ensure an <code>ElasticsearchClient</code> bean is instantiated somewhere within your <code>@Configuration</code></p>
 </li>
 </ol>
 </div>
@@ -530,7 +531,7 @@ public static class ApplicationConfig {
 </div>
 <div class="paragraph">
 <p>When using this method of configuration the <code>@EnableElasticsearchFulltextIndexing</code> annotation can be omitted as it will
-be added for you.  As will a RestHighLevelClient client bean configured to connect to localhost.</p>
+be added for you.  As will an ElasticsearchClient bean configured to connect to localhost, unless one is already defined.</p>
 </div>
 <div class="paragraph">
 <p>The following configuration properties (prefix spring.content.elasticsearch) are supported.</p>
@@ -606,11 +607,12 @@ will then be sent to the Elasticsearch for fulltext indexing in place of the ori
 <div class="content">
 <pre class="highlight"><code class="language-java" data-lang="java">@Configuration
 @EnableElasticsearchFulltextIndexing
-@EnableFilesystemStores
+@EnableFileSystemStores
 public static class ApplicationConfig {
 
-    public RestHighLevelClient client() {
-        return new RestHighLevelClient(RestClient.builder(new HttpHost("localhost", 9200, "http")));
+    public ElasticsearchClient client() {
+        Rest5Client restClient = Rest5Client.builder(URI.create("http://localhost:9200")).build();
+        return new ElasticsearchClient(new Rest5ClientTransport(restClient, new JacksonJsonpMapper()));
     }
 
     @Bean
@@ -667,8 +669,8 @@ attributes from the primary domain model that can then be used for filtering ful
 search results (removing the need to perform subsequent queries against the primary domain model).</p>
 </div>
 <div class="paragraph">
-<p>To synchronize additional attributes when content is indexed add a bean that implements <code>AttributeProvider</code> to your
-application&#8217;s configuration:</p>
+<p>To synchronize additional attributes when content is indexed add a bean that implements
+<code>org.springframework.content.commons.search.AttributeProvider</code> to your application&#8217;s configuration:</p>
 </div>
 <div class="exampleblock">
 <div class="content">
@@ -693,8 +695,8 @@ application&#8217;s configuration:</p>
 </div>
 </div>
 <div class="paragraph">
-<p>To customize the query that gets executed when a Store&#8217;s Searchable method is invoked add a <code>FilterQueryProvider</code> bean to your
-application&#8217;s configuration:</p>
+<p>To customize the query that gets executed when a Store&#8217;s Searchable method is invoked add a
+<code>org.springframework.content.commons.search.FilterQueryProvider</code> bean to your application&#8217;s configuration:</p>
 </div>
 <div class="exampleblock">
 <div class="content">
@@ -702,14 +704,7 @@ application&#8217;s configuration:</p>
 <div class="content">
 <pre class="highlight"><code class="language-java" data-lang="java">    @Bean
     public FilterQueryProvider fqProvider() {
-        return new FilterQueryProvider() {
-
-            @Override
-            public String[] filterQueries(Class&lt;?&gt; entity) {
-
-                return new String[] {"author:foo@bar.com"};
-            }
-        };
+        return entity -&gt; Map.of("author", "foo@bar.com");
     }</code></pre>
 </div>
 </div>
@@ -759,7 +754,7 @@ results to your specific needs:</p>
 </div>
 <div id="footer">
 <div id="footer-text">
-Last updated 2025-06-04 04:14:06 UTC
+Last updated 2026-12-02 00:35:08 +0300
 </div>
 </div>
 </body>

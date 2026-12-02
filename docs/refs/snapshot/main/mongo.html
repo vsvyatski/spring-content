@@ -448,7 +448,7 @@ body.book #toc,body.book #preamble,body.book h1.sect0,body.book .sect1>h2{page-b
 <div class="listingblock">
 <div class="content">
 <pre class="highlight"><code class="language-xml" data-lang="xml">&lt;dependency&gt;
-    &lt;groupId&gt;com.github.paulcwarren&lt;/groupId&gt;
+    &lt;groupId&gt;io.github.vsvyatski&lt;/groupId&gt;
     &lt;artifactId&gt;spring-content-mongo&lt;/artifactId&gt;
 &lt;/dependency&gt;</code></pre>
 </div>
@@ -459,7 +459,7 @@ body.book #toc,body.book #preamble,body.book h1.sect0,body.book .sect1>h2{page-b
 <div class="listingblock">
 <div class="content">
 <pre class="highlight"><code class="language-xml" data-lang="xml">&lt;dependency&gt;
-    &lt;groupId&gt;com.github.paulcwarren&lt;/groupId&gt;
+    &lt;groupId&gt;io.github.vsvyatski&lt;/groupId&gt;
     &lt;artifactId&gt;spring-content-bom&lt;/artifactId&gt;
     &lt;version&gt;${spring-content-version}&lt;/version&gt;
     &lt;type&gt;pom&lt;/type&gt;
@@ -481,24 +481,23 @@ body.book #toc,body.book #preamble,body.book h1.sect0,body.book .sect1>h2{page-b
 <div class="listingblock">
 <div class="content">
 <pre class="highlight"><code class="language-java" data-lang="java">@Configuration
-@EnableMongoContentRepositories
+@EnableMongoStores
 public static class ApplicationConfig extends AbstractMongoConfiguration { <b class="conum">(1)</b>
 
-  	@Override
-  	protected String getDatabaseName() {
-  		return "database";
-  	}
+ 	@Override
+ 	protected String getDatabaseName() {
+ 	  return "database";
+ 	}
 
 	@Override
-  	public Mongo mongo() throws Exception {
-  		return new Mongo();
-  	}
+ 	public Mongo mongo() throws Exception {
+ 		return new Mongo();
+ 	}
 
 	@Bean
 	public GridFsTemplate gridFsTemplate() throws Exception {			<b class="conum">(2)</b>
 		return new GridFsTemplate(mongoDbFactory(), mappingMongoConverter());
 	}
-
 }</code></pre>
 </div>
 </div>
@@ -570,7 +569,7 @@ public static class ApplicationConfig extends AbstractMongoConfiguration { <b cl
 </div>
 <div id="footer">
 <div id="footer-text">
-Last updated 2025-06-04 04:14:06 UTC
+Last updated 2026-12-02 00:43:09 +0300
 </div>
 </div>
 </body>
