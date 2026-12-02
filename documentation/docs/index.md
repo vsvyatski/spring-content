@@ -6,7 +6,7 @@ For creating cloud-native, horizontally scaling Content Management Services that
 
 ## Features
 
-- Standardized access to content no matter where it is stored  
+- Standardized access to content no matter where it is stored
 
 - Associate content with Spring Data entities
 
@@ -68,7 +68,7 @@ For a quick taste, look at the following domain object:
 
 This defines a simple JPA entity with a few structured data fields; title, authors and keywords and two Spring Content-managed data fields; `@ContentId` and `@ContentLength`.
 
-The structured data fields are managed in the usual way through a `CrudRepository<SopDocument,String>` interface.  
+The structured data fields are managed in the usual way through a `CrudRepository<SopDocument,String>` interface.
 
 Content is handled separately with a ContentStore interface:-
 
