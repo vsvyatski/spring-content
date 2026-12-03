@@ -11,7 +11,48 @@ The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.1.0/),
 
 ## [Unreleased]
 
-Work in progress toward **4.1.0**. See [UPGRADING.md](UPGRADING.md) for migration notes on the current snapshot.
+## [4.1.0] - TBD
+
+### Added
+
+- **Spring Boot 4.1.x** alignment (platform BOMs in the parent POM).
+- **`StorageConfigurer`** and `configureStorageConverters` on storage backends for registering placement
+  `Converter` types.
+- **`RestConfiguration#ensureContentRestConfigured`** for applying `ContentRestConfigurer` callbacks before mappings
+  run.
+- **Microsoft SQL Server** JPA blob storage (schema scripts and `SQLServerBlobResource`).
+- **`StoreEntityValidation`** helpers for consistent argument checks in custom store implementations.
+- **Fork documentation**: MkDocs getting-started guides and 4.1.x reference HTML on GitHub Pages.
+
+### Changed
+
+- Store **`entity` parameters are `@NonNull`** (`ContentStore`, `AssociativeStore`, `ReactiveContentStore`); `null`
+  entities fail fast with `IllegalArgumentException`. See [UPGRADING.md](UPGRADING.md).
+- JPA binary content table name is **`SPRING_CONTENT_BLOBS`** (rename from legacy `BLOBS` when upgrading existing
+  databases).
+- **MariaDB** is the supported MySQL-compatible JPA backend (`MariaDbBlobResource`, `schema-mariadb.sql`), replacing
+  the former MySQL integration.
+- Search SPI types **`AttributeProvider`** and **`FilterQueryProvider`** live under
+  `org.springframework.content.commons.search`.
+- Solr full-text types renamed around **`SolrIndexer`** (replacing older indexer naming).
+- **`UriToStringConverter`** shared from commons for URI-based content IDs.
+- Rendition **`convert`** APIs take **`InputStream`** as the first parameter; broader **JSpecify** nullability on public
+  APIs.
+- Replaced **Ginkgo4J** BDD-style tests with **JUnit Jupiter** and **AssertJ** across the reactor (`@Nested`,
+  `@DisplayName` where the old scenario text still matters in reports).
+
+### Removed
+
+- **Ginkgo4J** as a test dependency (build and `-P tests` use JUnit only).
+- JPA support for **Oracle** and **MySQL** (vendor SQL, blob resources, and integration coverage).
+- Deprecated **`commons.repository`** surface (`Enable*ContentRepositories`, dual store/repository paths, and related
+  keyword-search indexer hooks). Use **`org.springframework.content.commons.store`** and backend **`@Enable*Stores`**
+  only.
+
+### Fixed
+
+- REST content routing under a configurable **content base URI**, multipart validation before entity save, and many
+  storage-backend integration fixes (S3, GCS, Azure, Mongo GridFS, encryption, Solr, Elasticsearch).
 
 ## [4.0.2] - 2026-03-13
 
@@ -50,7 +91,8 @@ First release of this fork: Boot 4 support where upstream development had ended.
 - Maven **groupId** is `io.github.vsvyatski` instead of `com.github.paulcwarren`. Update dependencies and BOM imports;
   **Java package names stay** `org.springframework.content.*` (same imports as upstream).
 
-[Unreleased]: https://github.com/vsvyatski/spring-content/compare/4.0.2...HEAD
+[Unreleased]: https://github.com/vsvyatski/spring-content/compare/4.1.0...HEAD
+[4.1.0]: https://github.com/vsvyatski/spring-content/compare/4.0.2...4.1.0
 [4.0.2]: https://github.com/vsvyatski/spring-content/compare/4.0.1...4.0.2
 [4.0.1]: https://github.com/vsvyatski/spring-content/compare/4.0.0...4.0.1
 [4.0.0]: https://github.com/vsvyatski/spring-content/releases/tag/4.0.0
