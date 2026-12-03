@@ -44,6 +44,9 @@ The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.1.0/),
 ### Removed
 
 - **Ginkgo4J** as a test dependency (build and `-P tests` use JUnit only).
+- **Lombok** from library sources and the Maven build (types use explicit Java instead).
+- Legacy Maven alias artifacts **`content-*-spring-boot-starter`** (empty forwarding modules). Use
+  **`spring-content-*-boot-starter`** coordinates from the BOM instead.
 - JPA support for **Oracle** and **MySQL** (vendor SQL, blob resources, and integration coverage).
 - Deprecated **`commons.repository`** surface (`Enable*ContentRepositories`, dual store/repository paths, and related
   keyword-search indexer hooks). Use **`org.springframework.content.commons.store`** and backend **`@Enable*Stores`**
