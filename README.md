@@ -45,7 +45,7 @@ There is no support channel for this fork. Useful starting points:
 * Build reference documentation locally (`-P docs`; see below) or read module sources under `*/src/main/asciidoc/`.
 * Learn the Spring basics — Spring Content builds on many other Spring projects; the [spring.io](https://spring.io)
   website has reference documentation. If you are new to Spring, try the [spring.io guides](https://spring.io/guides).
-* If you are upgrading, read [UPGRADING.md](UPGRADING.md).
+* If you are upgrading, read [UPGRADING.md](UPGRADING.md) and [CHANGELOG.md](CHANGELOG.md) (releases from 4.0.0).
 
 Published reference HTML for this fork starts at **4.1.0** ([GitHub Pages](https://vsvyatski.github.io/spring-content/)
 and `mvn -P docs`). Upgrade notes from older lines are in [UPGRADING.md](UPGRADING.md).
