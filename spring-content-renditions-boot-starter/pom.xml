@@ -11,6 +11,7 @@
   <artifactId>spring-content-renditions-boot-starter</artifactId>
   <packaging>jar</packaging>
   <name>Spring Content Renditions Boot Starter</name>
+  <description>Spring Boot starter for content renditions and related autoconfiguration.</description>
 
   <dependencies>
     <dependency>

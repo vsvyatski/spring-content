@@ -10,6 +10,7 @@
   <artifactId>spring-content-mongo</artifactId>
   <packaging>jar</packaging>
   <name>Spring Content Mongo</name>
+  <description>MongoDB GridFS storage backend for Spring Content.</description>
 
   <dependencies>
     <dependency>

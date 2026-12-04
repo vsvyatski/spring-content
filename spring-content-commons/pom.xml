@@ -10,6 +10,7 @@
   <artifactId>spring-content-commons</artifactId>
   <packaging>jar</packaging>
   <name>Spring Content Commons</name>
+  <description>Shared store APIs, content mapping annotations, and store factory support for all backends.</description>
 
   <dependencies>
     <dependency>

@@ -10,6 +10,7 @@
   <artifactId>spring-content-fs</artifactId>
   <packaging>jar</packaging>
   <name>Spring Content File System</name>
+  <description>File system storage backend for associating binary content with Spring Data entities.</description>
 
   <dependencies>
     <dependency>

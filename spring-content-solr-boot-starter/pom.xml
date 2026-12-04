@@ -10,6 +10,7 @@
   <artifactId>spring-content-solr-boot-starter</artifactId>
   <packaging>jar</packaging>
   <name>Spring Content Solr Boot Starter</name>
+  <description>Spring Boot starter for Solr full-text search and related autoconfiguration.</description>
 
   <dependencies>
     <dependency>

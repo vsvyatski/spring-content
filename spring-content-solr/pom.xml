@@ -12,6 +12,7 @@
   <artifactId>spring-content-solr</artifactId>
   <packaging>jar</packaging>
   <name>Spring Content Solr</name>
+  <description>Apache Solr integration for full-text indexing and search over stored content.</description>
 
   <dependencies>
     <dependency>

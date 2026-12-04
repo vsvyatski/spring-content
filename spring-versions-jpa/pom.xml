@@ -12,6 +12,7 @@
   <artifactId>spring-versions-jpa</artifactId>
   <packaging>jar</packaging>
   <name>Spring Content Versions JPA</name>
+  <description>JPA optimistic and pessimistic locking and versioning for content entities.</description>
 
   <dependencies>
     <dependency>

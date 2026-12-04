@@ -10,6 +10,7 @@
   <artifactId>spring-content-s3-boot-starter</artifactId>
   <packaging>jar</packaging>
   <name>Spring Content S3 Boot Starter</name>
+  <description>Spring Boot starter for Amazon S3 storage and related autoconfiguration.</description>
 
   <dependencies>
     <dependency>

@@ -10,6 +10,7 @@
   <artifactId>spring-content-fs-boot-starter</artifactId>
   <packaging>jar</packaging>
   <name>Spring Content File System Boot Starter</name>
+  <description>Spring Boot starter for file system storage and related autoconfiguration.</description>
 
   <dependencies>
     <dependency>

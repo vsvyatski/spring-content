@@ -10,6 +10,7 @@
   <artifactId>spring-content-mongo-boot-starter</artifactId>
   <packaging>jar</packaging>
   <name>Spring Content Mongo Boot Starter</name>
+  <description>Spring Boot starter for MongoDB GridFS storage and related autoconfiguration.</description>
 
   <dependencies>
     <dependency>

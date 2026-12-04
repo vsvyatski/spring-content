@@ -12,6 +12,7 @@
   <artifactId>spring-versions-jpa-boot-starter</artifactId>
   <packaging>jar</packaging>
   <name>Spring Versions JPA Boot Starter</name>
+  <description>Spring Boot starter for JPA entity locking, versioning, and related autoconfiguration.</description>
 
   <dependencies>
     <dependency>
