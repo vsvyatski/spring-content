@@ -69,7 +69,9 @@
     <uuid-creator.version>6.1.1</uuid-creator.version>
 
     <!-- Test dependencies -->
-    <spring-content.test.elasticsearch.image>docker.elastic.co/elasticsearch/elasticsearch:9.4.0</spring-content.test.elasticsearch.image>
+    <spring-content.test.elasticsearch.image>
+      docker.elastic.co/elasticsearch/elasticsearch:9.4.0
+    </spring-content.test.elasticsearch.image>
     <spring-content.test.solr.image>solr:9.7.0</spring-content.test.solr.image>
     <google-cloud-nio.version>0.140.0</google-cloud-nio.version>
     <jsoup.version>1.22.1</jsoup.version>
@@ -81,7 +83,7 @@
     <docs.output.dir>../target/generated-docs/refs/${env.BUILD_TYPE}/</docs.output.dir>
 
     <!-- Surefire fork JVM; jdk-enable-test-native-access profile on JDK 22+. -->
-    <test.jvm.enableNativeAccessArg></test.jvm.enableNativeAccessArg>
+    <test.jvm.enableNativeAccessArg/>
   </properties>
 
   <dependencyManagement>
@@ -311,7 +313,10 @@
             <version>3.6.1</version>
             <configuration>
               <!--suppress UnresolvedMavenProperty -->
-              <argLine>${surefireArgLine} -javaagent:@{org.mockito:mockito-core:jar} -Xshare:off ${test.jvm.enableNativeAccessArg}</argLine>
+              <argLine>
+                ${surefireArgLine} -javaagent:@{org.mockito:mockito-core:jar} -Xshare:off
+                ${test.jvm.enableNativeAccessArg}
+              </argLine>
               <skipTests>true</skipTests>
             </configuration>
             <executions>
