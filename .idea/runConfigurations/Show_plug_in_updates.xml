@@ -1,5 +1,5 @@
 <component name="ProjectRunConfigurationManager">
-  <configuration default="false" name="Check for updates" type="MavenRunConfiguration" factoryName="Maven">
+  <configuration default="false" name="Show plug-in updates" type="MavenRunConfiguration" factoryName="Maven">
     <MavenSettings>
       <option name="myGeneralSettings" />
       <option name="myRunnerSettings" />
@@ -11,7 +11,7 @@
           </option>
           <option name="goals">
             <list>
-              <option value="versions:display-property-updates" />
+              <option value="versions:display-plugin-updates" />
               <option value="-N" />
             </list>
           </option>
