@@ -1,6 +1,6 @@
 # Upgrading
 
-## 4.1.0-SNAPSHOT
+## 4.1.0
 
 ### Store entity arguments must not be null
 

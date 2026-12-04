@@ -16,8 +16,8 @@ license.
 ## Maven Central
 
 Stable artifacts are on [Maven Central](https://central.sonatype.com/) under `io.github.vsvyatski`. The current release
-line is **4.1.0** (`4.0.x` remains available). This tree builds as `4.1.0-SNAPSHOT` until a release is tagged;
-later releases depend on my own needs, not a schedule.
+line is **4.1.0** (`4.0.x` remains available). The reactor builds at **4.1.0** (`${revision}`); later releases depend
+on my own needs, not a schedule.
 
 Import the BOM (set `${spring-content.version}` to the release you use, for example `4.1.0`):
 
