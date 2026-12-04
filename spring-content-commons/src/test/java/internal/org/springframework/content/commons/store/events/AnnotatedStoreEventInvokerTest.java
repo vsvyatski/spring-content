@@ -23,7 +23,6 @@ import java.util.function.Function;
 import java.util.stream.Stream;
 
 import static org.assertj.core.api.Assertions.assertThat;
-import static org.mockito.ArgumentMatchers.*;
 import static org.mockito.Mockito.*;
 
 public class AnnotatedStoreEventInvokerTest {
@@ -75,7 +74,7 @@ public class AnnotatedStoreEventInvokerTest {
         return new HandlerInvocationCase(handlerMethodName, handlerParameterType, eventFactory, event -> event);
     }
 
-    @SuppressWarnings("unused") // handler methods registered via reflection
+    @SuppressWarnings({"unused", "EmptyMethod"})
     @StoreEventHandler
     public static class CustomEventHandler {
 
@@ -176,7 +175,7 @@ public class AnnotatedStoreEventInvokerTest {
         }
     }
 
-    @SuppressWarnings("unused") // handler methods registered via reflection
+    @SuppressWarnings({"unused", "EmptyMethod"})
     @StoreEventHandler
     public static class HighestPriorityCustomEventHandler {
 

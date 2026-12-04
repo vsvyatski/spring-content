@@ -17,6 +17,7 @@ import java.util.function.BiFunction;
  * configured default) and an object key from {@link Object#toString()}, then builds a backend-specific blob id.
  *
  * @author Vladimir Svyatski
+ * @since 4.1.0
  */
 public abstract class AbstractBucketBlobIdResolverConverter implements GenericConverter {
 

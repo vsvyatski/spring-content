@@ -10,6 +10,7 @@
   <artifactId>spring-content-elasticsearch</artifactId>
   <packaging>jar</packaging>
   <name>Spring Content Elasticsearch</name>
+  <description>Elasticsearch integration for full-text indexing and search over stored content.</description>
 
   <dependencies>
     <dependency>

@@ -12,7 +12,6 @@ import org.springframework.jdbc.core.JdbcTemplate;
 import org.springframework.jdbc.datasource.DataSourceUtils;
 
 import javax.sql.DataSource;
-import java.io.IOException;
 import java.io.OutputStream;
 import java.sql.Connection;
 import java.sql.ResultSet;
@@ -60,7 +59,7 @@ public class PostgresBlobResourceOutputStream extends BlobResourceOutputStream {
     }
 
     @Override
-    public void close() throws IOException {
+    public void close() {
         Object rid = getResource().getId();
         DataSource ds = Objects.requireNonNull(getTemplate().getDataSource(), "JdbcTemplate DataSource");
 

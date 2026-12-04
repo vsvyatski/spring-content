@@ -37,9 +37,12 @@ public class StoreFragmentTest {
     @EnableTestStores
     public static class StoreTestConfiguration {
 
+        static final String GREETING_DEPENDENCY = "Spring Content";
+
+        @SuppressWarnings("SameReturnValue")
         @Bean
-        public String bean() {
-            return "Spring Content";
+        String greetingDependency() {
+            return GREETING_DEPENDENCY;
         }
     }
 
@@ -114,10 +117,12 @@ public class StoreFragmentTest {
             @Test
             void shouldSupportExtension() {
                 assertThat(context.getBean(TestContentStore.class)).isNotNull();
-                assertThat(context.getBean(CustomizationImpl.class).getBean()).isEqualTo("Spring Content");
+                String greetingDependency = StoreTestConfiguration.GREETING_DEPENDENCY;
+                assertThat(context.getBean(CustomizationImpl.class).getBean()).isEqualTo(greetingDependency);
                 assertThat(context.getBean(CustomizationImpl.class).getDomainClass()).isEqualTo(Object.class);
                 assertThat(context.getBean(CustomizationImpl.class).getIdClass()).isEqualTo(Serializable.class);
-                assertThat(context.getBean(TestContentStore.class).greet("World")).isEqualTo("Hello Spring Content World");
+                assertThat(context.getBean(TestContentStore.class).greet("World"))
+                    .isEqualTo("Hello " + greetingDependency + " World");
             }
         }
     }

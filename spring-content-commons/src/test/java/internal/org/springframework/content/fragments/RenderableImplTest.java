@@ -20,6 +20,7 @@ class RenderableImplTest {
     }
 
     @Test
+    @SuppressWarnings("DataFlowIssue")
     @DisplayName("getRendition requires a non-null entity")
     void getRenditionRequiresEntity() {
         assertThatThrownBy(() -> new RenderableImpl().getRendition(null, MediaType.IMAGE_PNG_VALUE))
@@ -28,6 +29,7 @@ class RenderableImplTest {
     }
 
     @Test
+    @SuppressWarnings("DataFlowIssue")
     @DisplayName("getRendition with property path requires a non-null propertyPath")
     void getRenditionRequiresPropertyPath() {
         assertThatThrownBy(() -> new RenderableImpl().getRendition(new Object(), null, MediaType.IMAGE_PNG_VALUE))

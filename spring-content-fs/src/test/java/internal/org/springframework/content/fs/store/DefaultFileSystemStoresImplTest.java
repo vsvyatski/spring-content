@@ -29,7 +29,6 @@ import java.io.*;
 import static org.assertj.core.api.Assertions.assertThat;
 import static org.assertj.core.api.Assertions.assertThatThrownBy;
 import static org.mockito.AdditionalMatchers.not;
-import static org.mockito.ArgumentMatchers.*;
 import static org.mockito.Mockito.*;
 import static org.springframework.content.test.support.TestSupportData.SAMPLE_CONTENT_ID;
 import static org.springframework.content.test.support.TestSupportData.SAMPLE_FS_RESOURCE_PATH;

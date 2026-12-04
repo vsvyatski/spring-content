@@ -5,7 +5,7 @@
 [preface]
 == Project metadata
 
-* Version control - http://github.com/paulcwarren/spring-content/
-* Bugtracker - http://github.com/paulcwarren/spring-content/issues
+* Version control - https://github.com/vsvyatski/spring-content
+* Bugtracker - https://github.com/vsvyatski/spring-content/issues
 * Release repository - https://repo1.maven.org/maven2/
 * Snapshots repository - https://oss.sonatype.org/content/repositories/snapshots

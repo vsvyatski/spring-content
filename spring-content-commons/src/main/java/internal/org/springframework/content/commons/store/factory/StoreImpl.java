@@ -368,10 +368,5 @@ public class StoreImpl implements ContentStore<Object, Serializable> {
             dirty = true;
             return super.read(bts);
         }
-
-        @Override
-        public void close() throws IOException {
-            super.close();
-        }
     }
 }

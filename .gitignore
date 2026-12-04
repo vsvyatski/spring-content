@@ -33,6 +33,9 @@ Temporary Items
 # iCloud generated files
 *.icloud
 
+documentation/site/
+documentation/getting-started-run/
+
 ### Maven ###
 .flattened-pom.xml
 target/

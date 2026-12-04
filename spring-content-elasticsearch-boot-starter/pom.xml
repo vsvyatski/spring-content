@@ -12,6 +12,7 @@
   <artifactId>spring-content-elasticsearch-boot-starter</artifactId>
   <packaging>jar</packaging>
   <name>Spring Content Elasticsearch Boot Starter</name>
+  <description>Spring Boot starter for Elasticsearch full-text search and related autoconfiguration.</description>
 
   <dependencies>
     <dependency>

@@ -8,12 +8,16 @@ on:
     paths-ignore:
       - '.github/**'
       - '*.md'
+      - 'documentation/site/**'
   workflow_dispatch:
 jobs:
 
   build:
 
     runs-on: ubuntu-latest
+    concurrency:
+      group: develop-build-${{ github.ref }}
+      cancel-in-progress: false
 
     steps:
       - uses: actions/checkout@v2
@@ -62,6 +66,11 @@ jobs:
           GPG_PASSPHASE: ${{ secrets.GPG_PASSPHRASE }}
           AWS_REGION: ${{ secrets.AWS_REGION }}
 
+      - name: Set up Python
+        uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+
       - name: Publish Docs
         run: |
           #!/bin/bash
@@ -74,10 +83,27 @@ jobs:
               export BUILD_TYPE=release/"${TAG}"
               REVISION_ARG="-Drevision=${TAG}"
           else
-              export BUILD_TYPE=snapshot/"${GITHUB_REF#refs/heads/}"
+              BRANCH="${GITHUB_REF#refs/heads/}"
+              if [[ "${BRANCH}" == develop ]]; then
+                  export BUILD_TYPE=snapshot/main
+              else
+                  export BUILD_TYPE=snapshot/"${BRANCH}"
+              fi
           fi
           
           mvn -B ${REVISION_ARG} -U -P docs generate-resources -DskipTests=true -Dmaven.javadoc.skip=true
+          
+          if [[ ! -d target/generated-docs/refs ]] || ! compgen -G "target/generated-docs/refs/*" > /dev/null; then
+              echo "No generated reference docs under target/generated-docs/refs"
+              exit 1
+          fi
+          
+          python -m pip install --upgrade pip
+          pip install -r documentation/requirements.txt
+          
+          pushd documentation
+              mkdocs build --clean
+          popd
           
           git config --global user.email "${CI_EMAIL}"
           git config --global user.name "${CI_USERNAME}"
@@ -85,20 +111,53 @@ jobs:
           set +x
           mkdir -p ~/.ssh
           echo "${CI_PRIVATE_KEY}" | tr -d '\r' > ~/.ssh/id_rsa
-          chmod 700 ~/.ssh/id_rsa
+          chmod 600 ~/.ssh/id_rsa
           eval $(ssh-agent -s)
           ssh-add ~/.ssh/id_rsa
           set -x
           
-          mkdir -p /tmp/spring-content-gh-pages
-          git clone --branch gh-pages git@github.com:paulcwarren/spring-content.git /tmp/spring-content-gh-pages
+          PAGES_DIR=/tmp/spring-content-gh-pages
+          git clone "git@github.com:${GITHUB_REPOSITORY}.git" "${PAGES_DIR}"
+          pushd "${PAGES_DIR}"
+              if git ls-remote --heads origin gh-pages | grep -q gh-pages; then
+                  git checkout gh-pages
+              else
+                  git checkout --orphan gh-pages
+                  git rm -rf . 2>/dev/null || true
+              fi
+          popd
           
-          cp -R target/generated-docs/refs/* /tmp/spring-content-gh-pages/refs/
+          cp -R documentation/site/* "${PAGES_DIR}/"
+          mkdir -p "${PAGES_DIR}/refs"
+          prune_legacy_refs() {
+              local root="$1"
+              local dir base
+              if [[ -d "${root}/release" ]]; then
+                  for dir in "${root}/release"/*; do
+                      [[ -d "${dir}" ]] || continue
+                      base="$(basename "${dir}")"
+                      [[ "${base}" == 4.* ]] || rm -rf "${dir}"
+                  done
+              fi
+              if [[ -d "${root}/snapshot" ]]; then
+                  for dir in "${root}/snapshot"/*; do
+                      [[ -d "${dir}" ]] || continue
+                      base="$(basename "${dir}")"
+                      case "${base}" in
+                          2.*|3.*|2.x.x) rm -rf "${dir}" ;;
+                      esac
+                  done
+              fi
+          }
+          cp -R target/generated-docs/refs/* "${PAGES_DIR}/refs/"
+          prune_legacy_refs "${PAGES_DIR}/refs"
           
-          pushd /tmp/spring-content-gh-pages
+          pushd "${PAGES_DIR}"
               git add .
-              git commit -m "Publishing reference guides for ${GITHUB_REF}"
-              git push origin gh-pages
+              if ! git diff --staged --quiet; then
+                  git commit -m "Publishing site and reference guides for ${GITHUB_REF}"
+                  git push origin gh-pages
+              fi
           popd
         env:
           CI_USERNAME: ${{ secrets.CI_USERNAME }}

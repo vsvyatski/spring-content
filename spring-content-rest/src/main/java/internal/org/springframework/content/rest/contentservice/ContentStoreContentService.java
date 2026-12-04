@@ -164,7 +164,7 @@ public class ContentStoreContentService implements ContentService {
     @Override
     public void setContent(HttpServletRequest request, HttpServletResponse response, HttpHeaders headers,
                            Resource source, MediaType sourceMimeType, Resource target)
-        throws IOException, MethodNotAllowedException {
+        throws MethodNotAllowedException {
 
         if (sourceMimeType == null) {
             throw new BadRequestException("Missing Content-Type header");

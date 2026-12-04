@@ -4,6 +4,12 @@ import org.springframework.core.io.Resource;
 
 import static java.lang.String.format;
 
+/**
+ * Helpers for {@link AssociatedStoreResource} handling in REST store I/O.
+ *
+ * @author Vladimir Svyatski
+ * @since 4.1.0
+ */
 public final class AssociatedStoreResources {
 
     private AssociatedStoreResources() {

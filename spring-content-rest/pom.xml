@@ -11,6 +11,7 @@
   <artifactId>spring-content-rest</artifactId>
   <packaging>jar</packaging>
   <name>Spring Content REST</name>
+  <description>HTTP content endpoints and Spring Data REST integration for ContentStore services.</description>
 
   <dependencies>
     <dependency>

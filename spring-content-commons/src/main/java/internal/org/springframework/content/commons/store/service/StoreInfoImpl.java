@@ -6,6 +6,12 @@ import org.springframework.content.commons.storeservice.StoreInfo;
 import java.io.Serializable;
 import java.util.function.Supplier;
 
+/**
+ * Default {@link StoreInfo} implementation.
+ *
+ * @author Vladimir Svyatski
+ * @since 4.1.0
+ */
 public class StoreInfoImpl implements StoreInfo {
 
     private final Class<? extends Store<? extends Serializable>> storeInterface;

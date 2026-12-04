@@ -52,10 +52,6 @@ public class GridFsStoreResource implements Resource, WritableResource, Deletabl
         return requireFile().getUploadDate().getTime();
     }
 
-    public Object getId() throws IOException {
-        return requireFile().getId();
-    }
-
     @Override
     public boolean exists() {
         return findFile().isPresent();

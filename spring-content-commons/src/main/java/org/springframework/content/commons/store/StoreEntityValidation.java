@@ -14,6 +14,7 @@ import java.nio.ByteBuffer;
  * Validates content-store entity arguments at API boundaries.
  *
  * @author Vladimir Svyatski
+ * @since 4.1.0
  */
 public final class StoreEntityValidation {
 

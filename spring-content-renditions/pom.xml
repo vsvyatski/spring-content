@@ -12,6 +12,7 @@
   <artifactId>spring-content-renditions</artifactId>
   <packaging>jar</packaging>
   <name>Spring Content Renditions</name>
+  <description>Pluggable rendition framework and built-in content format converters.</description>
 
   <dependencies>
     <dependency>

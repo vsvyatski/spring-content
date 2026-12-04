@@ -39,7 +39,6 @@ import org.springframework.web.context.request.ServletWebRequest;
 import org.springframework.web.method.support.ModelAndViewContainer;
 
 import java.io.BufferedReader;
-import java.io.IOException;
 import java.io.Serializable;
 import java.lang.reflect.Method;
 import java.security.Principal;
@@ -339,7 +338,7 @@ public class DefaultEntityResolver implements EntityResolver {
         }
 
         @Override
-        public ServletInputStream getInputStream() throws IOException {
+        public ServletInputStream getInputStream() {
             return null;
         }
 
@@ -657,13 +656,19 @@ public class DefaultEntityResolver implements EntityResolver {
         }
     }
 
+    /**
+     * Signature stub matching Spring Data REST {@code RepositoryEntityController#getItemResource}; not a controller.
+     * {@link #resolveRootResourceInformation} reflects this method to obtain a {@link MethodParameter} for
+     * {@link RootResourceInformation}.
+     */
     public static class RepositoryEntityControllerFacade {
 
         @RequestMapping(value = "/{repository}/{id}", method = RequestMethod.GET)
         @SuppressWarnings("unused")
         public ResponseEntity<EntityModel<?>> getItemResource(
             @QuerydslPredicate RootResourceInformation resourceInformation) {
-            return null;
+            throw new UnsupportedOperationException(
+                "Stub for RootResourceInformation MethodParameter resolution only");
         }
     }
 }

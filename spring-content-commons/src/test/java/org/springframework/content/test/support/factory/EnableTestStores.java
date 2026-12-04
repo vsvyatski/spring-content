@@ -3,6 +3,7 @@ package org.springframework.content.test.support.factory;
 import org.springframework.beans.factory.FactoryBean;
 import org.springframework.content.commons.store.factory.AbstractStoreFactoryBeanTest.TestContentStoreFactory;
 import org.springframework.context.annotation.Import;
+import org.springframework.core.annotation.AliasFor;
 
 import java.lang.annotation.*;
 
@@ -20,6 +21,7 @@ public @interface EnableTestStores {
      *
      * @return the base package names
      */
+    @AliasFor("basePackages")
     String[] value() default {};
 
     /**
@@ -29,6 +31,7 @@ public @interface EnableTestStores {
      *
      * @return the base package names
      */
+    @AliasFor("value")
     String[] basePackages() default {};
 
     /**
@@ -47,6 +50,5 @@ public @interface EnableTestStores {
      *
      * @return content store factory bean class
      */
-    @SuppressWarnings("unused")
     Class<?> storeFactoryBeanClass() default TestContentStoreFactory.class;
 }

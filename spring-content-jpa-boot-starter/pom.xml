@@ -10,6 +10,7 @@
   <artifactId>spring-content-jpa-boot-starter</artifactId>
   <packaging>jar</packaging>
   <name>Spring Content JPA Boot Starter</name>
+  <description>Spring Boot starter for JPA BLOB storage and related autoconfiguration.</description>
 
   <dependencies>
     <dependency>

@@ -10,6 +10,7 @@
   <artifactId>spring-content-gcs</artifactId>
   <packaging>jar</packaging>
   <name>Spring Content Google Cloud Storage</name>
+  <description>Google Cloud Storage backend for Spring Content.</description>
 
   <dependencyManagement>
     <dependencies>

@@ -12,6 +12,7 @@
   <artifactId>spring-content-encryption</artifactId>
   <packaging>jar</packaging>
   <name>Spring Content Encryption</name>
+  <description>Encrypting ContentStore support and encryption engines for at-rest content.</description>
 
   <dependencies>
     <dependency>

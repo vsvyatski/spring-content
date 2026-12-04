@@ -17,6 +17,7 @@ import java.util.Objects;
  * Represents an input stream provided by a renderer as a resource.
  *
  * @author Vladimir Svyatski
+ * @since 4.1.0
  */
 @NullMarked
 public class RenderedResource extends InputStreamResource {
@@ -31,7 +32,7 @@ public class RenderedResource extends InputStreamResource {
     }
 
     @Override
-    public long contentLength() throws IOException {
+    public long contentLength() {
         return -1L;
     }
 

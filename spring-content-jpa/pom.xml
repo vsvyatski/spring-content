@@ -10,6 +10,7 @@
   <artifactId>spring-content-jpa</artifactId>
   <packaging>jar</packaging>
   <name>Spring Content JPA</name>
+  <description>JPA JDBC BLOB storage for entity-associated content on supported SQL databases.</description>
 
   <dependencies>
     <dependency>

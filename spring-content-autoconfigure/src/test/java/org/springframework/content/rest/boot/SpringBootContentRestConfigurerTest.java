@@ -7,14 +7,13 @@ import org.junit.jupiter.api.BeforeEach;
 import org.junit.jupiter.api.DisplayName;
 import org.junit.jupiter.api.Nested;
 import org.junit.jupiter.api.Test;
-import org.springframework.content.rest.config.RestConfiguration;
 import org.springframework.content.commons.store.SetContentParams.ContentDisposition;
 import org.springframework.content.commons.store.UnsetContentParams.Disposition;
+import org.springframework.content.rest.config.RestConfiguration;
 import org.springframework.http.MediaType;
 
 import java.net.URI;
 
-import static org.mockito.ArgumentMatchers.*;
 import static org.mockito.Mockito.*;
 
 public class SpringBootContentRestConfigurerTest {

@@ -24,6 +24,6 @@ public class PDFServiceImpl implements PDFService {
 
     @Override
     public void writeImage(BufferedImage bim, String format, OutputStream out) throws IOException {
-        ImageIOUtil.writeImage(bim, "jpeg", out);
+        ImageIOUtil.writeImage(bim, format, out);
     }
 }

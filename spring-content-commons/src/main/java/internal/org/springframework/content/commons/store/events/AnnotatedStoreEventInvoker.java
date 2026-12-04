@@ -24,6 +24,13 @@ import java.util.ArrayList;
 import java.util.Collections;
 import java.util.List;
 
+/**
+ * Dispatches store events to {@link org.springframework.content.commons.annotations.HandleBeforeSetContent} and related
+ * handler methods on {@link org.springframework.content.commons.annotations.StoreEventHandler} beans.
+ *
+ * @author Vladimir Svyatski
+ * @since 4.1.0
+ */
 public class AnnotatedStoreEventInvoker
     implements ApplicationListener<ApplicationEvent>, BeanPostProcessor {
 

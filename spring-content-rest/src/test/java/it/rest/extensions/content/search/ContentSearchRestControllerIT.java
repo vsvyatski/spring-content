@@ -52,7 +52,6 @@ import java.util.List;
 import java.util.UUID;
 
 import static org.assertj.core.api.Assertions.assertThat;
-import static org.mockito.ArgumentMatchers.*;
 import static org.mockito.Mockito.*;
 import static org.springframework.test.web.servlet.request.MockMvcRequestBuilders.get;
 import static org.springframework.test.web.servlet.result.MockMvcResultMatchers.status;
@@ -259,7 +258,7 @@ public class ContentSearchRestControllerIT {
             Method m = ReflectionUtils.findMethod(Searchable.class, "search", String.class, Pageable.class);
             PageRequest pageable = PageRequest.of(1, 1);
 
-            verify(reflectionService).invokeMethod(eq(m), any(), eq("else"), eq(pageable));
+            verify(reflectionService).invokeMethodReturning(eq(m), any(), eq("else"), eq(pageable));
         }
     }
 
@@ -282,7 +281,7 @@ public class ContentSearchRestControllerIT {
                 queryMethodsLookupStrategy = spy(new QueryMethodsEntityLookupStrategy());
                 controller.setQueryMethodsEntityLookupStrategy(queryMethodsLookupStrategy);
 
-                when(reflectionService.invokeMethod(any(), any(),
+                when(reflectionService.invokeMethodReturning(any(), any(),
                     eq("one"), isA(Pageable.class), eq(InternalResult.class)))
                     .thenReturn(Collections.emptyList());
             }
@@ -332,7 +331,7 @@ public class ContentSearchRestControllerIT {
                 sharedIds.add(entity.getId());
                 sharedIds.add(entity2.getId());
 
-                when(reflectionService.invokeMethod(any(), any(),
+                when(reflectionService.invokeMethodReturning(any(), any(),
                     eq("two"))).thenReturn(internalResults);
             }
 
@@ -395,7 +394,7 @@ public class ContentSearchRestControllerIT {
                 contentIds.add(orphanedContentId); // invalid id
                 contentIds.add(entity2.getContentId());
 
-                when(reflectionService.invokeMethod(any(), any(),
+                when(reflectionService.invokeMethodReturning(any(), any(),
                     eq("else"))).thenReturn(internalResults);
             }
 
@@ -439,7 +438,7 @@ public class ContentSearchRestControllerIT {
                 queryMethodsLookupStrategy = spy(new QueryMethodsEntityLookupStrategy());
                 controller.setQueryMethodsEntityLookupStrategy(queryMethodsLookupStrategy);
 
-                when(reflectionService.invokeMethod(any(), any(),
+                when(reflectionService.invokeMethodReturning(any(), any(),
                     eq("something"), isA(Pageable.class), eq(InternalResult.class)))
                     .thenReturn(Collections.emptyList());
             }
@@ -489,7 +488,7 @@ public class ContentSearchRestControllerIT {
                 contentIds.add(entity3.getContentId());
                 contentIds.add(entity4.getContentId());
 
-                when(reflectionService.invokeMethod(any(), any(),
+                when(reflectionService.invokeMethodReturning(any(), any(),
                     eq("else"))).thenReturn(internalResults);
             }
 
@@ -552,7 +551,7 @@ public class ContentSearchRestControllerIT {
                 contentIds.add(orphanedContentId); // invalid id
                 contentIds.add(entity3.getContentId());
 
-                when(reflectionService.invokeMethod(any(), any(),
+                when(reflectionService.invokeMethodReturning(any(), any(),
                     eq("else"))).thenReturn(internalResults);
             }
 
@@ -598,7 +597,7 @@ public class ContentSearchRestControllerIT {
             results.add(new CustomResult("12345", "<em>something else</em>", "foo1", "bar1"));
             results.add(new CustomResult("67890", "<em>else altogether</em>", "foo2", "bar2"));
 
-            when(reflectionService.invokeMethod(any(), any(),
+            when(reflectionService.invokeMethodReturning(any(), any(),
                 eq("else"))).thenReturn(results);
         }
 
@@ -656,7 +655,7 @@ public class ContentSearchRestControllerIT {
 
             results.add(new CustomResult("12345", "<em>something else</em>", "foo1", "bar1"));
 
-            when(reflectionService.invokeMethod(any(), any(),
+            when(reflectionService.invokeMethodReturning(any(), any(),
                 eq("else"), isA(Pageable.class))).thenReturn(results);
         }
 
@@ -715,7 +714,7 @@ public class ContentSearchRestControllerIT {
             contentIds.add(entity5.getContentId());
             contentIds.add(entity6.getContentId());
 
-            when(reflectionService.invokeMethod(any(), any(), eq("else"))).thenReturn(internalResults);
+            when(reflectionService.invokeMethodReturning(any(), any(), eq("else"))).thenReturn(internalResults);
         }
 
         @Test

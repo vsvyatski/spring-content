@@ -1,7 +1,5 @@
 package internal.org.springframework.content.rest.contentservice;
 
-import internal.org.springframework.content.rest.controllers.MethodNotAllowedException;
-import org.springframework.content.renditions.io.RenderedResource;
 import internal.org.springframework.content.rest.io.StoreResource;
 import internal.org.springframework.content.rest.mappings.StoreByteRangeHttpRequestHandler;
 import jakarta.servlet.http.HttpServletRequest;
@@ -11,6 +9,7 @@ import org.slf4j.Logger;
 import org.slf4j.LoggerFactory;
 import org.springframework.content.commons.io.DeletableResource;
 import org.springframework.content.commons.io.RangeableResource;
+import org.springframework.content.renditions.io.RenderedResource;
 import org.springframework.core.io.Resource;
 import org.springframework.core.io.WritableResource;
 import org.springframework.http.HttpHeaders;
@@ -89,7 +88,7 @@ public class StoreContentService implements ContentService {
 
     @Override
     public void setContent(HttpServletRequest request, HttpServletResponse response, HttpHeaders headers, Resource source, MediaType sourceMimeType, Resource target)
-        throws IOException, MethodNotAllowedException {
+        throws IOException {
 
         InputStream in = source.getInputStream();
         OutputStream out = ((WritableResource) target).getOutputStream();

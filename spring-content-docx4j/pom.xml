@@ -1,14 +1,16 @@
 <project xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xmlns="http://maven.apache.org/POM/4.0.0"
          xsi:schemaLocation="http://maven.apache.org/POM/4.0.0 http://maven.apache.org/xsd/maven-4.0.0.xsd">
   <modelVersion>4.0.0</modelVersion>
-  <artifactId>spring-content-docx4j</artifactId>
-  <packaging>jar</packaging>
-
   <parent>
     <groupId>io.github.vsvyatski</groupId>
     <artifactId>spring-content</artifactId>
     <version>${revision}</version>
   </parent>
+
+  <artifactId>spring-content-docx4j</artifactId>
+  <packaging>jar</packaging>
+  <name>Spring Content Docx4j</name>
+  <description>Docx4j converters that render Word documents to text, HTML, and PDF for renditions.</description>
 
   <dependencies>
     <dependency>

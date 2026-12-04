@@ -5,6 +5,7 @@ import internal.org.springframework.content.mongo.config.MongoStoreConfiguration
 import internal.org.springframework.content.mongo.config.MongoStoreFactoryBean;
 import org.springframework.beans.factory.FactoryBean;
 import org.springframework.context.annotation.Import;
+import org.springframework.core.annotation.AliasFor;
 
 import java.lang.annotation.*;
 
@@ -20,6 +21,7 @@ public @interface EnableMongoStores {
      * declarations e.g.: {@code @EnableJpaRepositories("org.my.pkg")} instead of
      * {@code @EnableJpaRepositories(basePackages="org.my.pkg")}.
      */
+    @AliasFor("basePackages")
     String[] value() default {};
 
     /**
@@ -27,6 +29,7 @@ public @interface EnableMongoStores {
      * (and mutually exclusive with) this attribute. Use {@link #basePackageClasses()} for
      * a type-safe alternative to String-based package names.
      */
+    @AliasFor("value")
     String[] basePackages() default {};
 
     /**

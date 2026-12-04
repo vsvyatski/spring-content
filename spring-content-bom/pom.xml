@@ -12,6 +12,7 @@
   <artifactId>spring-content-bom</artifactId>
   <packaging>pom</packaging>
   <name>Spring Content BOM</name>
+  <description>Bill of Materials aligning Spring Content artifact versions for Maven and Gradle.</description>
 
   <dependencyManagement>
     <dependencies>

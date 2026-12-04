@@ -30,23 +30,22 @@ Spring Content MongoDB Stores are enabled with the following Java Config.
 ----
 @Configuration
 @EnableMongoStores
-public static class ApplicationConfig extends AbstractMongoConfiguration { <1> 
+public static class ApplicationConfig extends AbstractMongoConfiguration { <1>
 
-  	@Override
-  	protected String getDatabaseName() {
-  		return "database";
-  	}
+ 	@Override
+ 	protected String getDatabaseName() {
+ 	  return "database";
+ 	}
 
 	@Override
-  	public Mongo mongo() throws Exception {
-  		return new Mongo();
-  	}
+ 	public Mongo mongo() throws Exception {
+ 		return new Mongo();
+ 	}
 
 	@Bean
 	public GridFsTemplate gridFsTemplate() throws Exception {			<2>
 		return new GridFsTemplate(mongoDbFactory(), mappingMongoConverter());
 	}
-	
 }
 ----
 <1> For ease of use we extend Spring Data MongoDB's `AbstractMongoConfiguration` to set the container up for all of the required foundational MongoDB beans

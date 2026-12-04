@@ -113,8 +113,6 @@ public abstract class AbstractStoreBeanDefinitionRegistrar
             registry.registerBeanDefinition("annotatedStoreEventHandler", annotatedStoreEventHandlerDef);
         }
 
-        createOperationsBean(registry);
-
         registerContentStoreBeanDefinitions(importingClassMetadata, registry);
     }
 
@@ -214,17 +212,15 @@ public abstract class AbstractStoreBeanDefinitionRegistrar
     }
 
     @SuppressWarnings("unchecked")
-    protected Class<? extends Store<? extends Serializable>> loadStoreClass(ConfigurableListableBeanFactory registry,
-                                                                            BeanDefinition definition) throws ClassNotFoundException {
+    protected Class<? extends Store<? extends Serializable>> loadStoreClass(
+        ConfigurableListableBeanFactory registry, BeanDefinition definition) throws ClassNotFoundException {
+        
         Class<?> candidateStoreClass = ClassUtils.forName(Objects.requireNonNull(definition.getBeanClassName()),
             registry.getBeanClassLoader());
         if (!Store.class.isAssignableFrom(candidateStoreClass) && !ReactiveContentStore.class.isAssignableFrom(candidateStoreClass)) {
             throw new IllegalStateException(String.format("Store class %s is not assignable from Store or ReactiveContentStore", definition.getBeanClassName()));
         }
         return (Class<? extends Store<? extends Serializable>>) candidateStoreClass;
-    }
-
-    protected void createOperationsBean(BeanDefinitionRegistry registry) {
     }
 
     private void registerStoreFragmentImplementation(BeanDefinitionRegistry registry, AnnotationMetadata source, StoreFragmentDefinition fragmentDefinition, Class<?> storeInterfaceClass, Class<?> domainClass, Class<?> idClass) {

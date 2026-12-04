@@ -30,7 +30,6 @@ public class ContentStoreIT {
     protected NestedDualContentJpaStringIdRepository claimRepo;
     protected NestedDualContentJpaStringIdStore claimFormStore;
     protected NestedDualContentJpaStringIdEntity claim;
-    protected Object id;
     // for Postgres (large object api operations must be in a transaction)
     private PlatformTransactionManager ptm;
     private AnnotationConfigApplicationContext context;
@@ -113,16 +112,12 @@ public class ContentStoreIT {
                     assertThat(existingClaim.getClaimForm().getRenditionLen()).isEqualTo(0L);
 
                     // double-check the content got removed
-                    InputStream content = doInTransaction(ptm,
-                        () -> claimFormStore.getContent(existingClaim, PropertyPath.from("claimForm/content")));
-                    InputStream renditionContent = doInTransaction(ptm,
-                        () -> claimFormStore.getContent(existingClaim, PropertyPath.from("claimForm/rendition")));
-                    try {
-                        assertNullInputStream(content);
-                        assertNullInputStream(renditionContent);
-                    } finally {
-                        IOUtils.closeQuietly(content);
-                    }
+                    runInTransaction(ptm, () -> {
+                        assertNullInputStream(
+                            claimFormStore.getContent(existingClaim, PropertyPath.from("claimForm/content")));
+                        assertNullInputStream(
+                            claimFormStore.getContent(existingClaim, PropertyPath.from("claimForm/rendition")));
+                    });
                 }
             }
         }
@@ -321,12 +316,9 @@ public class ContentStoreIT {
                     boot(configClass);
                     setInitialContent();
 
-                    id = claim.getClaimForm().getContentId();
                     claimFormStore.unsetContent(claim, PropertyPath.from("claimForm/content"));
                     claimFormStore.unsetContent(claim, PropertyPath.from("claimForm/rendition"));
                     claim = claimRepo.save(claim);
-                    NestedDualContentJpaEmbeddable deletedClaimForm = new NestedDualContentJpaEmbeddable();
-                    deletedClaimForm.setContentId((String) id);
 
                     // content
                     runInTransaction(ptm, () -> {
@@ -368,11 +360,8 @@ public class ContentStoreIT {
                     boot(configClass);
                     setInitialContent();
 
-                    id = claim.getClaimForm().getContentId();
                     claimFormStore.unsetContent(claim, PropertyPath.from("claimForm/content"), new UnsetContentParams(UnsetContentParams.Disposition.Keep));
                     claim = claimRepo.save(claim);
-                    NestedDualContentJpaEmbeddable deletedClaimForm = new NestedDualContentJpaEmbeddable();
-                    deletedClaimForm.setContentId((String) id);
 
                     // content
                     runInTransaction(ptm, () -> {

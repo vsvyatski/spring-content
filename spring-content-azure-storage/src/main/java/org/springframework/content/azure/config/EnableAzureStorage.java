@@ -5,6 +5,7 @@ import internal.org.springframework.content.azure.config.AzureStorageFactoryBean
 import internal.org.springframework.content.azure.config.AzureStorageRegistrar;
 import org.springframework.beans.factory.FactoryBean;
 import org.springframework.context.annotation.Import;
+import org.springframework.core.annotation.AliasFor;
 
 import java.lang.annotation.*;
 
@@ -22,6 +23,7 @@ public @interface EnableAzureStorage {
      *
      * @return base packages
      */
+    @AliasFor("basePackages")
     String[] value() default {};
 
     /**
@@ -31,6 +33,7 @@ public @interface EnableAzureStorage {
      *
      * @return base packages
      */
+    @AliasFor("value")
     String[] basePackages() default {};
 
     /**

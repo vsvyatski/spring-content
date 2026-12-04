@@ -56,11 +56,11 @@ import java.util.Map;
 public class RestConfiguration implements InitializingBean {
 
     private static final URI NO_URI = URI.create("");
-    public static boolean OVERWRITE_EXISTING_CONTENT_DEFAULT = true;
-    public static ContentDisposition SET_CONTENT_CONTENT_DISPOSITION_DEFAULT = ContentDisposition.Overwrite;
-    public static Disposition UNSET_CONTENT_CONTENT_DISPOSITION_DEFAULT = Disposition.Remove;
-    public static boolean FULLY_QUALIFIED_DEFAULTS_DEFAULT = true;
-    public static boolean SHORTCUT_LINKS_DEFAULT = true;
+    public static final boolean OVERWRITE_EXISTING_CONTENT_DEFAULT = true;
+    public static final ContentDisposition SET_CONTENT_CONTENT_DISPOSITION_DEFAULT = ContentDisposition.Overwrite;
+    public static final Disposition UNSET_CONTENT_CONTENT_DISPOSITION_DEFAULT = Disposition.Remove;
+    public static final boolean FULLY_QUALIFIED_DEFAULTS_DEFAULT = true;
+    public static final boolean SHORTCUT_LINKS_DEFAULT = true;
     @Autowired
     private ApplicationContext context;
 
@@ -257,6 +257,11 @@ public class RestConfiguration implements InitializingBean {
         }
     }
 
+    /**
+     * Applies registered {@link ContentRestConfigurer} callbacks before content REST mappings are used.
+     *
+     * @since 4.1.0
+     */
     public void ensureContentRestConfigured() {
         applyContentRestConfigurers();
     }

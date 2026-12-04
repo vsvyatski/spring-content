@@ -1,7 +1,7 @@
 == Store Links
 
-For each Spring Resource associated with an Entity, Spring Content REST will generate a fully-qualified link and inject it into the Entity's 
-Spring Data REST HAL response. 
+For each Spring Resource associated with an Entity, Spring Content REST will generate a fully-qualified link and inject it into the Entity's
+Spring Data REST HAL response.
 
 Given the following domain model, Repository and Store:
 
@@ -51,22 +51,22 @@ Spring Content REST will inject the following link:
 ----
 ====
 
-Where the linkrel is named after the content property and the link URI is the fully-qualified URI of that content property.
+Where the linkRel is named after the content property and the link URI is the fully-qualified URI of that content property.
 
 === Customizing the link relation
 
-Sometimes it can be useful to configure the linkrel for a content property.  This is done by specifying the `linkRel` attribute on 
+Sometimes it can be useful to configure the linkRel for a content property.  This is done by specifying the `linkRel` attribute on
 the StoreRestResource, as follows:
 
 ====
 [source, java]
 ----
-  @StoreRestResource(linkRel="custom-linkrel")
+  @StoreRestResource(linkRel="custom-linkRel")
   public interface DvdStore extends ContentStore<Dvd, UUID> {}
 ----
 ====
 
-This will result in the following linkrel instead:
+This will result in the following linkRel instead:
 
 ====
 [source, java]
@@ -78,14 +78,14 @@ This will result in the following linkrel instead:
     "dvd" : {
       ...
     },
-    "custom-linkrel/video" : {
+    "custom-linkRel/video" : {
       "href" : "http://localhost:8080/dvds/1/video"
     }
   }
 ----
 ====
 
-The linkrel can be further customized by specifying the `linkRel` attribute on
+The linkRel can be further customized by specifying the `linkRel` attribute on
 the `@RestResource` placed on any field contributing to the path up-to and including the
 @ContentId field, as follows:
 
@@ -113,12 +113,12 @@ the `@RestResource` placed on any field contributing to the path up-to and inclu
 
   public interface DvdRepository extends CrudRepository<Dvd, Long> {}
 
-  @StoreRestResource(linkRel="custom-linkrel")
+  @StoreRestResource(linkRel="custom-linkRel")
   public interface DvdStore extends ContentStore<Dvd, UUID> {}
 ----
 ====
 
-Resulting in the following lnkrel:-
+Resulting in the following linkRel:-
 
 ====
 [source, java]
@@ -130,7 +130,7 @@ Resulting in the following lnkrel:-
     "dvd" : {
       ...
     },
-    "custom-linkrel/movie" : {
+    "custom-linkRel/movie" : {
       "href" : "http://localhost:8080/dvds/1/video"
     }
   }
@@ -167,7 +167,7 @@ the `@RestResource` placed on any field contributing to the path up-to and inclu
 
   public interface DvdRepository extends CrudRepository<Dvd, Long> {}
 
-  @StoreRestResource(linkRel="custom-linkrel")
+  @StoreRestResource(linkRel="custom-linkRel")
   public interface DvdStore extends ContentStore<Dvd, UUID> {}
 ----
 ====
@@ -184,7 +184,7 @@ Resulting in the following lnk:-
     "dvd" : {
       ...
     },
-    "custom-linkrel/movie" : {
+    "custom-linkRel/movie" : {
       "href" : "http://localhost:8080/dvds/1/movie"
     }
   }

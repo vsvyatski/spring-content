@@ -10,6 +10,7 @@
   <artifactId>spring-content-rest-boot-starter</artifactId>
   <packaging>jar</packaging>
   <name>Spring Content REST Boot Starter</name>
+  <description>Spring Boot starter for content REST endpoints and related autoconfiguration.</description>
 
   <dependencies>
     <dependency>

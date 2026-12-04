@@ -184,7 +184,7 @@ public class ContentSearchRestController {
         }
 
         Object[] argValues = (pageable.unpagedIfDefault().isUnpaged()) ? new String[]{keywords[0]} : new Object[]{keywords[0], pageable.getPageable()};
-        Iterable<?> intermediateResults = (Iterable<?>) reflectionService.invokeMethod(method, store, argValues);
+        Iterable<?> intermediateResults = (Iterable<?>) reflectionService.invokeMethodReturning(method, store, argValues);
 
         if (intermediateResults == null || !intermediateResults.iterator().hasNext()) {
             return CollectionModel.empty();

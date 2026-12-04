@@ -17,6 +17,7 @@ import static java.lang.String.format;
  * metadata still references a content id.
  *
  * @author Vladimir Svyatski
+ * @since 4.1.0
  */
 public final class ContentStoreGetContentSupport {
 

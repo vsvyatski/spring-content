@@ -19,7 +19,6 @@ import java.io.IOException;
 import java.io.InputStream;
 
 import static org.assertj.core.api.Assertions.assertThat;
-import static org.mockito.ArgumentMatchers.*;
 import static org.mockito.Mockito.*;
 import static org.springframework.content.test.support.TestSupportData.SAMPLE_CONTENT_ID;
 import static org.springframework.content.test.support.TestSupportData.SAMPLE_SHORT_CONTENT_ID;

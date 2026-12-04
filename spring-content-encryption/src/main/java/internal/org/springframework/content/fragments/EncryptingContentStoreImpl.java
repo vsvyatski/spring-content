@@ -10,6 +10,7 @@ import org.springframework.content.commons.mappingcontext.MappingContext;
 import org.springframework.content.commons.property.PropertyPath;
 import org.springframework.content.commons.store.*;
 import org.springframework.content.encryption.config.EncryptingContentStoreConfigurer;
+import org.springframework.content.encryption.store.EncryptingContentStore;
 import org.springframework.core.ResolvableType;
 import org.springframework.core.io.InputStreamResource;
 import org.springframework.core.io.Resource;
@@ -23,7 +24,7 @@ import java.io.Serializable;
  */
 @NullMarked
 public class EncryptingContentStoreImpl<S, SID extends Serializable>
-    implements ContentStore<S, SID>, ContentStoreAware {
+    implements ContentStore<S, SID>, EncryptingContentStore<S>, ContentStoreAware {
 
     private final MappingContext mappingContext;
     private final ListableBeanFactory beanFactory;

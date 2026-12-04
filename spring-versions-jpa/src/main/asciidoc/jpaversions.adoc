@@ -5,8 +5,8 @@ module provides these capabilities.
 
 Spring Versions JPA can be used with the following storage modules:
 
-- https://github.com/paulcwarren/spring-content/spring-content-fs[Spring Content File System]
-- https://github.com/paulcwarren/spring-content/spring-content-s3[Spring Content S3]
+- https://github.com/vsvyatski/spring-content/tree/main/spring-content-fs[Spring Content File System]
+- https://github.com/vsvyatski/spring-content/tree/main/spring-content-s3[Spring Content S3]
 
 = Getting Started
 
@@ -15,7 +15,7 @@ Spring Versions JPA can be used with the following storage modules:
 Spring Versions are enhancements to Spring Data that extend the existing optimistic locking semantics of Entities to
 any associated Spring Content Resources and also adds user-facing pessimistic locking and versioning semantics to
 Entities and their Content through a new `LockingAndVersioningRepository` interface defined in the base module
-https://github.com/paulcwarren/spring-content/spring-versions-jpa[Spring Version Commons].
+https://github.com/vsvyatski/spring-content/tree/main/spring-versions-commons[Spring Versions Commons].
 
 Spring Versions JPA is the JPA-based implementation of these enhancements.
 
@@ -30,8 +30,8 @@ with a Spring Boot application.  Add the `spring-versions-jpa-boot-starter` to t
 ----
 dependencies {
     ...
-    compile("com.github.paulcwarren:spring-versions-jpa-boot-starter:${version}")
-	... 
+    implementation("io.github.vsvyatski:spring-versions-jpa-boot-starter:${version}")
+	...
 }
 ----
 ====
@@ -63,8 +63,8 @@ Spring Versions JPA to a non-Spring Boot project, add the `spring-versions-jpa` 
 ----
 dependencies {
     ...
-    compile("com.github.paulcwarren:spring-versions-jpa:${version}")
-	... 
+    implementation("io.github.vsvyatski:spring-versions-jpa:${version}")
+	...
 }
 ----
 ====
@@ -131,7 +131,7 @@ public class LockingAndVersioningConfig {
 ====
 
 IMPORTANT: This step is unnecessary if you are using Spring Boot as it will automatically enable Spring Versions JPA
-when you place `com.github.paulcwarren:spring-versions-jpa-boot-starter` on your application's classpath and your application
+when you place `io.github.vsvyatski:spring-versions-jpa-boot-starter` on your application's classpath and your application
 is annotated as a `@SpringBootApplication`.
 
 Configure the Spring Content Storage module by adding the package `org.springframework.versions` to your
@@ -167,7 +167,8 @@ Entities and associated Spring Content Resources.
 == Optimistic Locking
 
 Once configured (see Configuring Spring Versions JPA) optimistic locking semantics are automatically extended to Spring
-Content Resource's associated with https://docs.oracle.com/javaee/7/tutorial/persistence-locking001.htm[@Version]ed
+Content Resource's associated with
+https://jakarta.ee/specifications/persistence/3.2/jakarta-persistence-spec-3.2.html#locking-optimistic[@Version]ed
 Spring Data Entities.
 
 As a result any `ContentStore` operation that is attempted on an out-of-date Entity, that with an out-of-date @Version
@@ -306,7 +307,7 @@ public class Document {
     private Long id;
 
     @Version
-    private Long vstamp;
+    private Long vStamp;
 
     @ContentId
     private UUID contentId;
@@ -337,5 +338,3 @@ public class Document {
 }
 ----
 ====
-
-

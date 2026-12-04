@@ -7,8 +7,12 @@ import org.springframework.core.convert.converter.ConverterRegistry;
  * on a backend {@linkplain org.springframework.content.commons.utils.PlacementService placement service}.
  *
  * @author Vladimir Svyatski
+ * @since 4.1.0
  */
 public interface StorageConfigurer {
 
+    /**
+     * Registers storage-specific {@link org.springframework.core.convert.converter.Converter} types.
+     */
     void configureStorageConverters(ConverterRegistry registry);
 }

@@ -1,0 +1,64 @@
+site_name: Content Services for Spring
+site_url: https://vsvyatski.github.io/spring-content/
+repo_url: https://github.com/vsvyatski/spring-content
+repo_name: vsvyatski/spring-content
+edit_uri: edit/develop/documentation/docs/
+
+theme:
+  name: material
+  palette:
+    - media: "(prefers-color-scheme: light)"
+      scheme: default
+      primary: green
+      accent: green
+      toggle:
+        icon: material/brightness-7
+        name: Switch to dark mode
+    - media: "(prefers-color-scheme: dark)"
+      scheme: slate
+      primary: green
+      accent: green
+      toggle:
+        icon: material/brightness-4
+        name: Switch to light mode
+  features:
+    - navigation.sections
+    - navigation.expand
+    - navigation.top
+    - search.suggest
+    - search.highlight
+    - content.action.edit
+
+validation:
+  links:
+    not_found: info
+
+plugins:
+  - search
+
+markdown_extensions:
+  - admonition
+  - md_in_html
+  - tables
+  - attr_list
+  - pymdownx.highlight:
+      anchor_linenums: true
+  - pymdownx.superfences
+  - pymdownx.snippets:
+      url_download: true
+      check_paths: true
+      url_timeout: 30
+      base_path:
+        - docs
+        - docs/_includes
+
+nav:
+  - Home: index.md
+  - Guides:
+      - Java API: spring-content-fs-docs.md
+      - REST API: spring-content-rest-docs.md
+      - Renditions: spring-content-with-renditions-docs.md
+      - Fulltext: spring-content-with-fulltext-docs.md
+      - Versions: spring-content-with-versions-docs.md
+      - RBAC: spring-content-with-rbac-docs.md
+      - Encryption: spring-content-with-encryption-docs.md

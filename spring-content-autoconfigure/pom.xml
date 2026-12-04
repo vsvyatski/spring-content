@@ -10,6 +10,9 @@
   <artifactId>spring-content-autoconfigure</artifactId>
   <packaging>jar</packaging>
   <name>Spring Content Autoconfigure</name>
+  <description>
+    Spring Boot autoconfiguration for Spring Content storage, REST, search, renditions, and JPA versioning.
+  </description>
 
   <dependencies>
     <dependency>

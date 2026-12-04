@@ -144,7 +144,7 @@ public class FileSystemStoreIT {
 
             assertThat(genericResource.exists()).isTrue();
             try (InputStream expected = TestSupportData.sampleTextStream()) {
-                try (InputStream actual = genericResource.getInputStream()) {
+                try (InputStream actual = Objects.requireNonNull(genericResource).getInputStream()) {
                     assertThat(IOUtils.contentEquals(expected, actual)).isTrue();
                 }
             }
@@ -157,7 +157,7 @@ public class FileSystemStoreIT {
 
             assertThat(genericResource.exists()).isTrue();
             try (InputStream expected = TestSupportData.sampleUpdatedTextStream()) {
-                try (InputStream actual = genericResource.getInputStream()) {
+                try (InputStream actual = Objects.requireNonNull(genericResource).getInputStream()) {
                     assertThat(IOUtils.contentEquals(expected, actual)).isTrue();
                 }
             }
@@ -207,11 +207,12 @@ public class FileSystemStoreIT {
         @Test
         void shouldNotHonorByteRanges() throws IOException {
             associateBoth();
-            try (OutputStream os = ((WritableResource) genericResource).getOutputStream()) {
+            try (OutputStream os = ((WritableResource) Objects.requireNonNull(genericResource)).getOutputStream()) {
                 os.write("Hello Client-side World!".getBytes());
             }
 
-            Resource r = store.getResource(entity, PropertyPath.from("content"), new GetResourceParams("5-10"));
+            Resource r = Objects.requireNonNull(
+                store.getResource(entity, PropertyPath.from("content"), new GetResourceParams("5-10")));
             try (InputStream is = r.getInputStream()) {
                 assertThat(IOUtils.toString(is, Charset.defaultCharset())).isEqualTo("Hello Client-side World!");
             }

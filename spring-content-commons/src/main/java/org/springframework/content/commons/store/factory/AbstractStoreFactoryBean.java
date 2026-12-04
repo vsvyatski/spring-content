@@ -27,16 +27,6 @@ public abstract class AbstractStoreFactoryBean implements BeanFactoryAware, Init
     FactoryBean<Store<? extends Serializable>>,
     ApplicationEventPublisherAware, StoreFactory {
 
-    protected static boolean REACTIVE_STORAGE = false;
-
-    static {
-        try {
-            Class.forName("org.springframework.web.reactive.config.WebFluxConfigurationSupport");
-            REACTIVE_STORAGE = true;
-        } catch (ClassNotFoundException ignored) {
-        }
-    }
-
     private final Class<? extends Store<? extends Serializable>> storeInterface;
     private ClassLoader classLoader;
     private ApplicationEventPublisher publisher;
@@ -140,7 +130,7 @@ public abstract class AbstractStoreFactoryBean implements BeanFactoryAware, Init
     }
 
     @Override
-    public void afterPropertiesSet() throws Exception {
+    public void afterPropertiesSet() {
         initAndReturn();
     }
 

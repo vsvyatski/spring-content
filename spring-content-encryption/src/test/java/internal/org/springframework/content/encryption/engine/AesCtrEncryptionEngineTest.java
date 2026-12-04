@@ -13,6 +13,7 @@ import java.io.IOException;
 import java.io.InputStream;
 import java.nio.ByteBuffer;
 import java.util.Arrays;
+import java.util.HexFormat;
 
 import static org.assertj.core.api.Assertions.assertThat;
 
@@ -37,6 +38,12 @@ public class AesCtrEncryptionEngineTest {
 
     private static final byte[] PLAINTEXT = concat(BLOCK_1_PLAIN, BLOCK_2_PLAIN, BLOCK_3_PLAIN, BLOCK_4_PLAIN);
     private static final byte[] CIPHERTEXT = concat(BLOCK_1_CIPHER, BLOCK_2_CIPHER, BLOCK_3_CIPHER, BLOCK_4_CIPHER);
+
+    private static final HexFormat SPACED_HEX = HexFormat.ofDelimiter(" ");
+
+    private static byte[] hexBytes(String spacedPairs) {
+        return SPACED_HEX.parseHex(spacedPairs);
+    }
 
     private static byte[] concat(byte[]... blocks) {
         var totalLength = Arrays.stream(blocks).mapToInt(b -> b.length).sum();
@@ -98,7 +105,7 @@ public class AesCtrEncryptionEngineTest {
                 var engine = new AesCtrEncryptionEngine(128);
                 EncryptionParameters params = new EncryptionParameters(
                     new SecretKeySpec(KEY, "AES"),
-                    DatatypeConverter.parseHexBinary("000000f3f4f5f6f7f8f9fafbfcfdfeff")
+                    hexBytes("00 00 00 f3 f4 f5 f6 f7 f8 f9 fa fb fc fd fe ff")
                 );
 
                 var encrypted = engine.encrypt(new ByteArrayInputStream(PLAINTEXT), params);
@@ -120,7 +127,7 @@ public class AesCtrEncryptionEngineTest {
 
                 EncryptionParameters params = new EncryptionParameters(
                     new SecretKeySpec(KEY, "AES"),
-                    DatatypeConverter.parseHexBinary("4ffffffffffffffffffffffffffffffe")
+                    hexBytes("4f ff ff ff ff ff ff ff ff ff ff ff ff ff ff fe")
                 );
 
                 var encrypted = engine.encrypt(new ByteArrayInputStream(PLAINTEXT), params);
@@ -142,7 +149,7 @@ public class AesCtrEncryptionEngineTest {
 
                 EncryptionParameters params = new EncryptionParameters(
                     new SecretKeySpec(KEY, "AES"),
-                    DatatypeConverter.parseHexBinary("fffffffffffffffffffffffffffffffe")
+                    hexBytes("ff ff ff ff ff ff ff ff ff ff ff ff ff ff ff fe")
                 );
 
                 var encrypted = engine.encrypt(new ByteArrayInputStream(PLAINTEXT), params);

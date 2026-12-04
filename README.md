@@ -7,41 +7,53 @@ with Spring Data/REST it allows content to be associated with Spring Data Entiti
 integration with Apache Solr for fulltext indexing and search capabilities. The Renditions module provides a pluggable
 renditions framework and several out-of-the-box renderers that can render stored content in several different formats.
 
+This repository is a personal fork of
+[Paul Warren's Spring Content](https://github.com/paulcwarren/spring-content). I keep it working for my own projects and
+publish occasional releases to Maven Central, but I am not actively developing or maintaining it as a product. There is
+no roadmap, no chat, no issue triage, and no feature requests. If the code or artifacts help you, use them under the
+license.
+
+## Maven Central
+
+Stable artifacts are on [Maven Central](https://central.sonatype.com/) under `io.github.vsvyatski`. The current release
+line is **4.1.0** (`4.0.x` remains available). The reactor builds at **4.1.0** (`${revision}`); later releases depend
+on my own needs, not a schedule.
+
+Import the BOM (set `${spring-content.version}` to the release you use, for example `4.1.0`):
+
+```xml
+<dependencyManagement>
+  <dependencies>
+    <dependency>
+      <groupId>io.github.vsvyatski</groupId>
+      <artifactId>spring-content-bom</artifactId>
+      <version>${spring-content.version}</version>
+      <type>pom</type>
+      <scope>import</scope>
+    </dependency>
+  </dependencies>
+</dependencyManagement>
+```
+
+Then add module artifacts (for example `spring-content-jpa-boot-starter`) without a version. Browse coordinates on
+[Central](https://central.sonatype.com/search?q=g:io.github.vsvyatski).
+
 ## Getting help
 
-Having trouble with Spring Content? We'd like to help!
+There is no support channel for this fork. Useful starting points:
 
-* Check the [reference documentation](https://paulcwarren.github.io/spring-content/).
-* Learn the Spring basics -- Spring Content builds on many other Spring projects, check the
-  [spring.io](https://spring.io) website for a wealth of reference documentation. If you are just starting out with
-  Spring, try one of the [spring.io guides](https://spring.io/guides).
-* If you are upgrading, read [UPGRADING.md](UPGRADING.md) and the
-  [release notes](https://github.com/paulcwarren/spring-content/releases)
-  for upgrade instructions and "new and noteworthy" features.
-* Ask a question - we monitor our
-  [Gitter room](https://gitter.im/spring-content/Lobby?utm_source=badge&utm_medium=badge&utm_campaign=pr-badge&utm_content=badge)
-  for questions.
-* Report bugs with Spring Content
-  at [github.com/paulcwarren/spring-content/issues](https://github.com/paulcwarren/spring-content/issues).
+* Build reference documentation locally (`-P docs`; see below) or read module sources under `*/src/main/asciidoc/`.
+* Learn the Spring basics — Spring Content builds on many other Spring projects; the [spring.io](https://spring.io)
+  website has reference documentation. If you are new to Spring, try the [spring.io guides](https://spring.io/guides).
+* If you are upgrading, read [UPGRADING.md](UPGRADING.md) and [CHANGELOG.md](CHANGELOG.md) (releases from 4.0.0).
 
-## Reporting Issues
-
-Spring Content uses GitHub's integrated issue tracking system to record bugs and feature requests. If you want to raise
-an issue, please follow the recommendations below:
-
-* Before you log a bug, please [search the issue tracker](https://github.com/paulcwarren/spring-content/issues)
-  to see if someone has already reported the problem.
-* If the issue doesn't already exist, [create a new issue](https://github.com/paulcwarren/spring-content/issues/new).
-* Please provide as much information as possible with the issue report, we'd like to know the version of Spring Content
-  that you are using, as well as your Operating System and JVM version.
-* If you need to paste code, or include a stack trace use Markdown `` ``` `` escapes before and after your text.
-* If possible try to create a test case or project that replicates the issue.
+Published reference HTML for this fork starts at **4.1.0** ([GitHub Pages](https://vsvyatski.github.io/spring-content/)
+and `mvn -P docs`). Upgrade notes from older lines are in [UPGRADING.md](UPGRADING.md).
 
 ## Building from Source
 
-You don't have to build from source to use Spring Content (binaries in https://repo.maven.apache.org/maven2/), but if
-you want to try out the latest and greatest, Spring Content can be easily built with the
-[maven wrapper](https://github.com/takari/maven-wrapper). You also need JDK 17.
+You do not need to build from source for released versions on Maven Central (see above). To work from this tree, build
+with the [Maven wrapper](https://github.com/takari/maven-wrapper). You need JDK 17 or higher to build.
 
 ```
 $ [AWS_REGION=us-west-1] ./mvnw [-P tests] clean install
@@ -49,17 +61,13 @@ $ [AWS_REGION=us-west-1] ./mvnw [-P tests] clean install
 
 where:
 
-- AWS_REGION is already set when developer inside
-  our [devcontainer](https://github.com/paulcwarren/spring-content/blob/main/.devcontainer/devcontainer.json). Give it a
-  go inside a [Codespace](https://github.com/codespaces/new).
-- the optional `-P tests` invokes the maven build with integration (*IT.java) tests as well as units (default).
+- `AWS_REGION` is set in the
+  [devcontainer](https://github.com/vsvyatski/spring-content/blob/main/.devcontainer/devcontainer.json) when developing
+  in a container.
+- the optional `-P tests` profile runs integration tests (`*IT.java`) as well as unit tests (default).
 
 If you want to build with the regular `mvn` command, you will need
-[Maven v3.9.0 or above](https://maven.apache.org/run-maven/index.html).
-
-_Also see [CONTRIBUTING.md](CONTRIBUTING.md) if you wish to submit pull requests, and in particular please fill out
-the [Contributor's License Agreement](https://cla-assistant.io/paulcwarren/spring-content) before your first change,
-however trivial._
+[Maven v3.10.0 or above](https://maven.apache.org/run-maven/index.html).
 
 #### Building reference documentation
 
@@ -73,14 +81,10 @@ TIP: The generated documentation is available from `spring-content/target/genera
 
 ## Guides
 
-The [https://paulcwarren.github.io/spring-content/](https://paulcwarren.github.io/spring-content/) site contains several
-guides that show how to use Spring Content step-by-step:
+Upstream step-by-step guides (may not match this fork exactly):
 
-* [Getting Started with Spring Content](https://paulcwarren.github.io/spring-content/spring-content-fs-docs/) is a
-  very basic guide that shows you how to create a simple application, backed by a filesystem-based content store.
-* [Getting Started with Spring Content REST](https://paulcwarren.github.io/spring-content/spring-content-rest-docs/) is
-  a guide that shows you how to create a REST Content Service backed by a filesystem-based content store
-  can be configured.
+* [Getting Started with Spring Content](https://paulcwarren.github.io/spring-content/spring-content-fs-docs/)
+* [Getting Started with Spring Content REST](https://paulcwarren.github.io/spring-content/spring-content-rest-docs/)
 
 ## License
 

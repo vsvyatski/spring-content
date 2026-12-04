@@ -10,6 +10,7 @@
   <artifactId>spring-content-azure-storage</artifactId>
   <packaging>jar</packaging>
   <name>Spring Content Azure Storage</name>
+  <description>Azure Blob Storage backend for Spring Content.</description>
 
   <dependencyManagement>
     <dependencies>

@@ -19,6 +19,12 @@ import java.lang.reflect.Type;
 import java.util.*;
 import java.util.function.Supplier;
 
+/**
+ * Default {@link Stores} implementation backed by the bean factory.
+ *
+ * @author Vladimir Svyatski
+ * @since 4.1.0
+ */
 public class StoresImpl implements Stores, InitializingBean {
 
     private final Set<StoreInfo> storeInfos = new HashSet<>();

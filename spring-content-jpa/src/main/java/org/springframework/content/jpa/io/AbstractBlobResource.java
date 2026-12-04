@@ -52,7 +52,7 @@ public abstract class AbstractBlobResource extends AbstractResource implements B
     }
 
     @Override
-    public @NonNull OutputStream getOutputStream() throws IOException {
+    public @NonNull OutputStream getOutputStream() {
         return new BufferedOutputStream(new BlobResourceOutputStream(this, template), 10);
     }
 
