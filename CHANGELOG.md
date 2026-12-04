@@ -11,7 +11,9 @@ The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.1.0/),
 
 ## [Unreleased]
 
-## [4.1.0] - TBD
+## [4.1.0] - 2026-12-05
+
+Spring Boot **4.1.x** release after **4.0.2**; see [UPGRADING.md](UPGRADING.md) for breaking changes.
 
 ### Added
 
