@@ -5,3 +5,15 @@
 mvnw text eol=lf
 .editorconfig text eol=lf
 .idea/inspectionProfiles/*.xml text eol=lf
+
+# Omit from git archive, including GitHub source snapshots
+/.cursor/ export-ignore
+/.github/ export-ignore
+/.idea/ export-ignore
+/.vscode/ export-ignore
+/documentation/ export-ignore
+/.gitattributes export-ignore
+/.gitignore export-ignore
+*/.gitignore export-ignore
+/AGENTS.md export-ignore
+/spring-content.code-workspace export-ignore
