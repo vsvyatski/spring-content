@@ -11,6 +11,29 @@ The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.1.0/),
 
 ## [Unreleased]
 
+## [4.1.1] - 2026-12-08
+
+Maintenance patch after **4.1.0**; no library API or behavior changes.
+
+### Changed
+
+- **GitHub source archives** (`git archive` / release “Source code” ZIPs) omit dev-only repository paths (`.github/`,
+  `.cursor/`, `.idea/`, `.vscode/`, `documentation/`, agent docs, and related files) via
+  `.gitattributes` `export-ignore`.
+- **Ignore rules** consolidated at the repository root; redundant per-module `.gitignore` files removed (including
+  Eclipse `.apt_generated/` under the root file).
+
+### Removed
+
+- Obsolete **documentation maintenance** PowerShell scripts (getting-started upstream sync, one-off MkDocs fixups,
+  legacy 2.x/3.x reference pruning).
+- Unused **`scripts/clean-ide-files.sh`** Eclipse cleanup helper.
+
+### Fixed
+
+- **`ContentPropertyToLinkRelMappingContext`** filename casing in `spring-content-rest` for case-sensitive file
+  systems.
+
 ## [4.1.0] - 2026-12-05
 
 Spring Boot **4.1.x** release after **4.0.2**; see [UPGRADING.md](UPGRADING.md) for breaking changes.
@@ -96,7 +119,8 @@ First release of this fork: Boot 4 support where upstream development had ended.
 - Maven **groupId** is `io.github.vsvyatski` instead of `com.github.paulcwarren`. Update dependencies and BOM imports;
   **Java package names stay** `org.springframework.content.*` (same imports as upstream).
 
-[Unreleased]: https://github.com/vsvyatski/spring-content/compare/4.1.0...HEAD
+[Unreleased]: https://github.com/vsvyatski/spring-content/compare/4.1.1...HEAD
+[4.1.1]: https://github.com/vsvyatski/spring-content/compare/4.1.0...4.1.1
 [4.1.0]: https://github.com/vsvyatski/spring-content/compare/4.0.2...4.1.0
 [4.0.2]: https://github.com/vsvyatski/spring-content/compare/4.0.1...4.0.2
 [4.0.1]: https://github.com/vsvyatski/spring-content/compare/4.0.0...4.0.1

@@ -52,10 +52,11 @@ buildNumber.properties
 codesigning.asc.enc
 codesigning.asc
 
-# Eclipse m2e generated files
+# M2Eclipse generated files
 # Eclipse Core
 .project
 # JDT-specific (Eclipse Java Development Tools)
 .classpath
+.apt_generated/
 
 # End of https://www.toptal.com/developers/gitignore/api/maven,macos
