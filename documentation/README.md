@@ -12,7 +12,6 @@ no Ginkgo4J or Sonatype snapshot repository). Edit those files in place when gui
 static assets live under `documentation/docs/snippets/getting-started/static/`.
 pwsh ./scripts/Publish-AsciiDocRefs.ps1 -BuildType snapshot/release/4.1.0
 pwsh ./scripts/Publish-AsciiDocRefs.ps1 -BuildType release/4.1.0
-# Prune-LegacyDocumentationRefs runs on local merges only (4.x releases kept)
 pwsh ./scripts/Build-MkDocsSite.ps1
 # preview: npx --yes serve documentation/site
 ```

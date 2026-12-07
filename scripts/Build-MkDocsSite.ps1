@@ -39,10 +39,5 @@ if ($refsBackup) {
     Copy-Item $generatedRefs (Join-Path $siteDir 'refs') -Recurse -Force
 }
 
-$siteRefs = Join-Path $siteDir 'refs'
-if (Test-Path $siteRefs) {
-    & (Join-Path $PSScriptRoot 'Prune-LegacyDocumentationRefs.ps1') -RefsRoot $siteRefs
-}
-
 Write-Host "MkDocs site written to $siteDir"
 Write-Host "Run Publish-AsciiDocRefs.ps1 before building if refs/ are missing; serve documentation/site to preview."
