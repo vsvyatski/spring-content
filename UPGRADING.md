@@ -1,5 +1,16 @@
 # Upgrading
 
+## 4.2.0
+
+### Spring Boot 4.2
+
+This line targets **Spring Boot 4.2.x** and **Spring Cloud 2026.0.x** (Paddington). Before upgrading an application,
+read the
+[Spring Boot 4.2 release notes](https://github.com/spring-projects/spring-boot/wiki/Spring-Boot-4.2-Release-Notes)
+— removals of APIs deprecated in **4.0** are the main surprise coming from **4.1.x**.
+
+Library-specific breaking changes, if any, will be listed here as **4.2.0** approaches GA.
+
 ## 4.1.0
 
 ### Store entity arguments must not be null

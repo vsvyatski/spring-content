@@ -11,6 +11,13 @@ The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.1.0/),
 
 ## [Unreleased]
 
+### Changed
+
+- **Spring Boot 4.2.x** alignment (platform BOMs in the parent POM: Boot **4.2.1**, Spring Cloud **2026.0.0**
+  Paddington).
+- **Default Surefire** runs only `*Test.java` (matches `AGENTS.md`); REST controller `*Tests.java` harness types stay
+  on the `-P tests` integration phase.
+
 ## [4.1.1] - 2026-12-08
 
 Maintenance patch after **4.1.0**; no library API or behavior changes.
