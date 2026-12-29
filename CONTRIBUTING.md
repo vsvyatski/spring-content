@@ -54,7 +54,7 @@ pull request but before a merge.
   Do not add Hamcrest matchers. MockMvc's `status()` and `jsonPath()` still take Hamcrest
   matchers because that is the Spring API.
 * If no-one else is using your branch, rebase against the branch you are targeting (for example `main` or
-  `release/4.1.0`).
+  `release/4.2.0`).
 * When writing a commit message, please follow
   [these conventions](http://tbaggery.com/2008/04/19/a-note-about-git-commit-messages.html).
 

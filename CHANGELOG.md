@@ -17,6 +17,8 @@ The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.1.0/),
   Paddington).
 - **Default Surefire** runs only `*Test.java` (matches `AGENTS.md`); REST controller `*Tests.java` harness types stay
   on the `-P tests` integration phase.
+- **Fork documentation**: MkDocs site, getting-started snippets, and root `README.md` target **4.2.x** (Boot **4.2.1**,
+  BOM **4.2.0**); Maven Central remains on **4.1.1** until **4.2.0** ships.
 
 ## [4.1.1] - 2026-12-08
 

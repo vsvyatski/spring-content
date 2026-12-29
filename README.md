@@ -15,23 +15,24 @@ license.
 
 ## Maven Central
 
-Stable artifacts are on [Maven Central](https://central.sonatype.com/) under `io.github.vsvyatski`. The current release
-line is **4.1.x** (`4.0.x` remains available). The reactor builds at **4.1.0** (`${revision}`); later releases depend
-on my own needs, not a schedule.
+Stable artifacts are on [Maven Central](https://central.sonatype.com/) under `io.github.vsvyatski`. The latest release
+is **4.1.1** (**4.1.x** / **4.0.x** remain available). **`develop`** targets **4.2.0** (Spring Boot **4.2.x**) at
+`${revision}` **4.2.0-SNAPSHOT** until that line ships.
 
-Import the BOM (set `${spring-content.version}` to the release you use, for example `4.1.0`):
+Import the BOM (set `${spring-content.version}` to the release you use, for example **4.1.1** on Central today or
+**4.2.0** when published):
 
 ```xml
 <dependencyManagement>
-  <dependencies>
-    <dependency>
-      <groupId>io.github.vsvyatski</groupId>
-      <artifactId>spring-content-bom</artifactId>
-      <version>${spring-content.version}</version>
-      <type>pom</type>
-      <scope>import</scope>
-    </dependency>
-  </dependencies>
+    <dependencies>
+        <dependency>
+            <groupId>io.github.vsvyatski</groupId>
+            <artifactId>spring-content-bom</artifactId>
+            <version>${spring-content.version}</version>
+            <type>pom</type>
+            <scope>import</scope>
+        </dependency>
+    </dependencies>
 </dependencyManagement>
 ```
 
@@ -47,8 +48,9 @@ There is no support channel for this fork. Useful starting points:
   website has reference documentation. If you are new to Spring, try the [spring.io guides](https://spring.io/guides).
 * If you are upgrading, read [UPGRADING.md](UPGRADING.md) and [CHANGELOG.md](CHANGELOG.md) (releases from 4.0.0).
 
-Published reference HTML for this fork starts at **4.1.0** ([GitHub Pages](https://vsvyatski.github.io/spring-content/)
-and `mvn -P docs`). Upgrade notes from older lines are in [UPGRADING.md](UPGRADING.md).
+Published reference HTML for this fork is on [GitHub Pages](https://vsvyatski.github.io/spring-content/) (`mvn -P docs`
+locally). Tagged releases use `refs/release/<version>`; **`develop`** snapshots use `refs/snapshot/main/`. Upgrade notes
+from older lines are in [UPGRADING.md](UPGRADING.md).
 
 ## Building from Source
 
